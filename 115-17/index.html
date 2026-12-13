@@ -6,59 +6,118 @@
 <title>115 分科地理第 17 題 冰河角峰｜高中地理分科考題互動解析</title>
 <link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
 <script src="https://js.arcgis.com/4.33/"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
 <script src="../114-09-10/config.js"></script>
 <style>
-  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#f4f5f7;color:#1c2330;line-height:1.7}
-  header,main,footer{max-width:1000px;margin:0 auto;padding:12px 16px}
-  h1{font-size:1.5rem;margin:.3em 0}
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
   h2{font-size:1.2rem;margin:.2em 0 .6em}
   .src{font-size:.85rem;color:#5a6475}
-  .card{background:#fff;border-radius:10px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-  figure{margin:0 auto;max-width:640px}
-  figure img{width:100%;height:auto;display:block}
-  .opts{display:flex;flex-wrap:wrap;gap:8px}
-  button.opt,button.go{font:inherit;padding:7px 18px;border:1px solid #9aa5b5;border-radius:8px;background:#fff;cursor:pointer}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+  figure{margin:0}
+  .zoom{width:100%;height:auto;display:block;cursor:zoom-in;border-radius:6px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  button.opt{font:inherit;padding:10px 14px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
   button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
   button.opt.right{border-color:#1b7f3b;background:#dff3e4}
   button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
-  button.go{background:#1d5fa7;color:#fff;border-color:#1d5fa7;margin-top:14px}
-  button:disabled{cursor:default;opacity:.85}
-  #view{height:520px;border-radius:8px;overflow:hidden;background:#dfe5ee;margin-top:10px}
+  button:disabled{cursor:default}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  canvas{width:100%;height:auto;display:block;border-radius:6px}
+  #map{cursor:zoom-in;max-width:720px}
+  #sky{width:auto;max-width:100%;max-height:calc(100vh - 190px);min-height:300px;margin:0 auto}
+  #lit{font-weight:bold;margin:2px 0 4px}
+  #timebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.94);border-radius:8px;padding:6px 12px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  #time{font-weight:bold;min-width:9.5em}
+  #slider{flex:1;min-width:120px}
+  #simSlot{margin:6px 0}
+  .mapwrap{position:relative;margin-top:10px}
+  #mapSlot{position:absolute;z-index:2;top:8px;left:58px;right:8px}
+  #view{height:min(68vh,560px);min-height:420px;border-radius:8px;overflow:hidden;background:#dfe5ee}
+  #stand{display:flex;flex-wrap:wrap;gap:8px}
   table{border-collapse:collapse;width:100%}
   td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
   .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
-  #tip{background:#fff8e6;border-left:4px solid #e0a100;border-radius:6px;padding:8px 12px;margin-top:10px;min-height:3.4em}
-  .notes{background:#f9fafb;border:1px solid #dde2ea;box-shadow:none;font-size:.9rem;color:#3d4657}
-  .notes h3{font-size:1rem;margin:1em 0 .3em;color:#1c2330}
-  [hidden]{display:none}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1200px,200vw);max-width:none;cursor:zoom-out}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two{grid-template-columns:minmax(0,1fr)}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+    #mapSlot{position:static;margin-bottom:8px}
+    .narrowhide{display:none}
+  }
+  .qa figure img{max-height:62vh;object-fit:contain}
+  .qa .opts{margin-top:4px}
+  #views{display:flex;flex-wrap:wrap;gap:8px}
+  #tip{background:#fff8e6;border-left:4px solid #e0a100;border-radius:6px;padding:6px 12px;margin:8px 0;min-height:1.7em}
+  #view{height:max(360px,min(560px,calc(100vh - 210px)));margin-top:0}
+  @media (max-width:760px){#view{height:58vh}}
 </style>
 </head>
 <body>
-<header>
+<header class="bar"><div>
   <h1>高中地理分科考題互動解析</h1>
-  <div class="src">試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</div>
-</header>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
 <main>
   <div class="card">
     <h2>115 學年度　第 17 題（16–18 題組）</h2>
     <p>西非是全球最重要的可可樹種植區，供應全世界約 70% 的可可原料，在進行初級加工後銷往各地，作為巧克力產業之用。初製原料運至歐洲後，廠商會再進行精煉，製成巧克力商品行銷國際。瑞士某知名巧克力品牌，過去曾以照片 1 中當地著名的地形景觀作為商標圖像而聞名，後因工廠轉移到他國，被瑞士當局以產品未能含有 80% 瑞士製造的成分比例，而不再擁有使用該商標圖像的權利。這種規範在歐洲早已實施，被稱為「地理標示保護」，強調商品需與地理區域直接關聯，亦即需在該區域生產、加工或製造，旨在幫助消費者識別商品的原籍地，防止某些地名被商家濫用。請問：</p>
+    <div class="qa">
     <figure>
-      <img src="img/official-115-photo1.png" alt="照片 1：草原上兩位健行者遠望一座尖聳的金字塔狀山峰">
-      <figcaption class="src">照片 1（大考中心原圖）：引自 115 學年度分科測驗地理考科試卷。</figcaption>
+      <img class="zoom" src="img/official-115-photo1.png" alt="照片 1：草原上兩位健行者遠望一座尖聳的金字塔狀山峰">
+      <figcaption class="src">照片 1（大考中心原圖）：引自 115 學年度分科測驗地理考科試卷。點圖可放大。</figcaption>
     </figure>
 
+    <div>
     <p><b>17.</b> 瑞士某巧克力品牌原使用的商標圖像，最可能是源自哪種冰河地形？</p>
     <div class="opts" id="opts" data-answer="C">
       <button class="opt" data-v="A">(A) 冰斗</button><button class="opt" data-v="B">(B) 刃嶺</button>
       <button class="opt" data-v="C">(C) 角峰</button><button class="opt" data-v="D">(D) 鼓丘</button>
     </div>
-    <button class="go" id="submit">看答案與解析</button>
+    <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+    </div>
+    </div>
   </div>
 
   <div id="ans" hidden>
-    <div class="card">
-      <h2>答案與解析</h2>
-      <p id="score"></p>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group">
+        <calcite-tab-title selected data-tab="expl">解析</calcite-tab-title>
+        <calcite-tab-title data-tab="3d">3D 實景</calcite-tab-title>
+      </calcite-tab-nav>
+      <calcite-tab selected>
       <p class="concept"><b>解題觀念：</b>冰河侵蝕地形（冰斗、刃嶺、角峰）與冰河堆積地形（鼓丘）的分辨</p>
       <p><b>答案：(C) 角峰。</b>照片裡是一座四面陡峭、頂端尖聳、像金字塔的高山，這正是角峰的典型樣子。它是瑞士與義大利邊界上的馬特洪峰（Matterhorn，約 4,478 公尺）。</p>
       <p><b>怎麼形成的：</b>山頭周圍有好幾條冰河各自往山體內挖，挖出一個個碗狀的<b>冰斗</b>；相鄰兩個冰斗越挖越近，中間只剩一道薄而尖的<b>刃嶺</b>；三個以上的冰斗一起包圍同一座山頭，最後留下的尖峰就是<b>角峰</b>。</p>
@@ -75,37 +134,46 @@
         <tr><td>角峰</td><td>侵蝕</td><td>金字塔狀尖峰（點）</td></tr>
         <tr><td>鼓丘</td><td>堆積</td><td>橢圓形低丘</td></tr>
       </table>
-    </div>
-
-    <div class="card">
-      <h2>3D 實景：飛到馬特洪峰認地形</h2>
-      <div class="opts" id="views"></div>
-      <div id="tip">按上面的按鈕切換視角。</div>
+      <p><calcite-button id="go3d" scale="l">飛到馬特洪峰看看 →</calcite-button></p>
+      </calcite-tab>
+      <calcite-tab>
+      <div id="views"></div>
+      <div id="tip">按上面的按鈕切換視角。可用滑鼠拖曳旋轉、滾輪縮放。</div>
       <div id="view"></div>
-      <p class="src">可用滑鼠拖曳旋轉、滾輪縮放。</p>
-    </div>
+      </calcite-tab>
+    </calcite-tabs>
 
     <div class="card notes">
-      <h2>註解說明</h2>
-      <h3>資料使用來源</h3>
-      <p>本頁 3D 地圖使用以下資料。地形與影像並非模擬或 AI 生成，可供查證。</p>
-      <table>
-        <tr><th>內容</th><th>資料來源</th></tr>
-        <tr><td>地形高度</td><td>Esri ArcGIS World Elevation 高程服務</td></tr>
-        <tr><td>衛星影像</td><td>Esri World Imagery（影像提供單位見地圖下方標示）</td></tr>
-        <tr><td>照片 1</td><td>大考中心 115 學年度分科測驗地理考科試卷</td></tr>
-      </table>
-      <h3>判讀方式與限制</h3>
-      <p>山脊線是依上述高程資料，由山頂往外找出各方向的最高點連成；色塊與文字標示是為了教學所做的示意，不是正式的地形分類成果。現地的冰斗形狀不如課本示意圖規則，冰河範圍也隨時間改變。「接近照片的視角」為推估，並非照片實際拍攝點。</p>
-      <h3>製作工具</h3>
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <p>地形與影像並非模擬或 AI 生成，可供查證。</p>
+      <div class="srcgrid">
+        <div style="--c:#8a5a2b"><calcite-icon icon="altitude"></calcite-icon><span><small>地形高度</small>Esri ArcGIS World Elevation 高程服務</span></div>
+        <div style="--c:#1d5fa7"><calcite-icon icon="globe"></calcite-icon><span><small>衛星影像</small>Esri World Imagery（影像提供單位見地圖下方標示）</span></div>
+        <div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>照片 1</small>大考中心 115 學年度分科測驗地理考科試卷</span></div>
+      </div>
+      <div class="two">
+        <div class="box how">
+          <h3><calcite-icon icon="calculator"></calcite-icon>判讀方式</h3>
+          <p>山脊線是依上述高程資料，由山頂往外找出各方向的最高點連成。</p>
+        </div>
+        <div class="box limit">
+          <h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3>
+          <p>色塊與文字標示是為了教學所做的示意，不是正式的地形分類成果。現地的冰斗形狀不如課本示意圖規則，冰河範圍也隨時間改變。「接近照片的視角」為推估，並非照片實際拍攝點。</p>
+        </div>
+      </div>
+      <div class="box tool">
+        <h3><calcite-icon icon="code"></calcite-icon>製作工具</h3>
       <p>本頁互動地圖以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作，具備強大的地圖與空間分析功能，並有豐富的<a href="https://developers.arcgis.com/javascript/latest/sample-code/" target="_blank" rel="noopener">應用範例</a>可參考。</p>
       <p>搭配 AI 輔助開發時，以實際地理資料為基礎，配合 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a>，有助提升成果的可信度。如有後續開發應用需求，歡迎與互動國際討論。</p>
+      </div>
     </div>
   </div>
 </main>
 <footer class="src">
   資料來源與聲明：本專區試題、試卷照片與答案引自財團法人大學入學考試中心基金會公布之 115 學年度分科測驗地理考科試題及選擇題答案（https://www.ceec.edu.tw）。試卷照片之著作權屬原權利人。解析、互動地圖與圖示為互動國際自行製作，非大考中心官方解析。
 </footer>
+<dialog id="big"><img alt="放大圖"></dialog>
 
 <script type="module">
 const $ = s => document.querySelector(s);
@@ -132,7 +200,18 @@ $("#submit").onclick = () => {
   });
   $("#score").textContent = chosen === a ? "你答對了！" : "再看一下解析。";
   $("#submit").hidden = true; $("#ans").hidden = false;
-  init3D();
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+
+const showBig = src => { $("#big img").src = src; $("#big").showModal(); };
+$(".zoom").onclick = e => showBig(e.target.src);
+$("#big").onclick = () => $("#big").close();
+// 3D 第一次打開分頁才載入
+document.querySelectorAll("calcite-tab-title").forEach(title =>
+  title.addEventListener("calciteTabsActivate", () => { if (title.dataset.tab === "3d") init3D(); }));
+$("#go3d").onclick = () => {
+  document.querySelector('calcite-tab-title[data-tab="3d"]').click();
+  $("calcite-tabs").scrollIntoView({ behavior: "smooth" });
 };
 
 let started = false;
@@ -202,8 +281,8 @@ async function init3D() {
     lines.visible = groups.includes("ridge") || groups.includes("lines");
     faces.visible = groups.includes("cirque");
   }
-  const add = (text, fn) => { const b = document.createElement("button"); b.className = "opt"; b.textContent = text;
-    b.onclick = () => { box.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === b)); stopSpin(); fn(); }; box.append(b); };
+  const add = (text, fn) => { const b = document.createElement("calcite-button"); b.appearance = "outline"; b.textContent = text;
+    b.onclick = () => { box.querySelectorAll("calcite-button").forEach(x => x.appearance = x === b ? "solid" : "outline"); $("calcite-tabs").scrollIntoView({ behavior: "smooth" }); stopSpin(); fn(); }; box.append(b); };
   for (const [name, groups, camera, tip] of VIEWS) add(name, () => {
     show(groups); $("#tip").textContent = tip; view.goTo(camera, { duration: 2000 });
   });
@@ -221,7 +300,7 @@ async function init3D() {
   view.on("mouse-wheel", stopSpin);
   show(["horn"]);
   $("#tip").textContent = VIEWS[0][3];
-  box.firstChild.classList.add("sel");
+  box.firstChild.appearance = "solid";
   window.sceneView = view;
 }
 
