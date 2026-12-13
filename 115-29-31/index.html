@@ -354,7 +354,7 @@ async function initMap() {
   const nlsc = id => new Basemap({ baseLayers: [new WebTileLayer({
     urlTemplate: `https://wmts.nlsc.gov.tw/wmts/${id}/default/GoogleMapsCompatible/{level}/{row}/{col}`, copyright: "內政部國土測繪中心" })] });
   const bases = [["電子地圖（測繪中心）", () => nlsc("EMAP01")], ["正射影像（測繪中心）", () => nlsc("PHOTO2")],
-    ["衛星影像（Esri）", () => Basemap.fromId(key ? "arcgis/imagery" : "satellite")]];
+    ["衛星影像（Esri）", () => key ? "arcgis/imagery" : "satellite"]];
 
   const area = new GraphicsLayer(), pts = new GraphicsLayer(), text = new GraphicsLayer();
   const map = new Map({ basemap: bases[0][1](), layers: [area, pts, text] });
@@ -445,7 +445,9 @@ async function initMap() {
   await view.when();
   const fit = () => {
     view.padding = { top: narrow.matches ? 0 : $("#stepbar").offsetHeight + 16 };
-    view.goTo({ target: { type: "extent", xmin: 120.375, ymin: 23.653, xmax: 120.603, ymax: 23.768, spatialReference: { wkid: 4326 } } }, { animate: false });
+    // 依扣掉步驟列後的可視範圍算比例尺，讓兩組環域完整入鏡（約寬 23.5 公里、高 13.5 公里）
+    const res = Math.max(23500 / view.width, 13500 / (view.height - view.padding.top)) / Math.cos(23.711 * Math.PI / 180);
+    view.goTo({ center: [120.489, 23.711], scale: res * 3779.5 }, { animate: false });
   };
   requestAnimationFrame(fit);
 }
