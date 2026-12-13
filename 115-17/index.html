@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>115 分科地理第 17 題 冰河角峰｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script src="../114-09-10/config.js"></script>
+<style>
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#f4f5f7;color:#1c2330;line-height:1.7}
+  header,main,footer{max-width:1000px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.5rem;margin:.3em 0}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:10px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  figure{margin:0 auto;max-width:640px}
+  figure img{width:100%;height:auto;display:block}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  button.opt,button.go{font:inherit;padding:7px 18px;border:1px solid #9aa5b5;border-radius:8px;background:#fff;cursor:pointer}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button.go{background:#1d5fa7;color:#fff;border-color:#1d5fa7;margin-top:14px}
+  button:disabled{cursor:default;opacity:.85}
+  #view{height:520px;border-radius:8px;overflow:hidden;background:#dfe5ee;margin-top:10px}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  #tip{background:#fff8e6;border-left:4px solid #e0a100;border-radius:6px;padding:8px 12px;margin-top:10px;min-height:3.4em}
+  .notes{background:#f9fafb;border:1px solid #dde2ea;box-shadow:none;font-size:.9rem;color:#3d4657}
+  .notes h3{font-size:1rem;margin:1em 0 .3em;color:#1c2330}
+  [hidden]{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>高中地理分科考題互動解析</h1>
+  <div class="src">試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</div>
+</header>
+<main>
+  <div class="card">
+    <h2>115 學年度　第 17 題（16–18 題組）</h2>
+    <p>西非是全球最重要的可可樹種植區，供應全世界約 70% 的可可原料，在進行初級加工後銷往各地，作為巧克力產業之用。初製原料運至歐洲後，廠商會再進行精煉，製成巧克力商品行銷國際。瑞士某知名巧克力品牌，過去曾以照片 1 中當地著名的地形景觀作為商標圖像而聞名，後因工廠轉移到他國，被瑞士當局以產品未能含有 80% 瑞士製造的成分比例，而不再擁有使用該商標圖像的權利。這種規範在歐洲早已實施，被稱為「地理標示保護」，強調商品需與地理區域直接關聯，亦即需在該區域生產、加工或製造，旨在幫助消費者識別商品的原籍地，防止某些地名被商家濫用。請問：</p>
+    <figure>
+      <img src="img/official-115-photo1.png" alt="照片 1：草原上兩位健行者遠望一座尖聳的金字塔狀山峰">
+      <figcaption class="src">照片 1（大考中心原圖）：引自 115 學年度分科測驗地理考科試卷。</figcaption>
+    </figure>
+
+    <p><b>17.</b> 瑞士某巧克力品牌原使用的商標圖像，最可能是源自哪種冰河地形？</p>
+    <div class="opts" id="opts" data-answer="C">
+      <button class="opt" data-v="A">(A) 冰斗</button><button class="opt" data-v="B">(B) 刃嶺</button>
+      <button class="opt" data-v="C">(C) 角峰</button><button class="opt" data-v="D">(D) 鼓丘</button>
+    </div>
+    <button class="go" id="submit">看答案與解析</button>
+  </div>
+
+  <div id="ans" hidden>
+    <div class="card">
+      <h2>答案與解析</h2>
+      <p id="score"></p>
+      <p class="concept"><b>解題觀念：</b>冰河侵蝕地形（冰斗、刃嶺、角峰）與冰河堆積地形（鼓丘）的分辨</p>
+      <p><b>答案：(C) 角峰。</b>照片裡是一座四面陡峭、頂端尖聳、像金字塔的高山，這正是角峰的典型樣子。它是瑞士與義大利邊界上的馬特洪峰（Matterhorn，約 4,478 公尺）。</p>
+      <p><b>怎麼形成的：</b>山頭周圍有好幾條冰河各自往山體內挖，挖出一個個碗狀的<b>冰斗</b>；相鄰兩個冰斗越挖越近，中間只剩一道薄而尖的<b>刃嶺</b>；三個以上的冰斗一起包圍同一座山頭，最後留下的尖峰就是<b>角峰</b>。</p>
+      <p>其他選項為什麼不對：</p>
+      <ul>
+        <li><b>(A) 冰斗：</b>是三面陡壁、一面開口的碗狀窪地。它是「凹下去」的地形，不是突出的尖峰。</li>
+        <li><b>(B) 刃嶺：</b>是兩側都被冰河挖蝕後留下的鋸齒狀山脊，是「一條線」，不是單一尖峰。馬特洪峰上看得到刃嶺，但商標畫的是整座山峰。</li>
+        <li><b>(D) 鼓丘：</b>是冰河搬來的碎屑堆成、外形像倒扣湯匙的低矮小丘，屬於堆積地形，多出現在平緩低地。</li>
+      </ul>
+      <table>
+        <tr><th>地形</th><th>類型</th><th>形狀</th></tr>
+        <tr><td>冰斗</td><td>侵蝕</td><td>碗狀窪地（面）</td></tr>
+        <tr><td>刃嶺</td><td>侵蝕</td><td>尖銳山脊（線）</td></tr>
+        <tr><td>角峰</td><td>侵蝕</td><td>金字塔狀尖峰（點）</td></tr>
+        <tr><td>鼓丘</td><td>堆積</td><td>橢圓形低丘</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>3D 實景：飛到馬特洪峰認地形</h2>
+      <div class="opts" id="views"></div>
+      <div id="tip">按上面的按鈕切換視角。</div>
+      <div id="view"></div>
+      <p class="src">可用滑鼠拖曳旋轉、滾輪縮放。</p>
+    </div>
+
+    <div class="card notes">
+      <h2>註解說明</h2>
+      <h3>資料使用來源</h3>
+      <p>本頁 3D 地圖使用以下資料。地形與影像並非模擬或 AI 生成，可供查證。</p>
+      <table>
+        <tr><th>內容</th><th>資料來源</th></tr>
+        <tr><td>地形高度</td><td>Esri ArcGIS World Elevation 高程服務</td></tr>
+        <tr><td>衛星影像</td><td>Esri World Imagery（影像提供單位見地圖下方標示）</td></tr>
+        <tr><td>照片 1</td><td>大考中心 115 學年度分科測驗地理考科試卷</td></tr>
+      </table>
+      <h3>判讀方式與限制</h3>
+      <p>山脊線是依上述高程資料，由山頂往外找出各方向的最高點連成；色塊與文字標示是為了教學所做的示意，不是正式的地形分類成果。現地的冰斗形狀不如課本示意圖規則，冰河範圍也隨時間改變。「接近照片的視角」為推估，並非照片實際拍攝點。</p>
+      <h3>製作工具</h3>
+      <p>本頁互動地圖以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作，具備強大的地圖與空間分析功能，並有豐富的<a href="https://developers.arcgis.com/javascript/latest/sample-code/" target="_blank" rel="noopener">應用範例</a>可參考。</p>
+      <p>搭配 AI 輔助開發時，以實際地理資料為基礎，配合 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a>，有助提升成果的可信度。如有後續開發應用需求，歡迎與互動國際討論。</p>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題、試卷照片與答案引自財團法人大學入學考試中心基金會公布之 115 學年度分科測驗地理考科試題及選擇題答案（https://www.ceec.edu.tw）。試卷照片之著作權屬原權利人。解析、互動地圖與圖示為互動國際自行製作，非大考中心官方解析。
+</footer>
+
+<script type="module">
+const $ = s => document.querySelector(s);
+const SUMMIT = [7.6583, 45.9765];
+const RIDGES = [ // 依高程資料由山頂往外找最高點
+  { name: "東北稜", path: [[7.65952,45.97679],[7.66016,45.97775],[7.66118,45.97831],[7.66259,45.97851],[7.66366,45.97902],[7.66488,45.97936],[7.6658,45.98002],[7.66707,45.98032],[7.66837,45.98055],[7.66971,45.98073],[7.67085,45.98115],[7.67224,45.98123],[7.6734,45.98163],[7.67483,45.98163]] },
+  { name: "東南稜", path: [[7.65949,45.97615],[7.66054,45.9756],[7.6619,45.97549],[7.66339,45.97587],[7.66457,45.97541],[7.66539,45.9743],[7.66657,45.97394],[7.66813,45.97427],[7.66857,45.9727]] },
+  { name: "西南稜", path: [[7.65705,45.97627],[7.65577,45.97613],[7.65476,45.9754],[7.65401,45.97449],[7.65282,45.97412],[7.65121,45.9743],[7.64991,45.97414],[7.64885,45.97357],[7.64784,45.97295],[7.64649,45.97284],[7.64552,45.97216]] },
+  { name: "西北稜", path: [[7.65714,45.97689],[7.65616,45.97751],[7.65481,45.97768],[7.65347,45.97779],[7.65219,45.97797],[7.65116,45.97861]] }
+];
+
+let chosen;
+$("#opts").onclick = e => {
+  if (!e.target.dataset.v) return;
+  chosen = e.target.dataset.v;
+  $("#opts").querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === e.target));
+};
+$("#submit").onclick = () => {
+  if (!chosen) { alert("先選一個答案。"); return; }
+  const a = $("#opts").dataset.answer;
+  $("#opts").querySelectorAll(".opt").forEach(b => {
+    b.disabled = true; b.classList.remove("sel");
+    if (b.dataset.v === a) b.classList.add("right"); else if (b.dataset.v === chosen) b.classList.add("wrong");
+  });
+  $("#score").textContent = chosen === a ? "你答對了！" : "再看一下解析。";
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  init3D();
+};
+
+let started = false;
+async function init3D() {
+  if (started) return;
+  started = true;
+  const [Map, SceneView, Graphic, GraphicsLayer] = await $arcgis.import([
+    "@arcgis/core/Map", "@arcgis/core/views/SceneView", "@arcgis/core/Graphic", "@arcgis/core/layers/GraphicsLayer"]);
+  const key = ["localhost", "127.0.0.1"].includes(location.hostname) ? "" : window.ARCGIS_API_KEY; // 金鑰只認正式網址
+  if (key) { const [esriConfig] = await $arcgis.import(["@arcgis/core/config"]); esriConfig.apiKey = key; }
+
+  const faces = new GraphicsLayer({ elevationInfo: { mode: "on-the-ground" } });
+  const lines = new GraphicsLayer({ elevationInfo: { mode: "on-the-ground" } });
+  const labels = new GraphicsLayer({ elevationInfo: { mode: "relative-to-ground", offset: 20 } });
+  const view = new SceneView({ container: "view",
+    map: new Map({ basemap: key ? "arcgis/imagery" : "satellite", ground: "world-elevation", layers: [faces, lines, labels] }),
+    environment: { lighting: { type: "sun", date: new Date("2026-07-15T08:00:00Z"), directShadowsEnabled: false } },
+    camera: photoCamera() });
+
+  const label = (text, lon, lat, color, group) => labels.add(new Graphic({
+    attributes: { group }, geometry: { type: "point", longitude: lon, latitude: lat },
+    symbol: { type: "point-3d", symbolLayers: [{ type: "text", text, size: 14, material: { color: "white" },
+      halo: { color, size: 2 }, font: { weight: "bold" } }],
+      verticalOffset: { screenLength: 40, maxWorldLength: 500, minWorldLength: 20 }, callout: { type: "line", color: "white", size: 1.2 } } }));
+
+  label("角峰：馬特洪峰 4,478 m", ...SUMMIT, "#8a1c12", "horn");
+
+  // 刃嶺：四條由山頂向外的山脊
+  for (const r of RIDGES) {
+    lines.add(new Graphic({ geometry: { type: "polyline", paths: [[SUMMIT, ...r.path]] },
+      symbol: { type: "simple-line", color: [255, 196, 0], width: 4 } }));
+    label("刃嶺（" + r.name + "）", ...r.path[Math.floor(r.path.length * .55)], "#7a5200", "ridge");
+  }
+  // 冰斗後壁：相鄰兩條山脊之間的坡面
+  const colors = [[64, 156, 255, .32], [126, 214, 120, .32], [190, 120, 255, .32], [255, 130, 110, .32]];
+  const names = ["東側", "南側", "西側", "北側"];
+  RIDGES.forEach((r, i) => {
+    const next = RIDGES[(i + 1) % RIDGES.length];
+    // 色塊外緣用弧線接起兩條山脊，整面山壁才蓋得到
+    const near = r.path.slice(0, 8), far = next.path.slice(0, 8);
+    const [r0, d0] = polar(near[near.length - 1]), [r1, d1] = polar(far[far.length - 1]);
+    const sweep = (d1 - d0 + 360) % 360;
+    const arc = Array.from({ length: 23 }, (_, n) => point(r0 + (r1 - r0) * (n + 1) / 24, d0 + sweep * (n + 1) / 24));
+    const ring = [SUMMIT, ...near, ...arc, ...[...far].reverse(), SUMMIT];
+    faces.add(new Graphic({ geometry: { type: "polygon", rings: [ring] },
+      symbol: { type: "simple-fill", color: colors[i], outline: null } }));
+    label(names[i] + "冰斗後壁", ...point((r0 + r1) / 2 * .7, d0 + sweep / 2), "#173a6b", "cirque");
+  });
+
+    const VIEWS = [
+    ["接近照片的視角", ["horn"], photoCamera(),
+      "從山的東北方看過去，角度接近照片 1：中間朝向你的那道稜線是刃嶺，兩側的陡壁是冰河挖出來的。"],
+    ["① 角峰", ["horn"], look(4600, 241, 78),
+      "角峰：四周冰河同時往中心挖，最後留下的金字塔狀尖峰。這就是本題答案。"],
+    ["② 刃嶺", ["ridge"], look(5200, 221, 50),
+      "刃嶺（黃線）：相鄰兩個冰斗背靠背越挖越近，中間剩下的尖銳山脊。"],
+    ["③ 冰斗", ["cirque"], look(5200, 224, 30),
+      "冰斗（色塊是冰斗靠山的後壁）：冰河在山坡上挖出的碗狀凹地。每一面陡壁都是一側冰河向源侵蝕的結果。"],
+    ["④ 正上方看", ["horn", "lines", "cirque"], look(5000, 0, 0),
+      "從正上方看：四條刃嶺（黃線）向外伸出，把山分成四面，交會點就是角峰。面（冰斗）→ 線（刃嶺）→ 點（角峰）。"]
+  ];
+  const box = $("#views");
+  let spin;
+  const stopSpin = () => { cancelAnimationFrame(spin); spin = null; };
+  function show(groups) {
+    labels.graphics.forEach(g => g.visible = groups.includes(g.attributes.group));
+    lines.visible = groups.includes("ridge") || groups.includes("lines");
+    faces.visible = groups.includes("cirque");
+  }
+  const add = (text, fn) => { const b = document.createElement("button"); b.className = "opt"; b.textContent = text;
+    b.onclick = () => { box.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === b)); stopSpin(); fn(); }; box.append(b); };
+  for (const [name, groups, camera, tip] of VIEWS) add(name, () => {
+    show(groups); $("#tip").textContent = tip; view.goTo(camera, { duration: 2000 });
+  });
+  add("⟳ 繞峰一圈", () => {
+    show(["horn"]); $("#tip").textContent = "繞著角峰看一圈：不管從哪個方向，都是陡峭的尖峰。按其他按鈕或拖曳畫面可停止。";
+    const dist = 4200, start = performance.now();
+    const step = t => {
+      const deg = 60 + (t - start) * .012, rad = deg * Math.PI / 180;
+      view.camera = { position: { longitude: SUMMIT[0] + dist * Math.sin(rad) / 77300, latitude: SUMMIT[1] + dist * Math.cos(rad) / 111100, z: 5100 }, heading: (deg + 180) % 360, tilt: 80 };
+      spin = deg < 420 ? requestAnimationFrame(step) : null;
+    };
+    spin = requestAnimationFrame(step);
+  });
+  view.on("drag", stopSpin);
+  view.on("mouse-wheel", stopSpin);
+  show(["horn"]);
+  $("#tip").textContent = VIEWS[0][3];
+  box.firstChild.classList.add("sel");
+  window.sceneView = view;
+}
+
+// 對準山頭（高度 3,900 m）的鏡頭：距離（公尺）、方位、傾角
+function look(dist, heading, tilt) {
+  const h = heading * Math.PI / 180, t = tilt * Math.PI / 180, out = dist * Math.sin(t);
+  return { position: { longitude: SUMMIT[0] - out * Math.sin(h) / 77300, latitude: SUMMIT[1] - out * Math.cos(h) / 111100, z: 3900 + dist * Math.cos(t) }, heading, tilt };
+}
+
+// 以山頂為中心：經緯度 ↔（距離公尺、方位角）
+function polar([lon, lat]) {
+  const x = (lon - SUMMIT[0]) * 77300, y = (lat - SUMMIT[1]) * 111100;
+  return [Math.hypot(x, y), (Math.atan2(x, y) * 180 / Math.PI + 360) % 360];
+}
+function point(dist, az) {
+  const a = az * Math.PI / 180;
+  return [SUMMIT[0] + dist * Math.sin(a) / 77300, SUMMIT[1] + dist * Math.cos(a) / 111100];
+}
+
+function photoCamera() {
+  return { position: { longitude: 7.7390, latitude: 46.0010, z: 3300 }, heading: 247, tilt: 94 };
+}
+</script>
+</body>
+</html>
