@@ -6,47 +6,96 @@
 <title>114 分科地理第 9–10 題 元旦曙光｜高中地理分科考題互動解析</title>
 <link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
 <script src="https://js.arcgis.com/4.33/"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
 <script src="config.js"></script>
 <style>
-  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#f4f5f7;color:#1c2330;line-height:1.7}
-  header,main,footer{max-width:1000px;margin:0 auto;padding:12px 16px}
-  h1{font-size:1.5rem;margin:.3em 0}
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
   h2{font-size:1.2rem;margin:.2em 0 .6em}
   .src{font-size:.85rem;color:#5a6475}
-  .card{background:#fff;border-radius:10px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-  .list button{display:block;width:100%;text-align:left;padding:10px 14px;border:2px solid #1d5fa7;border-radius:8px;background:#eaf3fc;font:inherit;cursor:pointer}
-  canvas{width:100%;height:auto;display:block;border-radius:6px}
-  .opts{display:flex;flex-wrap:wrap;gap:8px}
-  button.opt,button.go{font:inherit;padding:7px 18px;border:1px solid #9aa5b5;border-radius:8px;background:#fff;cursor:pointer}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+  figure{margin:0}
+  .zoom{width:100%;height:auto;display:block;cursor:zoom-in;border-radius:6px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  button.opt{font:inherit;padding:10px 14px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
   button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
   button.opt.right{border-color:#1b7f3b;background:#dff3e4}
   button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
-  button.go{background:#1d5fa7;color:#fff;border-color:#1d5fa7;margin-top:14px}
-  button:disabled{cursor:default;opacity:.85}
-  #view{height:480px;border-radius:8px;overflow:hidden;background:#dfe5ee}
-  input[type=range]{width:100%}
-  #time{font-size:1.3rem;font-weight:bold}
+  button:disabled{cursor:default}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  canvas{width:100%;height:auto;display:block;border-radius:6px}
+  #map{cursor:zoom-in;max-width:720px}
+  #sky{width:auto;max-width:100%;max-height:calc(100vh - 190px);min-height:300px;margin:0 auto}
+  #lit{font-weight:bold;margin:2px 0 4px}
+  #timebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.94);border-radius:8px;padding:6px 12px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  #time{font-weight:bold;min-width:9.5em}
+  #slider{flex:1;min-width:120px}
+  #simSlot{margin:6px 0}
+  .mapwrap{position:relative;margin-top:10px}
+  #mapSlot{position:absolute;z-index:2;top:8px;left:58px;right:8px}
+  #view{height:min(68vh,560px);min-height:420px;border-radius:8px;overflow:hidden;background:#dfe5ee}
+  #stand{display:flex;flex-wrap:wrap;gap:8px}
   table{border-collapse:collapse;width:100%}
   td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
   .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
-  .notes{background:#f9fafb;border:1px solid #dde2ea;box-shadow:none;font-size:.9rem;color:#3d4657}
-  .notes h3{font-size:1rem;margin:1em 0 .3em;color:#1c2330}
-  [hidden]{display:none}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1200px,200vw);max-width:none;cursor:zoom-out}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two{grid-template-columns:minmax(0,1fr)}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+    #mapSlot{position:static;margin-bottom:8px}
+    .narrowhide{display:none}
+  }
 </style>
 </head>
 <body>
-<header>
+<header class="bar"><div>
   <h1>高中地理分科考題互動解析</h1>
-  <div class="src">試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</div>
-</header>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
 <main>
   <div id="q">
     <div class="card">
       <h2>114 學年度　第 9–10 題</h2>
       <p>某人預計到臺東看 2026 年元旦的第一道曙光，他想從圖 3 的二萬五千分之一經建版地形圖中找尋合適的地點。請問：</p>
-      <img src="img/official-114-fig3.png" alt="114 學年度分科測驗地理試卷圖 3 地形圖，標有甲乙丙丁四點" style="width:100%;height:auto;display:block">
+      <div class="qa">
+      <figure>
+      <img src="img/official-114-fig3.png" alt="114 學年度分科測驗地理試卷圖 3 地形圖，標有甲乙丙丁四點" class="zoom">
       <div class="src">圖 3（大考中心原圖）：引自 114 學年度分科測驗地理考科試卷。</div>
 
+        <div class="src">點圖可放大。</div>
+      </figure>
+      <div>
       <p><b>9.</b> 圖 3 中相鄰兩條等高線間的高度差為何？</p>
       <div class="opts" data-q="9" data-answer="A">
         <button class="opt" data-v="A">(A) 10 m</button><button class="opt" data-v="B">(B) 20 m</button>
@@ -57,13 +106,20 @@
         <button class="opt" data-v="A">(A) 甲</button><button class="opt" data-v="B">(B) 乙</button>
         <button class="opt" data-v="C">(C) 丙</button><button class="opt" data-v="D">(D) 丁</button>
       </div>
-      <button class="go" id="submit">看答案與解析</button>
+      <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+      </div>
     </div>
 
     <div id="ans" hidden>
-      <div class="card">
-        <h2>答案與解析</h2>
-        <p id="score"></p>
+      <p id="score"></p>
+      <calcite-tabs>
+        <calcite-tab-nav slot="title-group">
+          <calcite-tab-title selected data-tab="expl">解析</calcite-tab-title>
+          <calcite-tab-title data-tab="sim">日出模擬</calcite-tab-title>
+          <calcite-tab-title data-tab="3d">3D 實景</calcite-tab-title>
+        </calcite-tab-nav>
+        <calcite-tab selected>
         <p class="concept"><b>第 9 題解題觀念：</b>等高線間距、計曲線（粗線）與首曲線（細線）</p>
         <p><b>第 9 題：(A) 10 公尺。</b>圖上標了 100、200、300 三個高度。粗線每 50 公尺一條，兩條粗線之間分成 5 格，50 ÷ 5 ＝ 10 公尺。這也是二萬五千分之一經建版地形圖常用的間距。</p>
         <p>其他選項可能錯在哪裡：</p>
@@ -81,43 +137,59 @@
           <li><b>那個方向有沒有山擋住：</b>乙在臨海的山稜上，往東南東直接看到海。甲、丁被近處的山坡擋住，太陽要爬得很高才看得到；丙被東南方的稜線擋住一段時間。</li>
           <li><b>站得高不高：</b>面海又站得高，海平面會略低於眼睛高度，能再早一點看到太陽。</li>
         </ol>
-        <canvas id="sky" width="1200" height="800"></canvas>
-        <div class="src">綠色是山、藍色是海、虛線是太陽路徑、紅圈是第一道曙光出現的位置。上下方向的角度經過放大。</div>
-      </div>
-
-      <div class="card">
-        <h2>互動：拖曳時間，誰先照到太陽？</h2>
-        <div id="time"></div>
-        <input type="range" id="slider" min="0" max="180" value="30" aria-label="時間">
-        <button class="opt" id="play">▶ 播放日出</button>
+        <p><calcite-button id="go3d" scale="l">到 3D 實景站到現場看看 →</calcite-button></p>
+        </calcite-tab>
+        <calcite-tab>
+        <h2>拖曳時間，誰先照到太陽？</h2>
+        <div id="simSlot">
+          <div id="timebar">
+            <span id="time"></span>
+            <calcite-button id="play" scale="s">▶ 播放日出</calcite-button>
+            <input type="range" id="slider" min="0" max="180" value="30" aria-label="時間">
+          </div>
+        </div>
         <div id="lit"></div>
-        <table id="tbl"><thead><tr><th>地點</th><th>高度（公尺）</th><th>擋住視線的仰角</th><th>第一道曙光</th></tr></thead><tbody></tbody></table>
-      </div>
-
-      <div class="card">
-        <h2>3D 實景：站到現場看日出方向</h2>
-        <div class="opts" id="stand"></div>
-        <p class="src">按「站到」之後，上面的時間拉桿與播放鈕會同步改變 3D 的太陽與陰影。可用滑鼠拖曳旋轉、滾輪縮放。</p>
+        <canvas id="sky" width="1200" height="588"></canvas>
+        <div class="src">綠色是山、藍色是海、虛線是太陽路徑、紅圈是第一道曙光出現的位置。上下方向的角度經過放大。</div>
+        <table id="tbl"><thead><tr><th>地點</th><th>高度<span class="narrowhide">（公尺）</span></th><th>遮蔽仰角</th><th>曙光</th></tr></thead><tbody></tbody></table>
+        </calcite-tab>
+        <calcite-tab>
+        <h2>站到現場看日出方向</h2>
+        <div id="stand"></div>
+        <p class="src">按「站到」之後，拉時間或播放日出，3D 的太陽與陰影會跟著變。可用滑鼠拖曳旋轉、滾輪縮放。</p>
         <p id="losnote" hidden><b>視線分析：</b>從四個地點往日出方向（方位角 115°、仰角 1.5°，約太陽剛升起的高度）拉一條視線。<span style="color:#14883e">綠色看得到</span>、<span style="color:#c4123c">紅色被地形擋住</span>。只有乙整條是綠色。</p>
-        <div id="view"></div>
-      </div>
+        <div class="mapwrap"><div id="mapSlot"></div><div id="view"></div></div>
+        </calcite-tab>
+      </calcite-tabs>
 
       <div class="card notes">
-        <h2>註解說明</h2>
-        <h3>資料使用來源</h3>
-        <p>本頁地圖與解析使用以下資料。地形與影像並非模擬或 AI 生成，可供查證。</p>
-        <table>
-          <tr><th>內容</th><th>資料來源</th></tr>
-          <tr><td>地形高度</td><td>Esri ArcGIS World Elevation 高程服務</td></tr>
-          <tr><td>衛星影像</td><td>Esri World Imagery（影像提供單位見地圖下方標示）</td></tr>
-          <tr><td>考題地圖（圖 3）</td><td>大考中心 114 學年度分科測驗地理考科試卷</td></tr>
-          <tr><td>地標座標（換算甲乙丙丁位置用）</td><td>© OpenStreetMap 貢獻者</td></tr>
-        </table>
-        <h3>計算方式與限制</h3>
-        <p>太陽位置以天文公式計算，再用上述高程資料判斷地形遮擋；眼睛高度 1.6 公尺，考慮地球曲率與大氣折射。曙光時刻、視線與陰影是計算結果，屬估算值，未計樹木、建物與天氣；甲乙丙丁位置誤差約數十公尺；時刻非氣象署公告的日出時間。</p>
-        <h3>製作工具</h3>
-        <p>本頁互動地圖以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作，具備強大的地圖與空間分析功能，並有豐富的<a href="https://developers.arcgis.com/javascript/latest/sample-code/" target="_blank" rel="noopener">應用範例</a>可參考。</p>
-        <p>搭配 AI 輔助開發時，以實際地理資料為基礎，配合 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a>，有助提升成果的可信度。如有後續開發應用需求，歡迎與互動國際討論。</p>
+        <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+
+        <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+        <p>地形與影像並非模擬或 AI 生成，可供查證。</p>
+        <div class="srcgrid">
+          <div style="--c:#8a5a2b"><calcite-icon icon="altitude"></calcite-icon><span><small>地形高度</small>Esri ArcGIS World Elevation 高程服務</span></div>
+          <div style="--c:#1d5fa7"><calcite-icon icon="globe"></calcite-icon><span><small>衛星影像</small>Esri World Imagery（影像提供單位見地圖下方標示）</span></div>
+          <div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題地圖（圖 3）</small>大考中心 114 學年度分科測驗地理考科試卷</span></div>
+          <div style="--c:#1b7f3b"><calcite-icon icon="pin"></calcite-icon><span><small>地標座標（換算甲乙丙丁位置用）</small>© OpenStreetMap 貢獻者</span></div>
+        </div>
+
+        <div class="two">
+          <div class="box how">
+            <h3><calcite-icon icon="calculator"></calcite-icon>計算方式</h3>
+            <p>太陽位置以天文公式計算，再用上述高程資料判斷地形遮擋；眼睛高度 1.6 公尺，考慮地球曲率與大氣折射。</p>
+          </div>
+          <div class="box limit">
+            <h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3>
+            <p>曙光時刻、視線與陰影是計算結果，屬估算值，未計樹木、建物與天氣；甲乙丙丁位置誤差約數十公尺；時刻非氣象署公告的日出時間。</p>
+          </div>
+        </div>
+
+        <div class="box tool">
+          <h3><calcite-icon icon="code"></calcite-icon>製作工具</h3>
+          <p>本頁互動地圖以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作，具備強大的地圖與空間分析功能，並有豐富的<a href="https://developers.arcgis.com/javascript/latest/sample-code/" target="_blank" rel="noopener">應用範例</a>可參考。</p>
+          <p>搭配 AI 輔助開發時，以實際地理資料為基礎，配合 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a>，有助提升成果的可信度。如有後續開發應用需求，歡迎與互動國際討論。</p>
+        </div>
       </div>
     </div>
   </div>
@@ -125,6 +197,7 @@
 <footer class="src">
   資料來源與聲明：本專區試題、試卷原圖與答案引自財團法人大學入學考試中心基金會公布之 114 學年度分科測驗地理考科試題及選擇題答案（https://www.ceec.edu.tw）。解析、重繪地圖、互動地圖與圖解為互動國際自行製作，非大考中心官方解析。
 </footer>
+<dialog id="big"><img alt="放大圖"></dialog>
 
 <script type="module">
 import { POINTS, DATE_UTC, drawContourMap, clock } from "./geo.js";
@@ -154,17 +227,37 @@ $("#submit").onclick = () => {
   });
   $("#score").textContent = `你答對 ${ok} 題（共 2 題）。`;
   $("#submit").hidden = true; $("#ans").hidden = false;
-  update(); init3D();
+  update(); $("#score").scrollIntoView({ behavior: "smooth" });
 };
 
 let view, SunLighting, sunFollows = false;
+const narrow = matchMedia("(max-width:760px)");
+narrow.addEventListener("change", () => update());
+const showBig = src => { $("#big img").src = src; $("#big").showModal(); };
+document.querySelector(".zoom").onclick = e => showBig(e.target.src);
+$("#map").onclick = e => showBig(e.target.toDataURL());
+$("#big").onclick = () => $("#big").close();
+// 分頁切換：時間控制列跟著搬到目前的分頁；3D 第一次打開才載入
+document.querySelectorAll("calcite-tab-title").forEach(title => title.addEventListener("calciteTabsActivate", () => {
+  const tab = title.dataset.tab;
+  if (tab === "sim") $("#simSlot").append($("#timebar"));
+  if (tab === "3d") { $("#mapSlot").append($("#timebar")); init3D(); }
+}));
+$("#go3d").onclick = () => {
+  document.querySelector('calcite-tab-title[data-tab="3d"]').click();
+  $("calcite-tabs").scrollIntoView({ behavior: "smooth" });
+};
 const DAY = DATE_UTC + 4 * 3600000; // 3D 全景固定用上午 10 點的光線
 const ms = () => DATE_UTC + 1800000 + (+$("#slider").value) * 60000; // 06:30 起
 function update() {
   const t = ms();
   $("#time").textContent = "2026/1/1　" + clock(t);
   const ctx = $("#sky").getContext("2d");
-  points.forEach((p, i) => drawSkyline(ctx, p, (i % 2) * 606, Math.floor(i / 2) * 406, 594, 394, t, 1.2));
+  const cols = narrow.matches ? 1 : 2; // 手機改單欄，圖上的字才看得清楚
+  const ph = cols === 1 ? 200 : 290; // 每張圖的高度
+  const width = cols === 1 ? 594 : 1200, height = (4 / cols) * (ph + 8) - 8;
+  if (ctx.canvas.width !== width || ctx.canvas.height !== height) { ctx.canvas.width = width; ctx.canvas.height = height; }
+  points.forEach((p, i) => drawSkyline(ctx, p, (i % cols) * 606, Math.floor(i / cols) * (ph + 8), 594, ph, t, 1.2));
   const lit = points.filter(p => sunAt(p, t).lit).map(p => p.id);
   $("#lit").textContent = lit.length ? "已經照到太陽：" + lit.join("、") : "四個地點都還沒照到太陽。";
   if (view) view.environment.lighting = new SunLighting({ date: new Date(sunFollows ? t : DAY), directShadowsEnabled: true });
@@ -175,6 +268,7 @@ function stop() { clearInterval(timer); timer = null; $("#play").textContent = "
 $("#slider").oninput = () => { stop(); sunFollows = true; update(); };
 $("#play").onclick = () => {
   if (timer) return stop();
+  if ($("#simSlot #timebar")) $("calcite-tabs").scrollIntoView({ behavior: "smooth" });
   if (+$("#slider").value >= 150 || +$("#slider").value <= 0) $("#slider").value = -10;
   sunFollows = true; update();
   $("#play").textContent = "❚❚ 暫停";
@@ -186,6 +280,13 @@ $("#play").onclick = () => {
 $("#tbl tbody").innerHTML = points.map(p =>
   `<tr><td>${p.id}</td><td>${Math.round(p.elev)}</td><td>${p.light.horizon.toFixed(1)}°</td><td>${clock(p.light.ms)}</td></tr>`).join("");
 update();
+
+// 全景鏡頭：直式畫面較窄，拉遠一點才看得到四個地點
+function overview() {
+  return narrow.matches
+    ? { position: { longitude: 121.506, latitude: 23.3705, z: 3600 }, heading: 315, tilt: 62 }
+    : { position: { longitude: 121.4975, latitude: 23.3835, z: 1900 }, heading: 315, tilt: 66 };
+}
 
 let started = false;
 async function init3D() {
@@ -208,10 +309,11 @@ async function init3D() {
       verticalOffset: { screenLength: 30, maxWorldLength: 300, minWorldLength: 10 }, callout: { type: "line", color: "white", size: 1 } } }));
   }
   view = new SceneView({ container: "view", map: new Map({ basemap: key ? "arcgis/imagery" : "satellite", ground: "world-elevation", layers: [layer] }),
-    camera: { position: { longitude: 121.4975, latitude: 23.3835, z: 1900 }, heading: 315, tilt: 66 } });
+    camera: overview() });
   view.when(update);
   const box = $("#stand");
-  const add = (text, fn) => { const b = document.createElement("button"); b.className = "opt"; b.textContent = text; b.onclick = fn; box.append(b); };
+  const add = (text, fn) => { const b = document.createElement("calcite-button"); b.appearance = "outline"; b.textContent = text;
+    b.onclick = () => { box.querySelectorAll("calcite-button").forEach(x => x.appearance = x === b ? "solid" : "outline"); fn(); }; box.append(b); };
   // ArcGIS 視線分析：四點各往日出方向拉一條視線
   const sightLines = points.map(p => {
     const d = 2500, rad = Math.PI / 180;
@@ -229,7 +331,7 @@ async function init3D() {
     stop(); sunFollows = false; update(); sight(true);
     view.goTo({ position: { longitude: 121.482, latitude: 23.398, z: 9000 }, heading: 0, tilt: 0 });
   });
-  add("全景", () => { sight(false); sunFollows = false; update(); view.goTo({ position: { longitude: 121.4975, latitude: 23.3835, z: 1900 }, heading: 315, tilt: 66 }); });
+  add("全景", () => { sight(false); sunFollows = false; update(); view.goTo(overview()); });
   for (const p of points) add("站到" + p.id, () => {
     stop(); sight(false);
     const h = p.light.ms - DATE_UTC - 1800000;
