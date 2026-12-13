@@ -1,4 +1,10 @@
 <!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題、原圖與答案：大學入學考試中心；底圖與影像：各提供單位；座標資料：OpenStreetMap 貢獻者等），
+  權利屬原權利人，不在上述範圍。
+-->
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -175,6 +181,14 @@
           <li><b>原因部分給分：</b>只寫「高鐵通車」「交通便利」「運輸便利」或「交通革新」。</li>
         </ul>
         <p><calcite-button id="goPrice" scale="l">看分層比較圖 →</calcite-button></p>
+
+        <p class="concept"><b>延伸思考：</b>圖 6 的高鐵站明明在第二層，為什麼看第三層？（以下為互動國際的判讀，非官方說明）</p>
+        <ul>
+          <li><b>同心圓是以市區中心畫的，不是以高鐵站畫的。</b>高鐵站靠近第二層外緣，車站周邊的範圍會跨到第三層。</li>
+          <li><b>每一層是整圈一起平均。</b>第三層裡靠近和遠離車站的交易混在一起，從分層結果看不出是哪個方向拉高的。</li>
+          <li><b>第二層也有被拉高的跡象。</b>虎尾減斗六的價差：第一層 −6.1、第二層 −0.1、第三層 ＋2.4（萬元／坪）。第二層差一點點沒超過，所以只能舉第三層當佐證。</li>
+        </ul>
+        <p>要更嚴謹地檢驗高鐵站的影響，可以改以<b>高鐵站為中心</b>做環域，用逐筆實價資料看房價是否隨距離遞減。考試作答仍以上面的參考答案為準。</p>
       </calcite-tab>
 
       <calcite-tab>
@@ -214,7 +228,7 @@
 
       <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
       <div class="srcgrid">
-        <div style="--c:#8a5a2b"><calcite-icon icon="map"></calcite-icon><span><small>電子地圖、正射影像</small>內政部國土測繪中心（臺灣通用電子地圖（灰階）、正射影像 WMTS）</span></div>
+        <div style="--c:#8a5a2b"><calcite-icon icon="map"></calcite-icon><span><small>電子地圖、正射影像</small>內政部國土測繪中心（臺灣通用電子地圖透明、正射影像圖（通用）WMTS）</span></div>
         <div style="--c:#1d5fa7"><calcite-icon icon="globe"></calcite-icon><span><small>衛星影像（可切換）</small>Esri World Imagery（影像提供單位見地圖下方標示）</span></div>
         <div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題、圖 5、圖 6、房價數字</small>大考中心 115 學年度分科測驗地理考科試卷（題文載明房價資料取自內政部不動產交易實價查詢服務網）</span></div>
         <div style="--c:#1b7f3b"><calcite-icon icon="pin"></calcite-icon><span><small>市區中心與高鐵站座標</small>© OpenStreetMap 貢獻者（以虎尾圓環、斗六車站代表市區中心）</span></div>
@@ -351,13 +365,15 @@ async function initMap() {
   const key = ["localhost", "127.0.0.1"].includes(location.hostname) ? "" : window.ARCGIS_API_KEY; // 金鑰只認正式網址
   if (key) { const [esriConfig] = await $arcgis.import(["@arcgis/core/config"]); esriConfig.apiKey = key; }
 
-  const nlsc = id => new Basemap({ baseLayers: [new WebTileLayer({
-    urlTemplate: `https://wmts.nlsc.gov.tw/wmts/${id}/default/GoogleMapsCompatible/{level}/{row}/{col}`, copyright: "內政部國土測繪中心" })] });
-  const bases = [["電子地圖（測繪中心）", () => nlsc("EMAP01")], ["正射影像（測繪中心）", () => nlsc("PHOTO2")],
-    ["衛星影像（Esri）", () => key ? "arcgis/imagery" : "satellite"]];
+  // 台灣圖資用測繪中心：正射影像圖（通用）＋臺灣通用電子地圖透明（繁體中文註記）
+  const tile = id => new WebTileLayer({ urlTemplate: `https://wmts.nlsc.gov.tw/wmts/${id}/default/GoogleMapsCompatible/{level}/{row}/{col}`, copyright: "內政部國土測繪中心" });
+  const only = id => new Basemap({ baseLayers: [tile(id)] });
+  // [按鈕文字, 底圖, 是否疊電子地圖透明]。Esri 用不含註記的影像樣式，避免出現非繁體中文地名
+  const bases = [["正射影像＋電子地圖（測繪中心）", () => only("PHOTO2"), true], ["電子地圖（測繪中心）", () => only("EMAP2"), false],
+    ["Esri 衛星影像＋電子地圖", () => key ? "arcgis/imagery/standard" : "satellite", true]];
 
-  const area = new GraphicsLayer(), pts = new GraphicsLayer(), text = new GraphicsLayer();
-  const map = new Map({ basemap: bases[0][1](), layers: [area, pts, text] });
+  const overlay = tile("EMAP2"), area = new GraphicsLayer(), pts = new GraphicsLayer(), text = new GraphicsLayer();
+  const map = new Map({ basemap: bases[0][1](), layers: [overlay, area, pts, text] });
   const view = new MapView({ container: "view", map, popupEnabled: false, constraints: { snapToZoom: false },
     extent: { xmin: 120.37, ymin: 23.655, xmax: 120.607, ymax: 23.768, spatialReference: { wkid: 4326 } } });
 
@@ -385,6 +401,8 @@ async function initMap() {
     area.removeAll(); pts.removeAll(); text.removeAll();
     if (n >= 1) for (const r of rings) {
       const v = PRICE[r.town][r.i];
+      // 白色襯線，讓環域在正射影像上看得清楚
+      area.add(new Graphic({ geometry: r.circle, symbol: { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "white", width: 4 } } }));
       area.add(new Graphic({ geometry: r.band, symbol: { type: "simple-fill",
         color: n === 3 ? [...hex(classColor(v)), .78] : [29, 95, 167, .2 - r.i * .06],
         outline: { color: "#1f3a5f", width: n === 3 ? 1 : 1.8 } } }));
@@ -434,7 +452,7 @@ async function initMap() {
   const baseBtns = bases.map(([name, make], n) => {
     const b = document.createElement("calcite-button");
     b.textContent = name; b.scale = "s"; b.appearance = n ? "outline" : "solid";
-    b.onclick = () => { map.basemap = make(); baseBtns.forEach((x, i) => x.appearance = i === n ? "solid" : "outline"); };
+    b.onclick = () => { map.basemap = make(); overlay.visible = bases[n][2]; baseBtns.forEach((x, i) => x.appearance = i === n ? "solid" : "outline"); };
     $("#bases").append(b); return b;
   });
 
