@@ -6,6 +6,7 @@
 <title>114 分科地理第 9–10 題 元旦曙光｜高中地理分科考題互動解析</title>
 <link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
 <script src="https://js.arcgis.com/4.33/"></script>
+<script src="config.js"></script>
 <style>
   body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#f4f5f7;color:#1c2330;line-height:1.7}
   header,main,footer{max-width:1000px;margin:0 auto;padding:12px 16px}
@@ -186,6 +187,8 @@ async function init3D() {
     "@arcgis/core/layers/GraphicsLayer", "@arcgis/core/views/3d/environment/SunLighting",
     "@arcgis/core/analysis/LineOfSightAnalysis"]);
   SunLighting = Sun;
+  const key = window.ARCGIS_API_KEY;
+  if (key) { const [esriConfig] = await $arcgis.import(["@arcgis/core/config"]); esriConfig.apiKey = key; }
   const layer = new GraphicsLayer({ elevationInfo: { mode: "relative-to-ground", offset: 25 } });
   for (const p of points) {
     const geometry = { type: "point", longitude: p.lon, latitude: p.lat };
@@ -195,7 +198,7 @@ async function init3D() {
       material: { color: "white" }, halo: { color: "#111", size: 2 }, font: { weight: "bold" } }],
       verticalOffset: { screenLength: 30, maxWorldLength: 300, minWorldLength: 10 }, callout: { type: "line", color: "white", size: 1 } } }));
   }
-  view = new SceneView({ container: "view", map: new Map({ basemap: "satellite", ground: "world-elevation", layers: [layer] }),
+  view = new SceneView({ container: "view", map: new Map({ basemap: key ? "arcgis/imagery" : "satellite", ground: "world-elevation", layers: [layer] }),
     camera: { position: { longitude: 121.4975, latitude: 23.3835, z: 1900 }, heading: 315, tilt: 66 } });
   view.when(update);
   const box = $("#stand");
