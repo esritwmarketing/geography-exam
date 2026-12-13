@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>115 分科地理第 29–31 題 高鐵與房價｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<script src="../114-09-10/config.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa>.figs{position:sticky;top:8px}
+  figure{margin:0 0 6px}
+  .zoom{max-width:100%;height:auto;display:block;margin:0 auto;cursor:zoom-in;border-radius:6px}
+  #fig5{max-height:22vh}
+  #fig6{max-height:calc(78vh - 90px);min-height:240px;object-fit:contain}
+  .opts{display:grid;grid-template-columns:1fr;gap:6px}
+  .opts.half{grid-template-columns:1fr 1fr}
+  button.opt{font:inherit;padding:8px 12px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left;line-height:1.5}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  label.fill{display:block;font-size:.95rem;margin-top:6px}
+  label.fill input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #b9c3d1;border-radius:8px}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .answer{border:1.5px solid #1b7f3b;background:#f1faf3;border-radius:8px;padding:8px 14px;margin:8px 0}
+  .answer p{margin:4px 0}
+  .mine{color:#5a6475;font-size:.92rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px}
+  #stepbar{background:rgba(255,255,255,.95);border-radius:8px;padding:6px 10px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  #stepnote{margin:4px 0 0;font-size:.92rem;line-height:1.5}
+  .mapwrap{position:relative}
+  #mapSlot{position:absolute;z-index:2;top:8px;left:58px;right:8px}
+  #view{height:min(76vh,620px);min-height:460px;border-radius:8px;overflow:hidden;background:#dfe5ee}
+  #panel{position:absolute;z-index:2;right:8px;bottom:28px;background:rgba(255,255,255,.95);border-radius:8px;padding:8px 10px;box-shadow:0 1px 4px rgba(0,0,0,.2);font-size:.82rem;line-height:1.4;max-width:250px}
+  #panel table td,#panel table th{padding:1px 8px}
+  #panel b{display:block;margin-bottom:3px}
+  .key{display:flex;align-items:center;gap:6px}
+  .key i{display:inline-block;width:12px;height:12px;border:1px solid #333;flex:none}
+  #bases{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+  #chart{width:100%;max-width:640px;height:auto;display:block;margin:6px auto;max-height:calc(100vh - 260px)}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1400px,220vw);max-width:none;cursor:zoom-out;background:#fff}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two{grid-template-columns:minmax(0,1fr)}
+    .qa>.figs{position:static}
+    .card{padding:14px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+    #mapSlot{position:static;margin-bottom:8px}
+    #view{height:56vh;min-height:340px}
+    #panel{position:static;max-width:none;margin-top:8px;box-shadow:none;border:1px solid #d5dbe4;font-size:.9rem}
+    #panel .key{display:inline-flex;width:48%}
+  }
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>115 學年度　第 29–31 題</h2>
+    <p>雲林縣斗六市設有臺鐵車站，交通便捷，一直是雲林人口最多且平均房價最高的市鎮。2015 年位於虎尾鎮的高鐵車站正式啟用，讓軌道交通多了一個更快的選擇，看中高鐵交通便利性的民眾，多想搬至虎尾居住，因此這幾年間虎尾的房屋推案量不斷增加。小玲想要探究高鐵通車後虎尾的房價是否有超越斗六的狀況，進而推估都市層級的變化，因此她從「內政部不動產交易實價查詢服務網」下載 2022 年的透天新成屋交易資料，經計算後得到的交易筆數與每坪平均單價分別為斗六 24 筆平均 24.5 萬、虎尾 49 筆平均 18.9 萬，據此她初步認為虎尾的推案量雖多，但房價還是無法超越斗六。老師建議她可以進一步從距市區中心遠近的同心圓，來探討平均房價的分布，因此她設計一套如圖 5 的 GIS 分析流程，得到圖 6 相對應的分析結果。請問：</p>
+    <div class="qa">
+      <div class="figs">
+        <figure><img id="fig5" class="zoom" src="img/official-115-fig5.png" alt="圖 5：GIS 分析流程圖，含地址定位分析、甲分析、乙分析、屬性資料分析"><figcaption class="src">圖 5（大考中心原圖）</figcaption></figure>
+        <figure><img id="fig6" class="zoom" src="img/official-115-fig6.png" alt="圖 6：步驟 1 至 4 的地圖與屬性資料表"><figcaption class="src">圖 6（大考中心原圖），引自 115 學年度分科測驗地理考科試卷。點圖可放大。</figcaption></figure>
+      </div>
+      <div>
+        <p><b>29.</b> 根據題文，小玲的探究題目最可能是下列何者？</p>
+        <div class="opts" data-q="29" data-answer="B">
+          <button class="opt" data-v="A">(A) 雲林縣主要市鎮交通革新與區域專業化之關聯分析</button>
+          <button class="opt" data-v="B">(B) 雲林縣不同市鎮的交通革新建設對其市鎮發展的影響</button>
+          <button class="opt" data-v="C">(C) 高鐵通車後雲林縣內不同市鎮間的擴散與反吸現象探討</button>
+          <button class="opt" data-v="D">(D) 運用高鐵通車後雲林的跨縣市交通時間驗證時空收斂理論</button>
+        </div>
+        <p><b>30.</b> 根據題文，圖 5 的 GIS 分析流程中，甲分析及乙分析分別是何種分析功能？</p>
+        <div class="opts half" data-q="30" data-answer="A">
+          <button class="opt" data-v="A">(A) 環域分析、疊圖分析</button><button class="opt" data-v="B">(B) 疊圖分析、路網分析</button>
+          <button class="opt" data-v="C">(C) 路網分析、視域分析</button><button class="opt" data-v="D">(D) 視域分析、環域分析</button>
+        </div>
+        <p><b>31.</b>（非選擇題）小玲初步的分析結果顯示：「高鐵車站通車後，斗六整體平均房價仍高於虎尾」，但從圖 6 中的步驟 4，分層比較兩地的平均房價高低後，部分推翻了她原先對於高鐵通車後的整體平均房價分析結果。此更細緻的推論，可以從步驟 4 成果圖中的哪項資訊得到佐證（3 分）？並以 20 字內說明此佐證資訊發生的原因（3 分）。</p>
+        <label class="fill">佐證資訊<input id="a1" maxlength="60" placeholder="可先寫下自己的答案"></label>
+        <label class="fill">發生原因（20 字內）<input id="a2" maxlength="20"></label>
+        <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group">
+        <calcite-tab-title selected data-tab="expl">解析</calcite-tab-title>
+        <calcite-tab-title data-tab="gis">GIS 流程</calcite-tab-title>
+        <calcite-tab-title data-tab="price">房價比較</calcite-tab-title>
+      </calcite-tab-nav>
+
+      <calcite-tab selected>
+        <p class="concept"><b>第 29 題解題觀念：</b>地理探究的題目要對得上「研究對象、自變項、依變項」</p>
+        <p><b>第 29 題：(B)。</b>題文比較的是兩個市鎮：有臺鐵車站的斗六、有高鐵車站的虎尾。她想知道高鐵通車後虎尾的房價是否超越斗六，進而推估都市層級的變化，也就是「交通建設對市鎮發展的影響」。</p>
+        <ul>
+          <li><b>(A)：</b>區域專業化是指各地分工生產不同產品或服務，題文沒有談產業分工。</li>
+          <li><b>(C)：</b>擴散與反吸是看一地成長時，人口、資金等如何流向或流出周邊地區；她沒有分析兩地之間的流動。</li>
+          <li><b>(D)：</b>時空收斂要用交通時間的縮短來驗證；她蒐集的是房價資料。</li>
+        </ul>
+
+        <p class="concept"><b>第 30 題解題觀念：</b>看「輸入什麼資料、輸出什麼資料」判斷分析功能</p>
+        <p><b>第 30 題：(A) 環域分析、疊圖分析。</b></p>
+        <ul>
+          <li><b>甲：</b>輸入市區中心的「點」，輸出「面」（三層同心圓）。以某個地物為中心、向外固定距離畫出範圍，就是環域分析。</li>
+          <li><b>乙：</b>把成交地址的「點」和三層的「面」套在一起，每個點多了「位於第幾層」的屬性，就是疊圖分析。</li>
+        </ul>
+        <p>其他選項可能錯在哪裡：</p>
+        <ul>
+          <li><b>(B)：</b>甲只有一種輸入資料，不是疊圖；流程裡沒有道路網，也沒有路網分析。</li>
+          <li><b>(C)：</b>路網分析需要道路網（找路徑、算服務範圍）；視域分析需要地形高度（判斷看得到哪裡）。</li>
+          <li><b>(D)：</b>視域分析跟「距市區中心遠近」無關，而環域應該出現在甲。</li>
+        </ul>
+        <p><calcite-button id="goGis" scale="l">到地圖上一步步做一次 →</calcite-button></p>
+
+        <p class="concept"><b>第 31 題解題觀念：</b>整體平均可能蓋掉空間差異，分層（分區）比較才看得到</p>
+        <p><b>第 31 題</b>（非選擇題，以下依大考中心公布的滿分參考答案與評分原則）</p>
+        <div class="answer">
+          <p><b>佐證資訊：</b>第三層的平均房價，虎尾（19.8 萬）比斗六（17.4 萬）高。</p>
+          <p class="mine" id="m1"></p>
+          <p><b>發生原因：</b>高鐵站設立造成周邊房價抬升。</p>
+          <p class="mine" id="m2"></p>
+        </div>
+        <p>自己對照給分：</p>
+        <ul>
+          <li><b>佐證資訊：</b>要完整寫出「第三層」「虎尾比斗六高」（或「斗六比虎尾低」）。只描述其中一個市鎮的房價，或沒寫完整，不給分。</li>
+          <li><b>原因完整給分：</b>寫到「高鐵站設立」或「鄰近高鐵站」使周邊房價上升。</li>
+          <li><b>原因部分給分：</b>只寫「高鐵通車」「交通便利」「運輸便利」或「交通革新」。</li>
+        </ul>
+        <p><calcite-button id="goPrice" scale="l">看分層比較圖 →</calcite-button></p>
+      </calcite-tab>
+
+      <calcite-tab>
+        <h2>照圖 5 做一次：定位 → 環域 → 疊圖 → 算房價</h2>
+        <div id="stepSlot">
+          <div id="stepbar">
+            <div class="btns" id="steps"></div>
+            <p id="stepnote"></p>
+          </div>
+        </div>
+        <div class="mapwrap"><div id="mapSlot"></div><div id="view"></div><div id="panel"></div></div>
+        <div id="bases" class="src">底圖：</div>
+        <p class="src">成交點位是依圖 6 的示意位置換算（不是實際交易地址）；環域半徑約 2、4、6 公里是由圖 6 比例推估，題目沒有給距離。房價數字直接引用圖 6。</p>
+      </calcite-tab>
+
+      <calcite-tab>
+        <h2>整體平均 vs 分層平均</h2>
+        <div class="btns" id="modes">
+          <calcite-button data-m="all">整體平均</calcite-button>
+          <calcite-button data-m="ring" appearance="outline">分層平均</calcite-button>
+        </div>
+        <svg id="chart" viewBox="0 0 600 340" role="img" aria-label="虎尾與斗六房價長條圖"></svg>
+        <p id="chartnote"></p>
+        <table>
+          <thead><tr><th>每坪平均（萬元）</th><th>整體</th><th>第一層</th><th>第二層</th><th>第三層</th></tr></thead>
+          <tbody>
+            <tr><td>虎尾</td><td>18.9</td><td>20.6</td><td>18.2</td><td>19.8</td></tr>
+            <tr><td>斗六</td><td>24.5</td><td>26.7</td><td>18.3</td><td>17.4</td></tr>
+          </tbody>
+        </table>
+        <p class="src">整體平均引自題文（斗六 24 筆、虎尾 49 筆），分層平均引自圖 6 步驟 4。</p>
+      </calcite-tab>
+    </calcite-tabs>
+
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid">
+        <div style="--c:#8a5a2b"><calcite-icon icon="map"></calcite-icon><span><small>電子地圖、正射影像</small>內政部國土測繪中心（臺灣通用電子地圖（灰階）、正射影像 WMTS）</span></div>
+        <div style="--c:#1d5fa7"><calcite-icon icon="globe"></calcite-icon><span><small>衛星影像（可切換）</small>Esri World Imagery（影像提供單位見地圖下方標示）</span></div>
+        <div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題、圖 5、圖 6、房價數字</small>大考中心 115 學年度分科測驗地理考科試卷（題文載明房價資料取自內政部不動產交易實價查詢服務網）</span></div>
+        <div style="--c:#1b7f3b"><calcite-icon icon="pin"></calcite-icon><span><small>市區中心與高鐵站座標</small>© OpenStreetMap 貢獻者（以虎尾圓環、斗六車站代表市區中心）</span></div>
+      </div>
+
+      <div class="two">
+        <div class="box how">
+          <h3><calcite-icon icon="calculator"></calcite-icon>計算方式</h3>
+          <p>以兩個市區中心做大地線環域（約 2、4、6 公里），再用空間關係判斷每個點落在哪一層。</p>
+        </div>
+        <div class="box limit">
+          <h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3>
+          <p>點位與環域半徑是依考卷示意圖推估，僅供理解流程。高鐵站在圖上位於虎尾第二層，題目的解釋是高鐵站帶動周邊房價；實際房價還受屋齡、坪數、重劃區、生活機能等影響，不能只憑分層平均斷定單一原因。</p>
+        </div>
+      </div>
+
+      <div class="box tool">
+        <h3><calcite-icon icon="code"></calcite-icon>製作工具</h3>
+        <p>本頁互動地圖以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作，具備強大的地圖與空間分析功能，並有豐富的<a href="https://developers.arcgis.com/javascript/latest/sample-code/" target="_blank" rel="noopener">應用範例</a>可參考。</p>
+        <p>搭配 AI 輔助開發時，以實際地理資料為基礎，配合 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a>，有助提升成果的可信度。如有後續開發應用需求，歡迎與互動國際討論。</p>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題、試卷原圖、答案與評分原則引自財團法人大學入學考試中心基金會公布之 115 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。底圖：內政部國土測繪中心。解析、互動地圖與圖解為互動國際自行製作，非大考中心官方解析。
+</footer>
+<dialog id="big"><img alt="放大圖"></dialog>
+
+<script type="module">
+const $ = s => document.querySelector(s);
+const narrow = matchMedia("(max-width:760px)");
+
+// ── 作答 ──
+const chosen = {};
+document.querySelectorAll(".opts[data-q]").forEach(box => box.onclick = e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  chosen[box.dataset.q] = btn.dataset.v;
+  box.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === btn));
+});
+$("#submit").onclick = () => {
+  if (!chosen[29] || !chosen[30]) { alert("第 29、30 題都選好再看答案。"); return; }
+  let ok = 0;
+  document.querySelectorAll(".opts[data-q]").forEach(box => {
+    const a = box.dataset.answer, mine = chosen[box.dataset.q];
+    if (a === mine) ok++;
+    box.querySelectorAll(".opt").forEach(b => {
+      b.disabled = true; b.classList.remove("sel");
+      if (b.dataset.v === a) b.classList.add("right"); else if (b.dataset.v === mine) b.classList.add("wrong");
+    });
+  });
+  for (const [from, to] of [["#a1", "#m1"], ["#a2", "#m2"]]) {
+    $(to).textContent = "你的答案：" + ($(from).value.trim() || "（未作答）");
+    $(from).disabled = true;
+  }
+  $("#score").textContent = `選擇題你答對 ${ok} 題（共 2 題）。第 31 題請對照下方參考答案自評。`;
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+const showBig = src => { $("#big img").src = src; $("#big").showModal(); };
+document.querySelectorAll(".zoom").forEach(img => img.onclick = () => showBig(img.src));
+$("#big").onclick = () => $("#big").close();
+
+// ── 分頁 ──
+document.querySelectorAll("calcite-tab-title").forEach(t => t.addEventListener("calciteTabsActivate", () => {
+  if (t.dataset.tab === "gis") initMap();
+}));
+const goTab = tab => { $(`calcite-tab-title[data-tab="${tab}"]`).click(); $("calcite-tabs").scrollIntoView({ behavior: "smooth" }); };
+$("#goGis").onclick = () => goTab("gis");
+$("#goPrice").onclick = () => { setMode("ring"); goTab("price"); };
+
+// ── 房價比較圖 ──
+const COL = { 虎尾: "#d9730d", 斗六: "#1d5fa7" };
+function setMode(mode) {
+  const groups = mode === "all" ? [["整體", 18.9, 24.5]] : [["第一層", 20.6, 26.7], ["第二層", 18.2, 18.3], ["第三層", 19.8, 17.4]];
+  const base = 290, k = 9, gw = 600 / groups.length, bw = Math.min(70, gw * .36);
+  let svg = `<line x1="10" x2="590" y1="${base}" y2="${base}" stroke="#8a93a3"/>`;
+  groups.forEach(([name, h, d], i) => {
+    const cx = gw * i + gw / 2;
+    if (name === "第三層") svg += `<rect x="${cx - gw / 2 + 8}" y="24" width="${gw - 16}" height="${base + 4}" rx="10" fill="#fff3d6"/>`;
+    [["虎尾", h, cx - bw - 2], ["斗六", d, cx + 2]].forEach(([town, v, x]) => {
+      svg += `<rect x="${x}" y="${base - v * k}" width="${bw}" height="${v * k}" fill="${COL[town]}"/>
+        <text x="${x + bw / 2}" y="${base - v * k - 6}" text-anchor="middle" font-size="19" font-weight="bold">${v}</text>`;
+    });
+    svg += `<text x="${cx}" y="${base + 24}" text-anchor="middle" font-size="19">${name}</text>`;
+  });
+  svg += ["虎尾", "斗六"].map((t, i) => `<rect x="${230 + i * 90}" y="326" width="14" height="14" fill="${COL[t]}"/><text x="${250 + i * 90}" y="339" font-size="17">${t}</text>`).join("");
+  $("#chart").innerHTML = svg;
+  $("#chartnote").textContent = mode === "all"
+    ? "只看整體平均：斗六 24.5 萬，虎尾 18.9 萬，斗六高很多。"
+    : "分層看：第一層斗六高很多；第二層幾乎一樣；只有第三層反過來，虎尾高於斗六。這就是「部分推翻」原先結論的證據。";
+  document.querySelectorAll("#modes calcite-button").forEach(b => b.appearance = b.dataset.m === mode ? "solid" : "outline");
+}
+document.querySelectorAll("#modes calcite-button").forEach(b => b.onclick = () => setMode(b.dataset.m));
+setMode("all");
+
+// ── GIS 流程地圖 ──
+const CENTERS = { 虎尾: [120.4373, 23.7100], 斗六: [120.5403, 23.7118] };
+const HSR = [120.4169, 23.7371];
+// 圖 6 步驟 1 的星號：相對各自市區中心的像素位移（1 像素約 43.5 公尺）
+const PX = {
+  虎尾: [[-60,-75],[-32,-84],[-34,-78],[-59,-42],[-73,30],[7,-17],[10,-5],[25,-34],[30,-38],[40,-25],[42,-21],[51,-38],[39,2],[78,-50]],
+  斗六: [[-8,-61],[-13,-37],[-17,-20],[-4,-16],[-2,-11],[5,-9],[-43,7],[-15,14],[-4,12],[-3,21],[20,18],[109,0],[-45,106]]
+};
+const RADII = [2000, 4000, 6000];
+const LAYER = ["第一層", "第二層", "第三層"];
+const PRICE = { 虎尾: [20.6, 18.2, 19.8], 斗六: [26.7, 18.3, 17.4] };
+const CLASSES = [["18 萬以下", 18, "#f7fbff"], ["18–19 萬", 19, "#cfe1f2"], ["19–20 萬", 20, "#9fcae1"], ["20–21 萬", 21, "#6aaed6"], ["21–22 萬", 22, "#4191c6"], ["22–23 萬", 23, "#2070b4"], ["23–27 萬", 99, "#08468b"]];
+const classColor = v => CLASSES.find(c => v < c[1])[2];
+const SHAPE = ["circle", "square", "triangle"], SHAPE_CH = ["●", "■", "▲"];
+const rows = list => `<table>${list.map((r, i) => `<tr>${r.map(c => i ? `<td>${c}</td>` : `<th>${c}</th>`).join("")}</tr>`).join("")}</table>`;
+const STEPS = [
+  { name: "① 地址定位", note: "成交地址（文字）→ 地圖上的「點」。每個點帶著每坪價格。",
+    panel: () => "<b>屬性資料表（節錄）</b>" + rows([["每坪價格"], [14.9], [15.1], [20.2], [18.2], ["……"]]) },
+  { name: "② 甲：環域", note: "市區中心的「點」→ 向外畫固定距離，得到三層「面」。",
+    panel: () => "<b>每個面記錄距中心遠近</b>" + rows([["虎尾", "斗六"], ["第一層", "第一層"], ["第二層", "第二層"], ["第三層", "第三層"]]) },
+  { name: "③ 乙：疊圖", note: "「點」和「面」套疊 → 每個點多一欄「位於第幾層」。",
+    panel: () => "<b>屬性資料表（節錄）</b>" + rows([["市鎮", "每坪價格", "層"], ["虎尾", 19.2, "三"], ["虎尾", 14.5, "一"], ["虎尾", 19.5, "二"], ["斗六", 28.6, "一"], ["斗六", 18.1, "二"], ["斗六", 16.8, "三"]])
+      + SHAPE_CH.map((s, i) => `${s} ${LAYER[i]}`).join("　") },
+  { name: "④ 屬性分析", note: "按層分組算平均房價 → 成果圖。比較第三層：虎尾 19.8 高於斗六 17.4。",
+    panel: () => "<b>每坪平均價格</b>" + CLASSES.map(c => `<span class="key"><i style="background:${c[2]}"></i>${c[0]}</span>`).join("") }
+];
+
+let started = false;
+async function initMap() {
+  if (started) return;
+  started = true;
+  const [Map, MapView, Graphic, GraphicsLayer, WebTileLayer, Basemap, buffer, difference, intersects, Point] = await $arcgis.import([
+    "@arcgis/core/Map", "@arcgis/core/views/MapView", "@arcgis/core/Graphic", "@arcgis/core/layers/GraphicsLayer",
+    "@arcgis/core/layers/WebTileLayer", "@arcgis/core/Basemap", "@arcgis/core/geometry/operators/geodesicBufferOperator",
+    "@arcgis/core/geometry/operators/differenceOperator", "@arcgis/core/geometry/operators/intersectsOperator", "@arcgis/core/geometry/Point"]);
+  await buffer.load();
+  const key = ["localhost", "127.0.0.1"].includes(location.hostname) ? "" : window.ARCGIS_API_KEY; // 金鑰只認正式網址
+  if (key) { const [esriConfig] = await $arcgis.import(["@arcgis/core/config"]); esriConfig.apiKey = key; }
+
+  const nlsc = id => new Basemap({ baseLayers: [new WebTileLayer({
+    urlTemplate: `https://wmts.nlsc.gov.tw/wmts/${id}/default/GoogleMapsCompatible/{level}/{row}/{col}`, copyright: "內政部國土測繪中心" })] });
+  const bases = [["電子地圖（測繪中心）", () => nlsc("EMAP01")], ["正射影像（測繪中心）", () => nlsc("PHOTO2")],
+    ["衛星影像（Esri）", () => Basemap.fromId(key ? "arcgis/imagery" : "satellite")]];
+
+  const area = new GraphicsLayer(), pts = new GraphicsLayer(), text = new GraphicsLayer();
+  const map = new Map({ basemap: bases[0][1](), layers: [area, pts, text] });
+  const view = new MapView({ container: "view", map, popupEnabled: false, constraints: { snapToZoom: false },
+    extent: { xmin: 120.37, ymin: 23.655, xmax: 120.607, ymax: 23.768, spatialReference: { wkid: 4326 } } });
+
+  const point = ([longitude, latitude]) => new Point({ longitude, latitude });
+  const label = (lonlat, str, size = 12, color = "#111", yoffset = 0) => new Graphic({ geometry: point(lonlat),
+    symbol: { type: "text", text: str, color, haloColor: "white", haloSize: 2, yoffset, font: { size, weight: "bold", family: "sans-serif" } } });
+  const marker = (lonlat, style, color, size) => new Graphic({ geometry: point(lonlat),
+    symbol: { type: "simple-marker", style, color, size, outline: { color: "white", width: 1.2 } } });
+
+  // 甲：大地線環域；環帶＝外圈減內圈
+  const rings = [];
+  for (const [town, c] of Object.entries(CENTERS)) {
+    const circles = RADII.map(r => buffer.execute(point(c), r, { unit: "meters" }));
+    circles.forEach((g, i) => rings.push({ town, i, circle: g, band: i ? difference.execute(g, circles[i - 1]) : g }));
+  }
+  // 成交點：由像素位移換成經緯度，乙：用空間關係判斷落在哪一環
+  const deals = Object.entries(PX).flatMap(([town, list]) => list.map(([dx, dy]) => {
+    const [lon, lat] = CENTERS[town];
+    const lonlat = [lon + dx * 0.0435 / 101.92, lat - dy * 0.0435 / 110.75];
+    const hit = rings.find(r => r.town === town && intersects.execute(r.band, point(lonlat)));
+    return { lonlat, ring: hit ? hit.i : 2 };
+  }));
+
+  function draw(n) {
+    area.removeAll(); pts.removeAll(); text.removeAll();
+    if (n >= 1) for (const r of rings) {
+      const v = PRICE[r.town][r.i];
+      area.add(new Graphic({ geometry: r.band, symbol: { type: "simple-fill",
+        color: n === 3 ? [...hex(classColor(v)), .78] : [29, 95, 167, .2 - r.i * .06],
+        outline: { color: "#1f3a5f", width: n === 3 ? 1 : 1.8 } } }));
+    }
+    if (n === 3) {
+      for (const r of rings) {
+        const [lon, lat] = CENTERS[r.town];
+        const pos = [lon, lat - (r.i * 2000 + 1100) / 110750];
+        const t = `${LAYER[r.i]} ${PRICE[r.town][r.i]}`;
+        text.add(label(pos, t, narrow.matches ? 10 : 12.5, r.i === 2 ? "#b4470b" : "#111"));
+      }
+    } else {
+      for (const d of deals) pts.add(n < 2 ? marker(d.lonlat, "circle", "#c4123c", 9)
+        : marker(d.lonlat, SHAPE[d.ring], ["#c4123c", "#d9730d", "#6b3fa0"][d.ring], 11));
+    }
+    for (const [town, c] of Object.entries(CENTERS)) {
+      text.add(marker(c, "cross", "#111", 12));
+      text.add(label(c, town + "市區中心", narrow.matches ? 10 : 12, "#111", 9));
+    }
+    text.add(marker(HSR, "diamond", "#e8590c", 15));
+    text.add(label(HSR, "高鐵雲林站", narrow.matches ? 10 : 12, "#b4470b", 10));
+  }
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+
+  let current = 0, timer;
+  const stepBtns = STEPS.map((s, n) => {
+    const b = document.createElement("calcite-button");
+    b.textContent = s.name; b.scale = "s"; b.onclick = () => { stop(); show(n); };
+    $("#steps").append(b); return b;
+  });
+  const play = document.createElement("calcite-button");
+  play.scale = "s"; play.kind = "neutral"; $("#steps").append(play);
+  function stop() { clearInterval(timer); timer = null; play.textContent = "▶ 依序播放"; }
+  play.onclick = () => {
+    if (timer) return stop();
+    show(0); play.textContent = "❚❚ 暫停";
+    timer = setInterval(() => { show(current + 1); if (current === 3) stop(); }, 2200);
+  };
+  function show(n) {
+    current = n; draw(n);
+    stepBtns.forEach((b, i) => b.appearance = i === n ? "solid" : "outline");
+    $("#stepnote").textContent = STEPS[n].note;
+    $("#panel").innerHTML = STEPS[n].panel();
+  }
+  stop(); show(0);
+
+  const baseBtns = bases.map(([name, make], n) => {
+    const b = document.createElement("calcite-button");
+    b.textContent = name; b.scale = "s"; b.appearance = n ? "outline" : "solid";
+    b.onclick = () => { map.basemap = make(); baseBtns.forEach((x, i) => x.appearance = i === n ? "solid" : "outline"); };
+    $("#bases").append(b); return b;
+  });
+
+  // 桌機：步驟列浮在地圖上；手機：放在地圖上方
+  const place = () => (narrow.matches ? $("#stepSlot") : $("#mapSlot")).append($("#stepbar"));
+  narrow.addEventListener("change", () => { place(); draw(current); });
+  place();
+  await view.when();
+  const fit = () => {
+    view.padding = { top: narrow.matches ? 0 : $("#stepbar").offsetHeight + 16 };
+    view.goTo({ target: { type: "extent", xmin: 120.375, ymin: 23.653, xmax: 120.603, ymax: 23.768, spatialReference: { wkid: 4326 } } }, { animate: false });
+  };
+  requestAnimationFrame(fit);
+}
+</script>
+</body>
+</html>
