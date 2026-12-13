@@ -187,7 +187,7 @@ async function init3D() {
     "@arcgis/core/layers/GraphicsLayer", "@arcgis/core/views/3d/environment/SunLighting",
     "@arcgis/core/analysis/LineOfSightAnalysis"]);
   SunLighting = Sun;
-  const key = window.ARCGIS_API_KEY;
+  const key = ["localhost", "127.0.0.1"].includes(location.hostname) ? "" : window.ARCGIS_API_KEY; // 金鑰只認正式網址
   if (key) { const [esriConfig] = await $arcgis.import(["@arcgis/core/config"]); esriConfig.apiKey = key; }
   const layer = new GraphicsLayer({ elevationInfo: { mode: "relative-to-ground", offset: 25 } });
   for (const p of points) {
