@@ -1,0 +1,428 @@
+<!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題與答案：大學入學考試中心；地形與影像：各提供單位；碉樓、河道與道路座標：OpenStreetMap 貢獻者），
+  權利屬原權利人，不在上述範圍。
+-->
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>112 分科地理第 41 題 碉樓視域分析｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<script src="../114-09-10/config.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa p{margin:0 0 8px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  button.opt{font:inherit;padding:10px 14px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
+  .btns b{font-size:.92rem;min-width:4.5em}
+  #tip{background:#fff8e6;border-left:4px solid #e0a100;border-radius:6px;padding:6px 12px;margin:8px 0;min-height:1.7em}
+  .mapwrap{position:relative}
+  #view{height:max(420px,min(620px,calc(100vh - 160px)));border-radius:8px;overflow:hidden;background:#dfe5ee}
+  #panel{position:absolute;z-index:2;right:8px;bottom:28px;background:rgba(255,255,255,.95);border-radius:8px;padding:8px 12px;box-shadow:0 1px 4px rgba(0,0,0,.2);font-size:.88rem;line-height:1.5;width:232px}
+  #panel b.num{font-size:1.25rem;color:#123f70}
+  #panel p{margin:2px 0}
+  .key{display:flex;align-items:center;gap:6px;font-size:.82rem}
+  .key i{display:inline-block;width:12px;height:12px;border:1px solid #333;flex:none}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two{grid-template-columns:minmax(0,1fr)}
+    .card{padding:14px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+    .btns b{width:100%}
+    #view{height:56vh;min-height:340px}
+    #panel{position:static;width:auto;margin-top:8px;box-shadow:none;border:1px solid #d5dbe4;font-size:.92rem}
+  }
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>112 學年度　第 41 題（40–42 題組）</h2>
+    <div class="qa">
+      <p>中國四川省境內的丹巴縣是嘉絨藏族的主要聚居地。聚落多位於大渡河上游的山麓沖積扇，以梯田農業為主。農田冬種小麥夏種玉米，分別提供居民糧食與牲畜飼料。梯田的引水渠道周邊多種植生長快速且根系較深的白楊木，協助水道邊坡的穩定並且涵養水源。白楊木採取間隔砍伐方式，以維持一定數量的林木，並滿足居民柴火與建材的需求。沖積扇上另一種特殊景觀是以在地石塊堆砌而成的高聳碉樓，其用途據當地居民臆測，是可以作為盡早發現來犯敵人的軍事偵察，現在成為一種特殊的文化景觀。請問：</p>
+      <div>
+        <p><b>41.</b> 若要探究碉樓的建築目的是否如居民所述，可以使用下列哪些地理資訊系統的分析方法與資料？</p>
+        <p>甲、環域分析　乙、視域分析　丙、數值高程<br>丁、碉樓分布　戊、聚落分布</p>
+        <div class="opts" id="opts" data-answer="C">
+          <button class="opt" data-v="A">(A) 甲丙戊</button><button class="opt" data-v="B">(B) 甲丁戊</button>
+          <button class="opt" data-v="C">(C) 乙丙丁</button><button class="opt" data-v="D">(D) 乙丙戊</button>
+        </div>
+        <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group">
+        <calcite-tab-title selected data-tab="expl">解析</calcite-tab-title>
+        <calcite-tab-title data-tab="3d">3D 視域分析</calcite-tab-title>
+      </calcite-tab-nav>
+      <calcite-tab selected>
+        <p class="concept"><b>解題觀念：</b>先想清楚「要驗證什麼」，再挑分析方法和資料</p>
+        <p><b>答案：(C) 乙丙丁。</b>居民說碉樓是用來「盡早發現敵人」，要驗證的就是：<b>站在碉樓上，到底看得到哪裡？</b></p>
+        <table>
+          <tr><th>需要什麼</th><th>在這題的角色</th></tr>
+          <tr><td><b>乙、視域分析</b></td><td>方法：算出從某一點看得到、看不到的範圍</td></tr>
+          <tr><td><b>丙、數值高程</b></td><td>資料：地形起伏，才知道哪裡被山擋住</td></tr>
+          <tr><td><b>丁、碉樓分布</b></td><td>資料：觀測點在哪裡</td></tr>
+        </table>
+        <p>不需要的兩項：</p>
+        <ul>
+          <li><b>甲、環域分析：</b>只算「距離多少公尺以內」，不管中間有沒有山。河谷地形裡，距離近不代表看得到。</li>
+          <li><b>戊、聚落分布：</b>可以用來討論碉樓和村落的位置關係，但要回答「能不能盡早發現敵人」，重點是看得到哪些來路，不是聚落在哪。</li>
+        </ul>
+        <p><calcite-button id="go3d" scale="l">到丹巴河谷跑一次視域分析 →</calcite-button></p>
+        <p class="concept"><b>延伸思考</b>（非大考中心官方內容）<br>視域分析能檢驗「看不看得到」，不能證明「當初是不是為了這個目的蓋的」。探究時還要搭配文獻、口述歷史與建築本身的證據；<a href="http://tg.dili360.com/scenic/place/id/4451.htm" target="_blank" rel="noopener">相關介紹</a>指出，丹巴古碉的用途除了防禦，也有傳遞訊號、祈福避邪等說法。</p>
+      </calcite-tab>
+      <calcite-tab>
+        <div class="btns" id="steps"><b>步驟</b></div>
+        <div class="btns" id="obs"><b>觀測點</b></div>
+        <div class="btns" id="heights"><b>眼睛高度</b></div>
+        <div class="btns" id="dists"><b>看多遠</b></div>
+        <p id="tip">正在載入地形並計算視域，約需 10–30 秒…</p>
+        <div class="mapwrap">
+          <div id="view"></div>
+          <div id="panel" hidden></div>
+        </div>
+      </calcite-tab>
+    </calcite-tabs>
+
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid">
+        <div style="--c:#8a5a2b"><calcite-icon icon="altitude"></calcite-icon><span><small>地形高度（丙）</small>Esri ArcGIS World Elevation 高程服務</span></div>
+        <div style="--c:#b0402f"><calcite-icon icon="pin"></calcite-icon><span><small>碉樓位置（丁）、河道與道路</small>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 貢獻者（ODbL），2026 年 12 月取用</span></div>
+        <div style="--c:#1d5fa7"><calcite-icon icon="globe"></calcite-icon><span><small>衛星影像</small>Esri World Imagery（影像提供單位見地圖下方標示）</span></div>
+        <div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題</small>大考中心 112 學年度分科測驗地理考科試卷與答案</span></div>
+      </div>
+      <div class="two">
+        <div class="box how">
+          <h3><calcite-icon icon="calculator"></calcite-icon>計算方式</h3>
+          <p>把地形切成約 30 公尺的格子，從碉樓向四面八方逐格檢查視線有沒有被前面的地形擋住（含地球曲率）。目標高度以一個人 1.7 公尺計。「河道與道路」指分析距離內的大渡河、大金川、小金川與主要公路。</p>
+        </div>
+        <div class="box limit">
+          <h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3>
+          <p>地圖上只有 OpenStreetMap 已標記的碉樓，並非全部（丹巴現存碉樓數以百計），也沒有各碉樓的建造年代與實際高度；高度選項與碉樓外形為示意。未計樹木、建物、天氣與人眼辨識能力；可看距離是假設值。高程資料解析度有限，數值僅供教學參考。現在的公路不等於當年的來敵路線。</p>
+        </div>
+      </div>
+      <div class="box tool">
+        <h3><calcite-icon icon="code"></calcite-icon>製作工具</h3>
+        <p>本頁互動地圖以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作，具備強大的地圖與空間分析功能，並有豐富的<a href="https://developers.arcgis.com/javascript/latest/sample-code/" target="_blank" rel="noopener">應用範例</a>可參考。</p>
+        <p>搭配 AI 輔助開發時，以實際地理資料為基礎，配合 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a>，有助提升成果的可信度。如有後續開發應用需求，歡迎與互動國際討論。</p>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題與答案引自財團法人大學入學考試中心基金會公布之 112 學年度分科測驗地理考科試題及選擇題答案（https://www.ceec.edu.tw）。解析、互動地圖與圖解為互動國際自行製作，非大考中心官方解析。
+</footer>
+
+<script type="module">
+const $ = s => document.querySelector(s);
+const DATA = {"t":[[101.9035,30.82882],[101.90335,30.82891],[101.92032,30.82899],[101.90357,30.829],[101.90881,30.82969],[101.90856,30.8299],[101.90875,30.83007],[101.91314,30.83418],[101.91726,30.83444],[101.90753,30.83538],[101.91304,30.83639],[101.91405,30.83846],[101.94768,30.83875],[101.94793,30.83887],[101.91787,30.83989],[101.91841,30.84139],[101.9202,30.84191],[101.91014,30.84201],[101.92027,30.84232],[101.93797,30.8437],[101.91406,30.84532],[101.92363,30.84872],[101.93377,30.85217],[101.93442,30.85218],[101.93437,30.85226],[101.93681,30.85304],[101.94083,30.8535],[101.94312,30.85467],[101.94641,30.85625],[101.94059,30.8564],[101.94531,30.85673],[101.94139,30.85836],[101.94324,30.85985],[101.94131,30.8607],[101.92383,30.86762],[101.92389,30.8677],[101.92442,30.8687],[101.93827,30.88273],[101.93554,30.88294],[101.93554,30.88325],[101.9381,30.8844],[101.93575,30.88456],[101.93628,30.88507],[101.93971,30.88582],[101.93775,30.88613],[101.93877,30.88668],[101.92907,30.88711],[101.93897,30.88968],[101.93611,30.8897],[101.92732,30.88992],[101.94184,30.89092],[101.93655,30.89231],[101.93685,30.89245],[101.9371,30.89266],[101.93332,30.89271],[101.94309,30.89301],[101.9411,30.89336],[101.94582,30.89397],[101.94531,30.89463],[101.94072,30.89536],[101.93278,30.89654],[101.93653,30.89689],[101.94444,30.89863],[101.94119,30.89925],[101.94275,30.8997]],"r":[[[101.901,30.8773],[101.8983,30.8778],[101.8969,30.8784],[101.896,30.8788],[101.8952,30.879],[101.8943,30.8795],[101.8938,30.8799],[101.8927,30.8805],[101.892,30.8807],[101.8917,30.8809]],[[101.8777,30.8953],[101.8777,30.8942],[101.8784,30.892],[101.8795,30.8889],[101.8801,30.8869],[101.8804,30.8858],[101.8803,30.8851],[101.8799,30.8824],[101.8797,30.8812],[101.8808,30.8804],[101.8823,30.8804],[101.8833,30.8802],[101.8852,30.8805],[101.8863,30.8813],[101.8883,30.8823],[101.8892,30.8824],[101.8907,30.882],[101.8925,30.881],[101.8951,30.8798],[101.8974,30.8789],[101.9011,30.8779],[101.9041,30.8776]],[[101.9015,30.8789],[101.9011,30.8775]],[[101.9474,30.9245],[101.9467,30.9232],[101.9464,30.9227],[101.9457,30.9221],[101.9451,30.9212],[101.9446,30.9208],[101.9442,30.9204],[101.9435,30.92],[101.9429,30.919],[101.9427,30.9183],[101.9423,30.9177],[101.9418,30.9174],[101.9415,30.9168],[101.9413,30.9164],[101.9412,30.9159],[101.9412,30.9153],[101.941,30.9148],[101.9409,30.9143],[101.9405,30.9139],[101.9402,30.9133],[101.9399,30.913],[101.9395,30.9127],[101.9391,30.9123],[101.9387,30.9118],[101.9381,30.9115],[101.937,30.9112],[101.9365,30.9109],[101.9362,30.9103],[101.9366,30.9099],[101.9362,30.9092],[101.9351,30.9087],[101.934,30.9082],[101.9335,30.9083],[101.9328,30.9082],[101.9322,30.9075],[101.9312,30.9064],[101.9304,30.9059],[101.9299,30.9051],[101.9295,30.9046],[101.929,30.9041],[101.9286,30.9038],[101.9279,30.9031],[101.926,30.9026],[101.9254,30.9021],[101.925,30.9018],[101.9231,30.9011],[101.9227,30.8999],[101.9229,30.8994],[101.9235,30.899],[101.923,30.8978],[101.9227,30.8974],[101.9223,30.8968],[101.9218,30.8965],[101.9207,30.8962],[101.9198,30.896],[101.9178,30.8947],[101.9173,30.8937],[101.9165,30.8925],[101.9158,30.8921],[101.9148,30.892],[101.9143,30.8919],[101.9136,30.8912],[101.9128,30.8904],[101.9123,30.8894],[101.912,30.889],[101.9109,30.8879],[101.91,30.8869],[101.9097,30.886],[101.9093,30.8855],[101.9084,30.8847],[101.907,30.8842],[101.9065,30.8841],[101.9058,30.8841],[101.9053,30.8837],[101.9048,30.883],[101.9038,30.882],[101.9033,30.8815],[101.9022,30.88],[101.9018,30.8795],[101.9015,30.879],[101.9015,30.8789]],[[101.9041,30.8776],[101.9054,30.8768],[101.9072,30.8742],[101.9082,30.8708],[101.9094,30.8683],[101.9129,30.864],[101.9141,30.8638],[101.9162,30.8613],[101.9189,30.8599],[101.9202,30.8592],[101.9213,30.8578],[101.9225,30.8566],[101.9239,30.8561],[101.9291,30.8528],[101.9298,30.8512],[101.9307,30.8494],[101.931,30.8484],[101.9321,30.8472],[101.9324,30.8461],[101.9331,30.8436],[101.9347,30.842],[101.9339,30.84],[101.9333,30.839],[101.9328,30.8367],[101.9354,30.8329],[101.9364,30.8276],[101.939,30.8221],[101.939,30.8198]],[[101.9486,30.9241],[101.9473,30.9228],[101.9462,30.9219],[101.9455,30.9209],[101.9445,30.9202],[101.9437,30.9195],[101.9433,30.9188],[101.9432,30.9182],[101.942,30.9166],[101.9416,30.9156],[101.9414,30.9141],[101.9409,30.913],[101.9406,30.9126],[101.9395,30.912],[101.9385,30.9112],[101.9378,30.9107],[101.937,30.9089],[101.9364,30.9083],[101.9352,30.908],[101.9345,30.908],[101.9333,30.9076],[101.9308,30.9054],[101.9299,30.904],[101.9291,30.9029],[101.928,30.9024],[101.9268,30.9024],[101.9261,30.9021],[101.9258,30.9017],[101.9255,30.901],[101.9251,30.9003],[101.9243,30.9],[101.924,30.8996],[101.9236,30.8977],[101.9226,30.8966],[101.9201,30.8957],[101.9193,30.8943],[101.9181,30.8938],[101.9175,30.8914],[101.9161,30.8913],[101.9141,30.8904],[101.9125,30.8884],[101.9112,30.8875],[101.9098,30.8852],[101.9084,30.8842],[101.9075,30.8837],[101.9064,30.8828],[101.906,30.8822],[101.9048,30.8809],[101.9028,30.879],[101.9035,30.8782],[101.9041,30.8776]],[[101.8917,30.8809],[101.8909,30.8814],[101.8904,30.8819],[101.8896,30.8821],[101.8885,30.8819]],[[101.9392,30.8162],[101.9389,30.817],[101.9386,30.8185],[101.938,30.8201],[101.9378,30.8217],[101.9376,30.8229],[101.9366,30.8253],[101.9361,30.8261],[101.936,30.8268],[101.9357,30.8275],[101.9354,30.8289],[101.9348,30.8299],[101.9342,30.8312],[101.934,30.8319],[101.9338,30.8326],[101.9332,30.8331],[101.9331,30.8337],[101.9331,30.8344],[101.9321,30.8361],[101.932,30.8367],[101.9324,30.8386],[101.9325,30.8393],[101.9329,30.8403],[101.933,30.8409],[101.9328,30.842],[101.9324,30.8427],[101.9318,30.8443],[101.9315,30.8449],[101.9313,30.8454],[101.931,30.8462],[101.9304,30.847],[101.9296,30.8483],[101.9289,30.849],[101.9287,30.8497],[101.9285,30.8505],[101.9279,30.8512],[101.9275,30.8517],[101.9271,30.8522],[101.9265,30.8524],[101.926,30.8528],[101.9255,30.8531],[101.925,30.8533],[101.9243,30.8538],[101.9232,30.854],[101.9222,30.8549],[101.922,30.8553],[101.9218,30.8558],[101.9215,30.8561],[101.9209,30.8564],[101.9199,30.8576],[101.9193,30.8581],[101.9178,30.8593],[101.9167,30.8601],[101.9161,30.8604],[101.9157,30.8607],[101.9152,30.8612],[101.914,30.8622],[101.9123,30.8633],[101.9119,30.8638],[101.9114,30.8651],[101.9109,30.8658],[101.91,30.8662],[101.9094,30.8669],[101.9086,30.8679],[101.9081,30.8689],[101.9075,30.8698],[101.9071,30.8709],[101.9069,30.8716],[101.9067,30.8736],[101.9056,30.8755],[101.9048,30.8764],[101.904,30.8767],[101.9023,30.877],[101.9018,30.8771],[101.901,30.8773]],[[101.9011,30.8775],[101.901,30.8773]],[[101.8792,30.8806],[101.8792,30.8813],[101.8793,30.8823],[101.8795,30.8831],[101.8798,30.8839],[101.8798,30.8851],[101.8796,30.8858],[101.8793,30.8871],[101.8791,30.8878],[101.8788,30.889],[101.8786,30.8896],[101.8784,30.8901],[101.8781,30.891],[101.8778,30.8918],[101.8776,30.8923],[101.8773,30.893],[101.877,30.894],[101.8768,30.8946],[101.8767,30.8951]],[[101.8759,30.8795],[101.8778,30.8795],[101.8785,30.8801],[101.8796,30.8803],[101.8808,30.8804]],[[101.8842,30.8801],[101.8836,30.8801],[101.8827,30.8801],[101.8821,30.88],[101.8812,30.8799],[101.8798,30.8798],[101.8794,30.88]],[[101.8792,30.8805],[101.8794,30.88]],[[101.8885,30.8819],[101.8876,30.8815],[101.8869,30.881],[101.8863,30.8804],[101.8853,30.88],[101.8846,30.88],[101.8842,30.8801]],[[101.8792,30.8806],[101.8792,30.8805]],[[101.8792,30.8806],[101.8785,30.8805],[101.878,30.8803],[101.8773,30.8799],[101.8763,30.8798],[101.8757,30.8797]]]};
+
+// ── 作答 ──
+let chosen;
+$("#opts").onclick = e => {
+  if (!e.target.dataset.v) return;
+  chosen = e.target.dataset.v;
+  $("#opts").querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === e.target));
+};
+$("#submit").onclick = () => {
+  if (!chosen) { alert("先選一個答案再看解析。"); return; }
+  const a = $("#opts").dataset.answer;
+  $("#opts").querySelectorAll(".opt").forEach(b => {
+    b.disabled = true; b.classList.remove("sel");
+    if (b.dataset.v === a) b.classList.add("right"); else if (b.dataset.v === chosen) b.classList.add("wrong");
+  });
+  $("#score").textContent = chosen === a ? "答對了！" : `正確答案是 (${a})。`;
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+const open3D = () => init3D().catch(err => {
+  console.error(err); $("#tip").textContent = "地圖或地形資料載入失敗，請重新整理頁面再試一次。";
+});
+$("#go3d").onclick = () => { $('calcite-tab-title[data-tab="3d"]').click(); $("calcite-tabs").scrollIntoView({ behavior: "smooth" }); open3D(); };
+for (const type of ["click", "calciteTabsActivate"]) $('calcite-tab-title[data-tab="3d"]').addEventListener(type, open3D);
+
+// ── 視域分析（格網） ──
+const EXT = { xmin: 101.875, ymin: 30.815, xmax: 101.975, ymax: 30.925 };
+const M_LON = 111320 * Math.cos(30.87 * Math.PI / 180), M_LAT = 110900;
+const CELL = 30;
+const W = Math.round((EXT.xmax - EXT.xmin) * M_LON / CELL), H = Math.round((EXT.ymax - EXT.ymin) * M_LAT / CELL);
+const DX = (EXT.xmax - EXT.xmin) / W * M_LON, DY = (EXT.ymax - EXT.ymin) / H * M_LAT;
+const cellLon = i => EXT.xmin + (i + .5) / W * (EXT.xmax - EXT.xmin);
+const cellLat = j => EXT.ymax - (j + .5) / H * (EXT.ymax - EXT.ymin);
+const toCell = ([lon, lat]) => [Math.min(W - 1, Math.max(0, Math.floor((lon - EXT.xmin) / (EXT.xmax - EXT.xmin) * W))),
+  Math.min(H - 1, Math.max(0, Math.floor((EXT.ymax - lat) / (EXT.ymax - EXT.ymin) * H)))];
+const CURVE = .87 / (2 * 6371000); // 地球曲率（含大氣折射）
+let Z; // 每格高程
+
+function viewshed(pos, eye, radius) {
+  const [oi, oj] = toCell(pos), oz = Z[oj * W + oi] + eye;
+  const seen = new Uint8Array(W * H);
+  seen[oj * W + oi] = 1;
+  const n = Math.ceil(2 * Math.PI * radius / CELL * 1.5);
+  for (let k = 0; k < n; k++) {
+    const a = k / n * 2 * Math.PI, ux = Math.sin(a), uy = -Math.cos(a);
+    let max = -Infinity;
+    for (let d = CELL; d <= radius; d += CELL) {
+      const i = Math.round(oi + ux * d / DX), j = Math.round(oj + uy * d / DY);
+      if (i < 0 || j < 0 || i >= W || j >= H) break;
+      const c = j * W + i, z = Z[c] - d * d * CURVE;
+      if ((z + 1.7 - oz) / d >= max) seen[c] = 1;
+      max = Math.max(max, (z - oz) / d);
+    }
+  }
+  return seen;
+}
+// 兩座碉樓之間是否互相看得到（兩端都在同一高度）
+function canSee(p, q, eye) {
+  const [ai, aj] = toCell(p), [bi, bj] = toCell(q);
+  const az = Z[aj * W + ai] + eye, bz = Z[bj * W + bi] + eye;
+  const len = Math.hypot((bi - ai) * DX, (bj - aj) * DY), steps = Math.floor(len / CELL);
+  for (let s = 1; s < steps; s++) {
+    const t = s / steps, i = Math.round(ai + (bi - ai) * t), j = Math.round(aj + (bj - aj) * t);
+    const d = len * t;
+    if (Z[j * W + i] + d * (len - d) * CURVE > az + (bz - az) * t) return false;
+  }
+  return true;
+}
+const dist = (p, q) => Math.hypot((p[0] - q[0]) * M_LON, (p[1] - q[1]) * M_LAT);
+const near = p => DATA.t.reduce((a, b) => dist(b, p) < dist(a, p) ? b : a);
+
+const POSTS = [
+  { name: "梭坡・莫洛村一帶", p: near([101.9344, 30.8522]) },
+  { name: "左比一帶", p: near([101.9432, 30.8599]) },
+  { name: "中路一帶", p: near([101.9411, 30.8933]) },
+  { name: "呷拉一帶", p: near([101.9088, 30.8299]) },
+  { name: `全部 ${DATA.t.length} 座`, p: null }
+];
+const STEPS = [
+  { name: "① 放上資料", note: "丙（地形）是腳下的 3D 地形，丁（碉樓分布）是白色的碉樓。有了這兩樣資料，還需要一個分析方法。" },
+  { name: "② 甲 環域", note: "環域只畫「距離以內」的圓。圓裡有很多地方其實躲在山後面，光用距離回答不了「看不看得到」。" },
+  { name: "③ 乙 視域", note: "黃色是從觀測點看得到的地方，其餘被地形擋住。比比看「站在地面」和「碉樓頂」差多少；也可以換觀測點、距離，或直接點地圖上任何一處。" }
+];
+
+let started = false;
+async function init3D() {
+  if (started) return;
+  started = true;
+  const [Map, SceneView, Graphic, GraphicsLayer, ElevationLayer, MediaLayer, ImageElement, Georeference, Extent, Multipoint] = await $arcgis.import([
+    "@arcgis/core/Map", "@arcgis/core/views/SceneView", "@arcgis/core/Graphic", "@arcgis/core/layers/GraphicsLayer",
+    "@arcgis/core/layers/ElevationLayer", "@arcgis/core/layers/MediaLayer", "@arcgis/core/layers/support/ImageElement",
+    "@arcgis/core/layers/support/ExtentAndRotationGeoreference", "@arcgis/core/geometry/Extent", "@arcgis/core/geometry/Multipoint"]);
+  const key = ["localhost", "127.0.0.1"].includes(location.hostname) ? "" : window.ARCGIS_API_KEY; // 金鑰只認正式網址
+  if (key) { const [esriConfig] = await $arcgis.import(["@arcgis/core/config"]); esriConfig.apiKey = key; }
+
+  const geo = new Georeference({ extent: new Extent({ ...EXT, spatialReference: { wkid: 4326 } }) });
+  const media = new MediaLayer({ source: [] });
+  const flat = new GraphicsLayer({ elevationInfo: { mode: "on-the-ground" } });
+  const towers = new GraphicsLayer({ elevationInfo: { mode: "relative-to-ground" } });
+  const labels = new GraphicsLayer({ elevationInfo: { mode: "relative-to-ground", offset: 30 } });
+  const view = new SceneView({ container: "view", popupEnabled: false,
+    map: new Map({ basemap: key ? "arcgis/imagery/standard" : "satellite", ground: "world-elevation", layers: [media, flat, towers, labels] }),
+    environment: { lighting: { type: "virtual" } },
+    camera: look([101.928, 30.857], 9500, 22, 50) });
+  window.sceneView = view;
+
+  // 河道與道路（來敵可能經過的通道）
+  for (const path of DATA.r) flat.add(new Graphic({ geometry: { type: "polyline", paths: [path] },
+    symbol: { type: "simple-line", color: [90, 200, 255, .9], width: 1.6 } }));
+
+  const place = (text, lon, lat, color, size = 12) => labels.add(new Graphic({ geometry: { type: "point", longitude: lon, latitude: lat },
+    symbol: { type: "point-3d", symbolLayers: [{ type: "text", text, size, material: { color: "white" }, halo: { color, size: 1.6 }, font: { weight: "bold" } }] } }));
+  place("丹巴縣城", 101.886, 30.879, "#333");
+  place("大渡河", 101.9215, 30.8577, "#0b5f86"); place("小金川", 101.919, 30.8945, "#0b5f86"); place("大金川", 101.881, 30.886, "#0b5f86");
+  place("梭坡", 101.9318, 30.8485, "#5a3a10"); place("中路", 101.937, 30.899, "#5a3a10"); place("呷拉", 101.908, 30.842, "#5a3a10");
+
+  // 碉樓：放大的示意柱體
+  const tower = DATA.t.map(([lon, lat]) => {
+    const g = new Graphic({ attributes: { p: [lon, lat] }, geometry: { type: "point", longitude: lon, latitude: lat } });
+    towers.add(g); return g;
+  });
+  const cube = (color, h) => ({ type: "point-3d", symbolLayers: [{ type: "object", resource: { primitive: "cube" }, width: h / 3, depth: h / 3, height: h, anchor: "bottom", material: { color } }] });
+  const marker = new Graphic({ geometry: { type: "point", longitude: DATA.t[0][0], latitude: DATA.t[0][1] }, visible: false }); towers.add(marker);
+  const eyeLabel = new Graphic({ geometry: marker.geometry, visible: false,
+    symbol: { type: "point-3d", symbolLayers: [{ type: "text", text: "觀測點", size: 13, material: { color: "white" }, halo: { color: "#006d7a", size: 2 }, font: { weight: "bold" } }],
+      verticalOffset: { screenLength: 34, maxWorldLength: 900, minWorldLength: 40 }, callout: { type: "line", color: "white", size: 1.4 } } });
+  labels.add(eyeLabel);
+
+  // 高程取樣
+  const elevation = new ElevationLayer({ url: "https://elevation3d.arcgis.com/arcgis/rest/services/WorldElevation3D/Terrain3D/ImageServer" });
+  const points = [];
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) points.push([cellLon(i), cellLat(j)]);
+  Z = new Float32Array(W * H);
+  const sampler = await elevation.createElevationSampler(new Extent({ ...EXT, spatialReference: { wkid: 4326 } }), { demResolution: 30 });
+  const result = sampler.queryElevation(new Multipoint({ points, spatialReference: { wkid: 4326 } }));
+  result.points.forEach((p, c) => Z[c] = p[2]);
+
+  const routeCells = new Set();
+  for (const path of DATA.r) for (let s = 1; s < path.length; s++) {
+    const a = path[s - 1], b = path[s], n = Math.ceil(dist(a, b) / 20);
+    for (let k = 0; k <= n; k++) {
+      const p = [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n];
+      if (p[0] > EXT.xmin && p[0] < EXT.xmax && p[1] > EXT.ymin && p[1] < EXT.ymax) { const [i, j] = toCell(p); routeCells.add(j * W + i); }
+    }
+  }
+
+  const state = { step: 2, post: 0, custom: null, eye: 25, radius: 3000 };
+  const mark = (box, list, get, set) => list.forEach(([text, value]) => {
+    const b = document.createElement("calcite-button"); b.scale = "s"; b.appearance = "outline"; b.textContent = text;
+    b._on = () => get() === value;
+    b.onclick = () => { set(value); draw(); };
+    $(box).append(b);
+  });
+  mark("#steps", STEPS.map((s, n) => [s.name, n]), () => state.step, v => state.step = v);
+  mark("#obs", POSTS.map((s, n) => [s.name, n]), () => state.custom ? -1 : state.post, v => { state.post = v; state.custom = null; if (state.step < 1) state.step = 2;
+    const p = POSTS[v].p; view.goTo(p ? look(p, 8000, 20, 52) : look([101.925, 30.866], 15000, 0, 30), { duration: 1500 }).catch(() => {}); });
+  mark("#heights", [["站在地面 1.7 m", 1.7], ["碉樓頂 25 m", 25], ["碉樓頂 45 m", 45]], () => state.eye, v => { state.eye = v; if (state.step < 2) state.step = 2; });
+  mark("#dists", [["1 公里", 1000], ["3 公里", 3000], ["5 公里", 5000]], () => state.radius, v => { state.radius = v; if (state.step < 1) state.step = 2; });
+
+  const circle = ([lon, lat], r) => Array.from({ length: 73 }, (_, k) => {
+    const a = k / 72 * 2 * Math.PI; return [lon + r * Math.sin(a) / M_LON, lat + r * Math.cos(a) / M_LAT];
+  });
+  let rings = [];
+  function draw() {
+    document.querySelectorAll("#steps,#obs,#heights,#dists").forEach(box => box.querySelectorAll("calcite-button").forEach(b => b.appearance = b._on() ? "solid" : "outline"));
+    const all = !state.custom && !POSTS[state.post].p;
+    const pos = state.custom || POSTS[state.post].p;
+    const sources = all ? DATA.t : [pos];
+    tower.forEach(g => g.symbol = !all && g.attributes.p === pos ? cube("#00e5ff", 260) : cube("#ffffff", 130));
+    marker.visible = !!state.custom;
+    if (state.custom) { marker.geometry = { type: "point", longitude: pos[0], latitude: pos[1] }; marker.symbol = cube("#00e5ff", 260); }
+    eyeLabel.visible = !all;
+    if (!all) eyeLabel.geometry = { type: "point", longitude: pos[0], latitude: pos[1] };
+
+    rings.forEach(r => flat.remove(r));
+    rings = state.step >= 1 && !all ? [new Graphic({ geometry: { type: "polygon", rings: [circle(pos, state.radius)] },
+      symbol: { type: "simple-fill", color: state.step === 1 ? [200, 120, 255, .35] : [0, 0, 0, 0], outline: { color: [255, 255, 255], width: 2, style: state.step === 1 ? "solid" : "dash" } } })]
+      : [];
+    flat.addMany(rings);
+
+    // 每格：幾座碉樓看得到；是否在任何一座的距離內
+    const count = new Uint16Array(W * H), inRange = new Uint8Array(W * H);
+    for (const s of sources) {
+      const seen = viewshed(s, state.eye, state.radius), [oi, oj] = toCell(s);
+      const rx = Math.ceil(state.radius / DX), ry = Math.ceil(state.radius / DY);
+      for (let j = Math.max(0, oj - ry); j <= Math.min(H - 1, oj + ry); j++)
+        for (let i = Math.max(0, oi - rx); i <= Math.min(W - 1, oi + rx); i++) {
+          if (Math.hypot((i - oi) * DX, (j - oj) * DY) > state.radius) continue;
+          const c = j * W + i; inRange[c] = 1; if (seen[c]) count[c]++;
+        }
+    }
+    let range = 0, visible = 0, road = 0, roadSeen = 0;
+    const image = new ImageData(W, H);
+    for (let c = 0; c < W * H; c++) {
+      if (!inRange[c]) continue;
+      range++; if (count[c]) visible++;
+      if (routeCells.has(c)) { road++; if (count[c]) roadSeen++; }
+      let color = null;
+      if (state.step === 1 && all) color = [200, 120, 255, 110];
+      else if (state.step === 2 && count[c]) color = !all ? [255, 230, 0, 150] : count[c] >= 15 ? [235, 40, 30, 165] : count[c] >= 5 ? [255, 140, 0, 160] : [255, 230, 0, 140];
+      if (color) image.data.set(color, c * 4);
+    }
+    // 3D 視圖只改影像內容不會重畫，每次換一個新的影像元素
+    media.source.elements.removeAll();
+    media.source.elements.add(new ImageElement({ image, georeference: geo }));
+
+    const km2 = n => (n * DX * DY / 1e6).toFixed(1), pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+    const panel = $("#panel");
+    panel.hidden = state.step === 0;
+    const legend = `<div class="key"><i style="background:#fff"></i>碉樓（外形放大示意）</div><div class="key"><i style="background:#5ac8ff;height:4px"></i>河道與道路</div>`;
+    const who = state.custom ? "你點的位置" : POSTS[state.post].name;
+    if (state.step === 1) panel.innerHTML = `<p><b>環域：</b>${who}</p><p>距離 ${state.radius / 1000} 公里內<br><b class="num">${km2(range)}</b> 平方公里</p><p>環域把圓裡全部算進來，看不出哪裡被山擋住。</p>` + legend;
+    else if (state.step === 2) {
+      let others = "";
+      if (!all) {
+        const list = DATA.t.filter(t => t !== pos && dist(t, pos) <= state.radius);
+        others = `<p>看得到其他碉樓<br>${list.length ? `<b class="num">${list.filter(t => canSee(pos, t, state.eye)).length}</b> / ${list.length} 座` : "<b>範圍內沒有</b>"}</p>`;
+      }
+      panel.innerHTML = `<p><b>視域：</b>${who}</p><p>圓內看得到<br><b class="num">${pct(visible, range)}%</b>（${km2(visible)} / ${km2(range)} km²）</p>
+        <p>河道與道路看得到<br><b class="num">${road ? pct(roadSeen, road) + "%" : "範圍內沒有"}</b></p>${others}` + (all ?
+        `<div class="key"><i style="background:#ffe600"></i>1–4 座看得到</div><div class="key"><i style="background:#ff8c00"></i>5–14 座</div><div class="key"><i style="background:#eb281e"></i>15 座以上</div>` : "") + legend;
+    }
+    $("#tip").textContent = state.step === 2 && all
+      ? "把所有標記到的碉樓合起來看：顏色愈紅，愈多座碉樓看得到。藍線（河道與道路）有多少被蓋到，就是檢驗居民說法的線索。"
+      : STEPS[state.step].note;
+  }
+
+  view.on("click", async e => {
+    const hit = await view.hitTest(e, { include: [towers] });
+    const g = hit.results[0]?.graphic;
+    let p = g?.attributes?.p;
+    if (!p) {
+      const m = e.mapPoint;
+      if (!m || m.longitude < EXT.xmin || m.longitude > EXT.xmax || m.latitude < EXT.ymin || m.latitude > EXT.ymax) return;
+      p = [m.longitude, m.latitude];
+    }
+    state.custom = p;
+    if (state.step < 1) state.step = 2;
+    draw();
+  });
+
+  draw();
+}
+
+// 對準河谷（高度約 2,100 m）的鏡頭：距離（公尺）、方位、傾角
+function look([lon, lat], range, heading, tilt) {
+  const h = heading * Math.PI / 180, t = tilt * Math.PI / 180, out = range * Math.sin(t);
+  return { position: { longitude: lon - out * Math.sin(h) / M_LON, latitude: lat - out * Math.cos(h) / M_LAT, z: 2100 + range * Math.cos(t) }, heading, tilt };
+}
+</script>
+</body>
+</html>
