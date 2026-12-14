@@ -263,7 +263,7 @@ let showStep = () => {};
 
   const marks = new GraphicsLayer(), sand = new GraphicsLayer();
   const view = new MapView({ container: "view", map: new Map({ basemap: key ? "arcgis/imagery/standard" : "satellite", layers: [marks, sand] }),
-    center: [13.7315, 43.3112], scale: matchMedia("(max-width:760px)").matches ? 24000 : 14000, rotation: 90, popupEnabled: false, constraints: { snapToZoom: false } });
+    center: [13.7315, 43.3112], scale: matchMedia("(max-width:760px)").matches ? 34000 : 14000, rotation: 90, popupEnabled: false, constraints: { snapToZoom: false } });
   view.ui.add(new ScaleBar({ view, unit: "metric" }), "bottom-left");
 
   document.querySelectorAll("#rot calcite-button").forEach(b => b.onclick = () => {
