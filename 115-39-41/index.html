@@ -1,0 +1,242 @@
+<!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題、原圖與答案：大學入學考試中心；底圖與影像：各提供單位；座標資料：OpenStreetMap 貢獻者等），
+  權利屬原權利人，不在上述範圍。
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>115 分科地理第 39–41 題 馬太鞍沖積扇｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<script src="../114-09-10/config.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa>.figs{position:sticky;top:8px}
+  figure{margin:0 0 6px}
+  .zoom{max-width:100%;height:auto;display:block;margin:0 auto;cursor:zoom-in;border-radius:6px}
+  .opts{display:grid;grid-template-columns:1fr;gap:6px}
+  button.opt{font:inherit;padding:8px 12px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left;line-height:1.5}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  label.fill{display:block;font-size:.95rem;margin-top:6px}
+  label.fill input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #b9c3d1;border-radius:8px}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .answer{border:1.5px solid #1b7f3b;background:#f1faf3;border-radius:8px;padding:8px 14px;margin:8px 0}
+  .answer p{margin:4px 0}
+  .mine{color:#5a6475;font-size:.92rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px}
+  .mapwrap{position:relative}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1400px,220vw);max-width:none;cursor:zoom-out;background:#fff}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  [hidden]{display:none!important}
+  .opts{grid-template-columns:1fr 1fr}
+  #fig9{width:100%;max-height:calc(100vh - 90px);object-fit:contain}
+  #ansChart,#prof{width:100%;height:auto;display:block;user-select:none}
+  #ansChart .h{cursor:ns-resize;touch-action:none}
+  #ansChart .h:focus{outline:none}
+  #ansChart .h:focus circle.dot{stroke:#f2a900;stroke-width:4}
+  textarea{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #b9c3d1;border-radius:8px;resize:vertical}
+  .tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+  .view{border-radius:8px;overflow:hidden;background:#dfe5ee}
+  #view3d{height:min(72vh,600px);min-height:440px}
+  #view2d{height:min(48vh,420px);min-height:300px}
+  #prof{max-height:max(240px,calc(100vh - 560px));margin-top:6px}
+  .swatch{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:4px}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two{grid-template-columns:minmax(0,1fr)}
+    .qa>.figs{position:static}
+    .card{padding:14px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+    #fig9{max-height:none}
+    #ansChart text,#prof text{font-size:21px}
+    calcite-tab h2{font-size:1.1rem}
+    .opts{grid-template-columns:1fr 1fr}
+    #view3d{height:60vh;min-height:360px}
+    #view2d{height:46vh;min-height:300px}
+    #prof{max-height:none}
+  }
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>115 學年度　第 39–41 題</h2>
+    <p>「馬太鞍」為花東縱谷的地名之一，其意思為「樹豆」，此處地勢平坦、土壤肥沃，過去因樹豆廣布而得名。馬太鞍溪流經此處，分隔出光復鄉與鳳林鎮。2025 年 9 月樺加沙颱風降雨導致馬太鞍溪上游堰塞湖潰壩，造成嚴重災情。圖 9 為馬太鞍溪下游災害前的衛星影像套疊等高線地形圖。請問：</p>
+    <div class="qa">
+      <div class="figs">
+        <figure><img id="fig9" class="zoom" src="img/official-115-fig9.png" alt="圖 9：馬太鞍溪下游衛星影像套疊等高線地形圖，標有堤防、嚴重受災位置與甲乙丙丁剖面線"><figcaption class="src">圖 9（大考中心原圖），引自 115 學年度分科測驗地理考科試卷。點圖可放大。</figcaption></figure>
+      </div>
+      <div>
+        <p><b>39.</b> 題文中所描述的地區最可能以哪個原住民族為主？</p>
+        <div class="opts" data-q="39" data-answer="D">
+          <button class="opt" data-v="A">(A) 鄒族</button><button class="opt" data-v="B">(B) 排灣族</button>
+          <button class="opt" data-v="C">(C) 泰雅族</button><button class="opt" data-v="D">(D) 阿美族</button>
+        </div>
+        <p><b>40.</b> 根據題文，圖 9 中的光復市街最主要分布於何種地形之上？</p>
+        <div class="opts" data-q="40" data-answer="C">
+          <button class="opt" data-v="A">(A) 河階</button><button class="opt" data-v="B">(B) 海階</button>
+          <button class="opt" data-v="C">(C) 沖積扇</button><button class="opt" data-v="D">(D) 三角洲</button>
+        </div>
+        <p><b>41.</b>（非選擇題）請根據圖 9 的等高線地形圖，完成甲點到丁點之間的地形剖面圖（3 分），並從災害定義的觀點，以河床相對高度和洪水動線為推論依據，限 40 字內說明此次潰壩事件造成災情嚴重的可能原因（4 分）。</p>
+        <p class="src">上下拖曳乙、丙、丁三個圓點到正確高度（紅線是作答區已畫好的部分，依評分原則重繪）。</p>
+        <svg id="ansChart" viewBox="0 0 640 340" role="group" aria-label="甲到丁地形剖面作答圖"></svg>
+        <label class="fill">推論依據（40 字內）<textarea id="why" rows="2" maxlength="40" placeholder="因為……，因此洪水……"></textarea></label>
+        <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group">
+        <calcite-tab-title selected data-tab="expl">解析</calcite-tab-title>
+        <calcite-tab-title data-tab="fan">3D 沖積扇</calcite-tab-title>
+        <calcite-tab-title data-tab="sec">剖面與淹水</calcite-tab-title>
+      </calcite-tab-nav>
+
+      <calcite-tab selected>
+        <p class="concept"><b>第 39 題解題觀念：</b>臺灣原住民族的主要分布區域</p>
+        <p><b>第 39 題：(D) 阿美族。</b>題文的位置是花東縱谷的光復鄉，馬太鞍是阿美族的傳統部落，花東縱谷與海岸一帶也是阿美族主要的分布區。</p>
+        <ul>
+          <li><b>(A) 鄒族：</b>主要分布在嘉義阿里山一帶。</li>
+          <li><b>(B) 排灣族：</b>主要分布在屏東與臺東南部的山區。</li>
+          <li><b>(C) 泰雅族：</b>主要分布在北部與中部山區。</li>
+        </ul>
+
+        <p class="concept"><b>第 40 題解題觀念：</b>河流出山口後坡度變緩、堆積物向外散開，形成扇形地形；等高線大致呈同心弧狀，向下游凸出</p>
+        <p><b>第 40 題：(C) 沖積扇。</b>圖 9 西側是陡峭山地，馬太鞍溪出山後，高度由西向東緩緩下降（約 180 公尺降到 110 公尺），等高線間距大而均勻、呈弧狀向外展開，光復市街就位在扇面上。</p>
+        <ul>
+          <li><b>(A) 河階：</b>河階是高出河床的平坦階地，階面邊緣有陡崖，等高線會出現「疏、密、疏」的階梯狀排列。</li>
+          <li><b>(B) 海階：</b>海階位於海岸邊；這裡在花東縱谷內，與海之間隔著海岸山脈。</li>
+          <li><b>(D) 三角洲：</b>三角洲形成於河流注入海洋或湖泊處；這裡不是河口。</li>
+        </ul>
+        <p><calcite-button id="goFan" scale="l">到 3D 地圖看扇形 →</calcite-button></p>
+
+        <p class="concept"><b>第 41 題解題觀念：</b>讀等高線畫剖面；自然事件對人的生命財產造成損害，才稱為災害</p>
+        <p><b>第 41 題</b>（非選擇題，以下依大考中心公布的滿分參考答案與評分原則）</p>
+        <div class="answer">
+          <p><b>地形剖面：</b>由已畫好的 120 公尺端點，依序連到乙（118）、丙（116）、丁（114 公尺）。</p>
+          <p class="mine" id="m1"></p>
+          <p><b>推論依據：</b>因為河床高度較右岸（南岸、光復市街）高，因此洪水衝入光復市街（農田、聚落）。</p>
+          <p class="mine" id="m2"></p>
+        </div>
+        <p>自己對照給分：</p>
+        <ul>
+          <li><b>剖面圖：</b>三個線段全對為完全給分；只對一或兩個線段為部分給分；只標點沒有連線、三點高度全錯或未作答不給分。</li>
+          <li><b>推論依據：</b>從災害的觀點同時說明「河床相對高度」與「洪水動線」為完全給分；只說明其中一項為部分給分；兩項都沒有從災害觀點說明不給分。</li>
+        </ul>
+        <p class="concept"><b>延伸思考：</b>為什麼河床會比旁邊的市街高？（互動國際補充，非官方說明）</p>
+        <p>扇面上的河流容易堆積泥沙。兩側蓋了堤防後，泥沙集中堆在堤防之間，河床可能逐漸墊高。一旦水量超過堤防能擋的範圍，水就會往低處走，也就是往扇面下方的市街方向流。「右岸」是面向下游時右手邊的那一岸，這裡河水向東流，右岸就是南岸。</p>
+        <p><calcite-button id="goSec" scale="l">拖拉剖面線、看淹水方向 →</calcite-button></p>
+      </calcite-tab>
+
+      <calcite-tab>
+        <h2>從空中看馬太鞍沖積扇</h2>
+        <div class="tools" id="views"></div>
+        <div id="view3d" class="view"></div>
+        <p class="src" id="fanStatus" role="status">地形與等高線載入中……</p>
+        <p class="src"><span class="swatch" style="border-color:#ffd84d"></span>等高線（粗線每 10 公尺、細線每 2 公尺，只畫 200 公尺以下的平緩扇面）　<span class="swatch" style="border-color:#e8590c;border-top-style:dashed"></span>扇形展開方向（示意）。可用滑鼠拖曳旋轉、滾輪縮放。</p>
+        <p>看兩件事：高度從<b>扇頂</b>（出山口）向外遞減；等高線是一圈圈<b>弧形</b>，繞著出山口排開。</p>
+        <div class="tools" id="bases3d"><span class="src">底圖：</span></div>
+      </calcite-tab>
+
+      <calcite-tab>
+        <h2>拖拉剖面線，比一比河床和市街誰高</h2>
+        <div class="tools">
+          <calcite-button id="reset" scale="s">回到考題剖面線（甲－丁）</calcite-button>
+          <calcite-button id="flood" scale="s" appearance="outline">顯示淹水動線</calcite-button>
+        </div>
+        <div id="view2d" class="view"></div>
+        <svg id="prof" viewBox="0 0 640 300" role="img" aria-label="剖面線的地形高度圖"></svg>
+        <p id="profNote" role="status">地形資料載入中……</p>
+        <p class="src">拖曳地圖上剖面線兩端的圓點，可以畫任意位置的剖面。白色雙線是堤防、白圈是圖 9 標示的嚴重受災位置（依考卷圖換算）；箭頭是依地勢往低處的<b>示意動線</b>，不是洪水模擬。</p>
+        <div class="tools" id="bases2d"><span class="src">底圖：</span></div>
+      </calcite-tab>
+    </calcite-tabs>
+
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid">
+        <div style="--c:#8a5a2b"><calcite-icon icon="map"></calcite-icon><span><small>電子地圖、正射影像</small>內政部國土測繪中心（臺灣通用電子地圖透明、正射影像圖（通用）WMTS）</span></div>
+        <div style="--c:#1d5fa7"><calcite-icon icon="altitude"></calcite-icon><span><small>地形高度</small>Esri ArcGIS World Elevation 高程服務</span></div>
+        <div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題、圖 9、評分原則</small>大考中心 115 學年度分科測驗地理考科</span></div>
+        <div style="--c:#1b7f3b"><calcite-icon icon="globe"></calcite-icon><span><small>衛星影像（可切換）</small>Esri World Imagery（影像提供單位見地圖下方標示）</span></div>
+      </div>
+
+      <div class="two">
+        <div class="box how">
+          <h3><calcite-icon icon="calculator"></calcite-icon>計算方式</h3>
+          <p>甲乙丙丁、堤防與受災位置依圖 9 的經緯度刻度換算。等高線與剖面由高程資料在瀏覽器中即時計算。沿考題剖面線讀到的高度，在甲、乙、丙、丁四點與考題答案相差約 1 公尺以內。</p>
+        </div>
+        <div class="box limit">
+          <h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3>
+          <p>高程資料與影像的拍攝時間不一定是災前，災後河道地形已有變化；堤防、河道等細部起伏在高程資料中會被平滑。點位為示意圖換算，誤差可能有數十公尺。淹水箭頭僅示意地勢高低，不代表實際流路。實際災害成因應以政府調查報告為準。</p>
+        </div>
+      </div>
+
+      <div class="box tool">
+        <h3><calcite-icon icon="code"></calcite-icon>製作工具</h3>
+        <p>本頁互動地圖以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作，具備強大的地圖與空間分析功能，並有豐富的<a href="https://developers.arcgis.com/javascript/latest/sample-code/" target="_blank" rel="noopener">應用範例</a>可參考。</p>
+        <p>搭配 AI 輔助開發時，以實際地理資料為基礎，配合 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a>，有助提升成果的可信度。如有後續開發應用需求，歡迎與互動國際討論。</p>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題、試卷原圖、答案與評分原則引自財團法人大學入學考試中心基金會公布之 115 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。底圖：內政部國土測繪中心。解析、互動地圖與圖解為互動國際自行製作，非大考中心官方解析。
+</footer>
+<dialog id="big"><img alt="放大圖"></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
