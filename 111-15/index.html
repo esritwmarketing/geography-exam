@@ -1,0 +1,341 @@
+<!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題、附圖與答案：大學入學考試中心；底圖與地形：各提供單位；河道座標：OpenStreetMap 貢獻者），
+  權利屬原權利人，不在上述範圍。
+-->
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>111 分科地理第 15 題 立霧溪上游的河川襲奪｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa p{margin:0 0 8px}
+  figure{margin:0;text-align:center}
+  figure img{width:100%;height:auto}
+  .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  button.opt{font:inherit;padding:10px 6px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  #submit{margin-top:14px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:left}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
+  .btns b{font-size:.92rem;min-width:4.5em}
+  #tip{background:#fff8e6;border-left:4px solid #e0a100;border-radius:6px;padding:6px 12px;margin:8px 0;min-height:1.7em}
+  .mapwrap{position:relative}
+  #view{height:max(420px,min(600px,calc(100vh - 190px)));border-radius:8px;overflow:hidden;background:#dfe5ee}
+  #panel{position:absolute;z-index:2;right:8px;bottom:28px;background:rgba(255,255,255,.95);border-radius:8px;padding:8px 12px;box-shadow:0 1px 4px rgba(0,0,0,.2);font-size:.85rem;line-height:1.5;width:230px}
+  .key{display:flex;align-items:center;gap:6px}
+  .key i{display:inline-block;width:18px;height:4px;flex:none}
+  #profile{margin-top:10px}
+  #profile svg{display:block;width:100%;height:auto;font-size:13px}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two{grid-template-columns:minmax(0,1fr)}
+    .card{padding:14px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+    .btns b{width:100%}
+    #view{height:56vh;min-height:340px}
+    #panel{position:static;width:auto;margin-top:8px;box-shadow:none;border:1px solid #d5dbe4;font-size:.92rem}
+  }
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>111 學年度　第 15 題</h2>
+    <div class="qa">
+      <div>
+        <p>研究指出：「相鄰兩河川如有海拔高低差異，較低海拔的低位河因向源侵蝕或側蝕，蝕穿分水嶺至較高海拔的高位河，將其河水引流過來，稱為搶水。高位河的下游因被搶水，流量大減，呈現谷大水小的狀態，又稱為『斷頭河』。」圖 3 為花蓮陶塞溪與其支流的古代與現代的河流路徑圖，圖 3 中哪處河段現代最可能因搶水作用而沖蝕力大減？</p>
+        <div class="opts" id="opts" data-answer="A">
+          <button class="opt" data-v="A">(A) 甲</button><button class="opt" data-v="B">(B) 乙</button>
+          <button class="opt" data-v="C">(C) 丙</button><button class="opt" data-v="D">(D) 丁</button>
+        </div>
+        <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+      <figure>
+        <img src="img/fig3.png" width="1520" height="705" alt="圖 3：陶塞溪與支流的古代、現代河流路徑圖，現代圖上標有甲、乙、丙、丁四處">
+        <figcaption class="src">圖 3（引自大考中心 111 學年度分科測驗地理考科試卷）</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group">
+        <calcite-tab-title selected data-tab="expl">解析</calcite-tab-title>
+        <calcite-tab-title data-tab="3d">到 3D 河谷看</calcite-tab-title>
+      </calcite-tab-nav>
+      <calcite-tab selected>
+        <p class="concept"><b>解題觀念：</b>比較古今兩張圖，找出「上游的水被帶走、現在只剩小水流」的那一段</p>
+        <p><b>答案：(A) 甲。</b>古代的西卡拉罕溪向西流，經過甲所在的河谷注入陶塞溪。後來南側海拔較低的河向源侵蝕，蝕穿分水嶺把上游的水搶走，甲這段河谷失去水源，成為<b>斷頭河</b>：流量大減，沖蝕力跟著大減。</p>
+        <table>
+          <tr><th>河段</th><th>搶水之後</th></tr>
+          <tr><td><b>甲</b>（舊河道）</td><td>上游被截走，谷大水小，沖蝕力大減 ✔</td></tr>
+          <tr><td><b>乙</b>（小瓦黑爾溪）</td><td>不在被搶的河道上，古今路徑大致相同</td></tr>
+          <tr><td><b>丙</b>（新流路）</td><td>多了上游搶來的水，落差又大，沖蝕力增強</td></tr>
+          <tr><td><b>丁</b>（上游）</td><td>水量沒有減少；下游改走較低的路，向下侵蝕反而可能加強</td></tr>
+        </table>
+        <p><calcite-button id="go3d" scale="l">到陶塞溪河谷看實際地形 →</calcite-button></p>
+        <p class="concept"><b>延伸思考</b>（非大考中心官方內容）<br>實地的蓮花池位在兩條溪之間的高處寬谷裡，一般推論是舊河道留下的地形。想確認它是不是真的走過河水，可以找什麼證據？（例如舊河床的圓礫、河階高度是否能和上游連起來。）</p>
+      </calcite-tab>
+      <calcite-tab>
+        <div class="btns" id="steps"><b>步驟</b></div>
+        <div class="btns" id="spots"><b>看河段</b></div>
+        <p id="tip">正在載入地形與地圖…</p>
+        <div class="mapwrap">
+          <div id="view"></div>
+          <div id="panel" hidden></div>
+        </div>
+        <div id="profile" hidden></div>
+      </calcite-tab>
+    </calcite-tabs>
+
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid">
+        <div style="--c:#8a5a2b"><calcite-icon icon="altitude"></calcite-icon><span><small>地形高度</small>Esri ArcGIS World Elevation 高程服務</span></div>
+        <div style="--c:#1d5fa7"><calcite-icon icon="globe"></calcite-icon><span><small>正射影像與電子地圖</small><a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">內政部國土測繪中心</a></span></div>
+        <div style="--c:#0b7a8f"><calcite-icon icon="line"></calcite-icon><span><small>現代河道</small>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 貢獻者（ODbL），2026 年 12 月取用</span></div>
+        <div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題與圖 3</small>大考中心 111 學年度分科測驗地理考科試卷與答案</span></div>
+      </div>
+      <div class="two">
+        <div class="box how">
+          <h3><calcite-icon icon="calculator"></calcite-icon>計算方式</h3>
+          <p>高度剖面是沿著兩條路線每隔約 30 公尺向高程服務取一次地面高度，再依距離畫成折線。</p>
+        </div>
+        <div class="box limit">
+          <h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3>
+          <p>橘色虛線的「古河道」、搶水位置與甲乙丙丁的位置，是依考卷圖 3 與現今地形描繪的示意，不是調查成果。考卷稱「西卡拉罕溪」，測繪中心電子地圖在同一匯入位置標為「休督溪」。剖面是今天的地面高度，搶水當時的河床高度並不相同；舊河谷西端後來也受陶塞溪下切影響。</p>
+        </div>
+      </div>
+      <div class="box tool">
+        <h3><calcite-icon icon="code"></calcite-icon>製作工具</h3>
+        <p>本頁互動地圖以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作，具備強大的地圖與空間分析功能，並有豐富的<a href="https://developers.arcgis.com/javascript/latest/sample-code/" target="_blank" rel="noopener">應用範例</a>可參考。</p>
+        <p>搭配 AI 輔助開發時，以實際地理資料為基礎，配合 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a>，有助提升成果的可信度。如有後續開發應用需求，歡迎與互動國際討論。</p>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題、附圖與答案引自財團法人大學入學考試中心基金會公布之 111 學年度分科測驗地理考科試題及選擇題答案（https://www.ceec.edu.tw）。解析、互動地圖與圖解為互動國際自行製作，非大考中心官方解析。
+</footer>
+
+<script type="module">
+const $ = s => document.querySelector(s);
+const R = {"ts":[[121.49593,24.24982],[121.49614,24.24945],[121.49606,24.24884],[121.49583,24.24841],[121.49536,24.24797],[121.49515,24.24792],[121.49501,24.24805],[121.49458,24.24813],[121.49397,24.2481],[121.49341,24.24821],[121.49261,24.24832],[121.49196,24.24862],[121.4912,24.24825],[121.49052,24.2482],[121.48998,24.24807],[121.48926,24.24742],[121.4892,24.24676],[121.48924,24.24661],[121.4896,24.24573],[121.48982,24.24522],[121.48972,24.24458],[121.48972,24.24398],[121.48925,24.24313],[121.48946,24.24296],[121.48982,24.24276],[121.49008,24.24219],[121.49022,24.24172],[121.48986,24.24134],[121.48975,24.24116],[121.48986,24.24091],[121.48947,24.24055],[121.48912,24.2404],[121.48862,24.24071],[121.4878,24.24053],[121.48729,24.23986],[121.4872,24.23945],[121.48809,24.23901],[121.48825,24.23867],[121.4885,24.2384],[121.48847,24.238],[121.48814,24.23775],[121.48798,24.23745],[121.48746,24.23718],[121.48733,24.23673],[121.4858,24.23649],[121.48557,24.23632],[121.48523,24.23629],[121.48432,24.23716],[121.48404,24.23768],[121.48391,24.23768],[121.48375,24.23768],[121.48322,24.23737],[121.48269,24.23683],[121.48268,24.23664],[121.48285,24.23632],[121.48281,24.23567],[121.48262,24.23556],[121.48277,24.23527],[121.48259,24.23423],[121.48234,24.23383],[121.48257,24.23342],[121.48299,24.23319],[121.48322,24.23287],[121.48331,24.23232],[121.48349,24.2319],[121.48342,24.23168],[121.48338,24.23131],[121.48387,24.23028],[121.48409,24.22987],[121.48458,24.22959],[121.48536,24.22962],[121.48566,24.22987],[121.48636,24.22977],[121.48693,24.22945],[121.48713,24.22919],[121.48713,24.22887],[121.48683,24.22882],[121.48613,24.22815],[121.48605,24.22757],[121.48615,24.22703],[121.4863,24.22676],[121.48624,24.2264],[121.48632,24.22581],[121.48651,24.22513],[121.48665,24.22456],[121.48663,24.22421],[121.48655,24.22397],[121.48636,24.22372],[121.48623,24.22357],[121.48614,24.22344],[121.48601,24.22317],[121.48586,24.2229],[121.48573,24.22277],[121.48582,24.22255],[121.48657,24.22182],[121.48672,24.22148],[121.48649,24.22114],[121.48632,24.2208],[121.48607,24.2205],[121.48572,24.22035],[121.48512,24.22032],[121.48463,24.22032],[121.48423,24.22044],[121.48366,24.22],[121.48312,24.21979],[121.48263,24.21955],[121.4822,24.21844],[121.48198,24.21756],[121.4822,24.2174],[121.48235,24.21718],[121.48235,24.21688],[121.4825,24.21671],[121.48267,24.21673],[121.48277,24.21675],[121.48291,24.21669],[121.48295,24.2165],[121.48286,24.21613],[121.48296,24.21591],[121.48311,24.21569],[121.48343,24.2154],[121.48398,24.21518],[121.48437,24.21516],[121.48462,24.21535],[121.48474,24.21569],[121.485,24.2158],[121.48534,24.21571],[121.48558,24.21534],[121.48548,24.21499],[121.4853,24.21476],[121.48498,24.21412],[121.48502,24.21375],[121.48492,24.21342],[121.48502,24.21316],[121.48495,24.21287],[121.48538,24.21246],[121.48559,24.2122],[121.4855,24.21178],[121.48557,24.21162],[121.48576,24.21147],[121.48619,24.21153],[121.4864,24.21153],[121.48662,24.21145],[121.48688,24.21145],[121.48712,24.21156],[121.48733,24.21163],[121.4876,24.21166],[121.48781,24.21146],[121.48805,24.21123],[121.48837,24.21115],[121.48887,24.2112],[121.48925,24.21129],[121.48946,24.21119],[121.48956,24.21097],[121.48989,24.21075],[121.49014,24.2105],[121.49033,24.21023],[121.49066,24.20979],[121.49093,24.20966],[121.491,24.20922],[121.49086,24.20878],[121.49074,24.20856],[121.49066,24.2084],[121.49033,24.20794],[121.49016,24.2075],[121.49001,24.20701],[121.49019,24.20687],[121.49049,24.20647],[121.49037,24.20616],[121.48979,24.20594],[121.48903,24.20507],[121.48866,24.20433],[121.4885,24.20357],[121.48854,24.20307],[121.48876,24.20292],[121.48898,24.20285],[121.48934,24.2028],[121.48963,24.20266],[121.49015,24.20229],[121.49043,24.20205],[121.49064,24.2018],[121.49081,24.2017],[121.49093,24.20165],[121.49174,24.20131],[121.49226,24.20096],[121.49246,24.20012],[121.49282,24.19935],[121.49315,24.19847],[121.4926,24.19728],[121.49254,24.19696],[121.49258,24.19649],[121.4926,24.19581],[121.49286,24.19508],[121.493,24.1946],[121.49304,24.19442],[121.49306,24.19419],[121.49298,24.19393],[121.49279,24.19367],[121.49252,24.19347],[121.49215,24.19321],[121.49157,24.19287],[121.49107,24.1927],[121.49076,24.19242],[121.49037,24.19217],[121.49016,24.19163],[121.49009,24.19151],[121.49005,24.19134],[121.49001,24.19114],[121.49009,24.19101],[121.49016,24.19092],[121.49016,24.19084],[121.49018,24.19077],[121.49023,24.19073],[121.4903,24.19071],[121.49034,24.19066],[121.49043,24.19047],[121.49052,24.19012]],"xw":[[121.46506,24.23839],[121.4653,24.23814],[121.4659,24.23799],[121.4661,24.23799],[121.4663,24.23793],[121.46649,24.23804],[121.46685,24.23813],[121.46723,24.2382],[121.46754,24.23839],[121.46771,24.23843],[121.46804,24.23829],[121.4684,24.23817],[121.46844,24.23802],[121.46827,24.23793],[121.46832,24.23754],[121.46856,24.23699],[121.4688,24.23673],[121.469,24.23631],[121.46896,24.23616],[121.46849,24.23598],[121.46821,24.23587],[121.46797,24.23535],[121.46772,24.23504],[121.46765,24.23465],[121.46738,24.23425],[121.46689,24.2342],[121.46668,24.23465],[121.46624,24.23478],[121.46542,24.23462],[121.46528,24.23231],[121.46548,24.23208],[121.46582,24.2319],[121.46593,24.23153],[121.46566,24.2309],[121.4659,24.22981],[121.46611,24.22984],[121.4663,24.22978],[121.46635,24.22958],[121.46681,24.2295],[121.46727,24.22893],[121.46748,24.22887],[121.46768,24.22872],[121.46782,24.22844],[121.46783,24.22752],[121.46818,24.22726],[121.46855,24.22682],[121.46888,24.22656],[121.46915,24.22669],[121.46939,24.22695],[121.46943,24.22715],[121.46988,24.22769],[121.47036,24.22762],[121.47059,24.22754],[121.47072,24.22759],[121.47075,24.22778],[121.47092,24.22781],[121.47101,24.22767],[121.47124,24.22668],[121.4715,24.22636],[121.47168,24.22601],[121.4721,24.22594],[121.47249,24.22566],[121.47263,24.22539],[121.47309,24.22501],[121.47329,24.2247],[121.47287,24.22384],[121.47302,24.2236],[121.47363,24.22313],[121.47423,24.22264],[121.47425,24.22206],[121.47444,24.22183],[121.47482,24.22192],[121.47506,24.22183],[121.47539,24.22123],[121.47567,24.22087],[121.47589,24.22057],[121.47623,24.21999],[121.47647,24.21968],[121.4769,24.21951],[121.4772,24.21954],[121.47733,24.2195],[121.47745,24.2194],[121.47765,24.21934],[121.47788,24.2192],[121.47807,24.21908],[121.47833,24.21912],[121.47859,24.21908],[121.47874,24.21899],[121.47884,24.21886],[121.47877,24.21866],[121.47883,24.21841],[121.47908,24.2184],[121.47941,24.21848],[121.47959,24.21848],[121.47981,24.21833],[121.48013,24.2184],[121.48027,24.2185],[121.48046,24.21844],[121.48074,24.21828],[121.48111,24.21807],[121.48135,24.21788],[121.48165,24.21769],[121.48198,24.21756]],"xk":[[121.52926,24.21841],[121.52889,24.21882],[121.52823,24.21842],[121.52786,24.21846],[121.5268,24.21809],[121.52689,24.21772],[121.52712,24.21724],[121.52705,24.21693],[121.52651,24.21654],[121.5264,24.21622],[121.52589,24.21587],[121.52536,24.21588],[121.52493,24.21577],[121.52445,24.21579],[121.52402,24.21545],[121.52352,24.21539],[121.52299,24.2153],[121.52276,24.2154],[121.52218,24.21541],[121.52133,24.21473],[121.52126,24.21443],[121.5209,24.21428],[121.52012,24.21477],[121.51979,24.21529],[121.51904,24.21504],[121.5187,24.21529],[121.51829,24.21516],[121.51795,24.21479],[121.51744,24.21397],[121.51696,24.21335],[121.51626,24.21342],[121.51564,24.21381],[121.51538,24.21385],[121.51477,24.21361],[121.51456,24.21395],[121.51386,24.21432],[121.51352,24.21436],[121.51315,24.21426],[121.51284,24.21351],[121.51236,24.21351],[121.51203,24.21382],[121.51161,24.21378],[121.51124,24.2132],[121.51054,24.21343],[121.50958,24.21341],[121.50911,24.2135],[121.50857,24.21438],[121.50809,24.21469],[121.50751,24.21423],[121.50627,24.21386],[121.50588,24.21315],[121.50571,24.21271],[121.50484,24.21259],[121.5046,24.21267],[121.50369,24.21303],[121.50221,24.21322],[121.50131,24.21261],[121.50081,24.2124],[121.50016,24.21197],[121.49964,24.212],[121.49952,24.2123],[121.4991,24.21258],[121.49787,24.21233],[121.49752,24.21184],[121.49697,24.21186],[121.49684,24.21161],[121.49632,24.21124],[121.49614,24.21091],[121.49606,24.21042],[121.49639,24.21023],[121.49688,24.21012],[121.49726,24.20997],[121.49748,24.21013],[121.49877,24.21057],[121.49921,24.21049],[121.49946,24.20994],[121.49969,24.20981],[121.4999,24.20957],[121.5002,24.2091],[121.50043,24.20903],[121.50125,24.20904],[121.50172,24.20895],[121.50241,24.20923],[121.50257,24.20915],[121.50276,24.20854],[121.50244,24.20782],[121.50226,24.20733],[121.50164,24.20688],[121.50109,24.2068],[121.5006,24.20692],[121.49929,24.20709],[121.49894,24.20696],[121.49851,24.20679],[121.49798,24.20651],[121.49765,24.20629],[121.49711,24.20637],[121.49687,24.20669],[121.49648,24.20696],[121.49605,24.2071],[121.49577,24.20733],[121.49542,24.20697],[121.49521,24.20696],[121.49491,24.20715],[121.49449,24.20685],[121.49387,24.20731],[121.4928,24.20744],[121.49239,24.20729],[121.49201,24.20731],[121.49156,24.20718],[121.49099,24.20734],[121.49082,24.20753],[121.49052,24.20743],[121.49036,24.20707],[121.49019,24.20687]]}; // 現代河道（OpenStreetMap）
+
+// ── 作答 ──
+let chosen;
+$("#opts").onclick = e => {
+  if (!e.target.dataset.v) return;
+  chosen = e.target.dataset.v;
+  $("#opts").querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === e.target));
+};
+$("#submit").onclick = () => {
+  if (!chosen) { alert("先選一個答案再看解析。"); return; }
+  const a = $("#opts").dataset.answer;
+  $("#opts").querySelectorAll(".opt").forEach(b => {
+    b.disabled = true; b.classList.remove("sel");
+    if (b.dataset.v === a) b.classList.add("right"); else if (b.dataset.v === chosen) b.classList.add("wrong");
+  });
+  $("#score").textContent = chosen === a ? "答對了！" : `正確答案是 (${a})。`;
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+const open3D = () => init3D().catch(err => {
+  console.error(err); $("#tip").textContent = "地圖或地形資料載入失敗，請重新整理頁面再試一次。";
+});
+$("#go3d").onclick = () => { $('calcite-tab-title[data-tab="3d"]').click(); $("calcite-tabs").scrollIntoView({ behavior: "smooth" }); open3D(); };
+for (const type of ["click", "calciteTabsActivate"]) $('calcite-tab-title[data-tab="3d"]').addEventListener(type, open3D);
+
+// ── 河道資料 ──
+const M_LON = 111320 * Math.cos(24.216 * Math.PI / 180), M_LAT = 110750;
+const dist = (p, q) => Math.hypot((p[0] - q[0]) * M_LON, (p[1] - q[1]) * M_LAT);
+const nearIndex = (path, p) => path.reduce((best, q, i) => dist(q, p) < dist(path[best], p) ? i : best, 0);
+const nearest = (path, p) => path[nearIndex(path, p)];
+const cut = nearIndex(R.xk, [121.5048, 24.2126]);      // 推定的搶水位置
+const upper = R.xk.slice(0, cut + 1), lower = R.xk.slice(cut);
+const elbow = R.xk[cut];
+const oldPath = [elbow, [121.5010, 24.2134], [121.4985, 24.2137], [121.4960, 24.2137], [121.4956, 24.2148], [121.4953, 24.2158], [121.4910, 24.2166], [121.4875, 24.2176], [121.4850, 24.2188], nearest(R.ts, [121.4840, 24.2196])];
+const SPOTS = {
+  甲: { p: [121.4935, 24.2162], note: "甲：舊河谷。上游的水已經改道，只剩很小的集水區，蓮花池就在這片寬谷裡。沒有大河流過，沖蝕力大減。" },
+  乙: { p: nearest(R.xw, [121.4765, 24.2196]), note: "乙：小瓦黑爾溪。古今都在這裡注入陶塞溪，沒有被搶水影響。" },
+  丙: { p: nearest(lower, [121.5020, 24.2085]), note: "丙：新流路。搶來的水沿這裡急降到陶塞溪，切出深而彎曲的峽谷，沖蝕力增強。" },
+  丁: { p: nearest(upper, [121.5150, 24.2140]), note: "丁：西卡拉罕溪上游。水量沒有減少，仍持續向下切割。" }
+};
+const STEPS = [
+  { name: "① 現在的河", note: "藍線是現在的河道。西卡拉罕溪（地圖標為休督溪）沒有向西經過蓮花池，而是轉向西南，繞幾個彎注入陶塞溪。" },
+  { name: "② 古代的河", note: "橘色虛線：推想古代的西卡拉罕溪繼續向西，經過今天蓮花池所在的寬谷，在小瓦黑爾溪匯入口附近注入陶塞溪。" },
+  { name: "③ 搶水", note: "南側海拔較低的河向源侵蝕（紅線往上游延伸），蝕穿分水嶺，把西卡拉罕溪上游的水引走。原本向西的河段就成了斷頭河。" },
+  { name: "④ 比高度", note: "看下方剖面：舊河谷（橘線）大部分被留在高處，現在的河道（藍線）一路往低處走。這樣的高低差，正是低位河能搶走高位河水的條件。" }
+];
+
+let started = false;
+async function init3D() {
+  if (started) return;
+  started = true;
+  const [Map, SceneView, Graphic, GraphicsLayer, ElevationLayer, WebTileLayer, Basemap, Polyline] = await $arcgis.import([
+    "@arcgis/core/Map", "@arcgis/core/views/SceneView", "@arcgis/core/Graphic", "@arcgis/core/layers/GraphicsLayer",
+    "@arcgis/core/layers/ElevationLayer", "@arcgis/core/layers/WebTileLayer", "@arcgis/core/Basemap", "@arcgis/core/geometry/Polyline"]);
+  const tile = id => new WebTileLayer({ urlTemplate: `https://wmts.nlsc.gov.tw/wmts/${id}/default/GoogleMapsCompatible/{level}/{row}/{col}`, copyright: "內政部國土測繪中心" });
+  const lines = new GraphicsLayer({ elevationInfo: { mode: "on-the-ground" } });
+  const labels = new GraphicsLayer({ elevationInfo: { mode: "relative-to-ground", offset: 20 } });
+  const view = new SceneView({ container: "view", popupEnabled: false,
+    map: new Map({ basemap: new Basemap({ baseLayers: [tile("PHOTO2")], referenceLayers: [tile("EMAP2")] }), ground: "world-elevation", layers: [lines, labels] }),
+    environment: { lighting: { type: "virtual" } },
+    camera: home() });
+  window.sceneView = view;
+
+  const state = { step: 0, spot: null };
+  const line = (path, color, width, style = "solid") => new Graphic({ geometry: { type: "polyline", paths: [path] },
+    symbol: { type: "simple-line", color, width, style, cap: "round", join: "round" } });
+  const BLUE = [40, 190, 255], ORANGE = [255, 150, 0], RED = [255, 60, 40];
+  const text = (label, p, halo, size = 12, lift = 0) => new Graphic({ geometry: { type: "point", longitude: p[0], latitude: p[1] },
+    symbol: { type: "point-3d", symbolLayers: [{ type: "text", text: label, size, material: { color: "white" }, halo: { color: halo, size: 1.8 }, font: { weight: "bold" } }],
+      ...(lift && { verticalOffset: { screenLength: lift, maxWorldLength: 600, minWorldLength: 20 }, callout: { type: "line", color: "white", size: 1.4 } }) } });
+
+  let timer;
+  function draw() {
+    document.querySelectorAll("#steps calcite-button, #spots calcite-button").forEach(b => b.appearance = b._on() ? "solid" : "outline");
+    clearInterval(timer);
+    lines.removeAll(); labels.removeAll();
+    const s = state.step, ancient = s === 1, capture = s === 2;
+    for (const path of [R.ts, R.xw, upper]) lines.add(line(path, BLUE, 5));
+    if (!ancient && !capture) lines.add(line(lower, BLUE, 5));
+    if (s >= 1) lines.add(line(oldPath, ORANGE, ancient ? 6 : 4, ancient ? "solid" : "dash"));
+    if (capture) { // 紅線由匯流口往上游延伸
+      const g = line([lower.at(-1), lower.at(-1)], RED, 6); lines.add(g);
+      let n = 1;
+      timer = setInterval(() => {
+        n = Math.min(lower.length, n + 2);
+        g.geometry = new Polyline({ paths: [lower.slice(-n)], spatialReference: { wkid: 4326 } });
+        if (n === lower.length) { clearInterval(timer); labels.add(text("搶水位置（推定）", elbow, "#b02a1a", 12, 40)); }
+      }, 60);
+    }
+    labels.addMany([text("陶塞溪", nearest(R.ts, [121.4930, 24.2300]), "#0b5f86"), text("蓮花池", [121.4953, 24.2158], "#1d6b3a", 12, 18)]);
+    if (innerWidth >= 760) labels.addMany([text("小瓦黑爾溪", nearest(R.xw, [121.4700, 24.2270]), "#0b5f86"), // 手機版省略，避免標籤互相遮住
+      text("西卡拉罕溪（休督溪）", nearest(upper, [121.5200, 24.2150]), "#0b5f86")]);
+    if (ancient) labels.add(text("古西卡拉罕溪（推想）", [121.4890, 24.2170], "#a85a00", 12, 46));
+    for (const [name, spot] of Object.entries(SPOTS)) {
+      if (name === "丙" && (ancient || capture)) continue;
+      labels.add(text(name, spot.p, state.spot === name ? "#006d7a" : "#222", state.spot === name ? 22 : 17, 34));
+    }
+    $("#tip").textContent = state.spot ? SPOTS[state.spot].note : STEPS[s].note;
+    $("#panel").hidden = false;
+    $("#panel").innerHTML = `<div class="key"><i style="background:#28beff"></i>現代河道</div>` +
+      (s >= 1 ? `<div class="key"><i style="background:#ff9600"></i>古河道（示意）</div>` : "") +
+      (capture ? `<div class="key"><i style="background:#ff3c28"></i>向源侵蝕的低位河</div>` : "") + `<div>甲乙丙丁位置為示意</div>`;
+    $("#profile").hidden = s !== 3;
+  }
+
+  const mark = (box, list, on, click) => list.forEach(([label, value]) => {
+    const b = document.createElement("calcite-button"); b.scale = "s"; b.appearance = "outline"; b.textContent = label;
+    b._on = () => on(value);
+    b.onclick = () => click(value);
+    $(box).append(b);
+  });
+  mark("#steps", STEPS.map((s, n) => [s.name, n]), v => state.step === v, v => {
+    state.step = v; state.spot = null; draw();
+    view.goTo(home(), { duration: 1200 }).catch(() => {});
+  });
+  mark("#spots", Object.keys(SPOTS).map(n => [n, n]), v => state.spot === v, v => {
+    state.spot = v; if (state.step === 1 || state.step === 2) state.step = 0; draw();
+    view.goTo(look(SPOTS[v].p, 3600, 0, 52), { duration: 1500 }).catch(() => {});
+  });
+  draw();
+
+  // ── 高度剖面 ──
+  const elevation = new ElevationLayer({ url: "https://elevation3d.arcgis.com/arcgis/rest/services/WorldElevation3D/Terrain3D/ImageServer" });
+  const profile = async path => {
+    const pts = [path[0]], d = [0];
+    for (let s = 1; s < path.length; s++) {
+      const a = path[s - 1], b = path[s], len = dist(a, b), n = Math.ceil(len / 30) || 1;
+      for (let k = 1; k <= n; k++) { pts.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); d.push(d.at(-1) + len / n); }
+    }
+    const res = await elevation.queryElevation(new Polyline({ paths: [pts], spatialReference: { wkid: 4326 } }), { demResolution: 10 });
+    return res.geometry.paths[0].map((p, i) => [d[i], p[2]]);
+  };
+  const [a, b] = await Promise.all([profile(oldPath), profile(lower)]);
+  window.profiles = { old: a, now: b };
+  drawProfile(a, b);
+}
+
+function drawProfile(a, b) {
+  const narrow = innerWidth < 760;
+  const W = narrow ? 420 : 1000, H = narrow ? 300 : 300, L = 46, Rm = 14, T = 16, B = 40;
+  const all = [...a, ...b];
+  const maxD = Math.ceil(Math.max(...all.map(p => p[0])) / 1000) * 1000;
+  const lo = Math.floor(Math.min(...all.map(p => p[1])) / 200) * 200, hi = Math.ceil(Math.max(...all.map(p => p[1])) / 200) * 200;
+  const x = d => L + d / maxD * (W - L - Rm), y = z => T + (hi - z) / (hi - lo) * (H - T - B);
+  const path = (pts, color, dash = "") => `<polyline fill="none" stroke="${color}" stroke-width="3" stroke-dasharray="${dash}" points="${pts.map(p => `${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(" ")}"/>`;
+  let grid = "";
+  for (let z = lo; z <= hi; z += 200) grid += `<line x1="${L}" x2="${W - Rm}" y1="${y(z)}" y2="${y(z)}" stroke="#dde3ec"/><text x="${L - 6}" y="${y(z) + 4}" text-anchor="end" fill="#5a6475">${z}</text>`;
+  for (let d = 0; d <= maxD; d += 1000) grid += `<text x="${x(d)}" y="${H - 22}" text-anchor="middle" fill="#5a6475">${d / 1000}</text>`;
+  const end = (p, color) => `<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4" fill="${color}"/><text x="${x(p[0])}" y="${y(p[1]) - 9}" text-anchor="end" font-weight="bold" fill="${color}">約 ${Math.round(p[1] / 10) * 10} m</text>`;
+  $("#profile").innerHTML = `<p><b>高度剖面：</b>從推定的搶水位置出發，<span style="color:#b36400"><b>橘線走舊河谷</b></span>、<span style="color:#0b6f9e"><b>藍線走現在的河道</b></span>，各走到陶塞溪。橘線中段比搶水位置高，因為量到的是今天的地面，不是當年的河床。</p>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="舊河谷與現在河道的高度剖面比較">${grid}
+    ${path(a, "#e08200", "8 5")}${path(b, "#0b7fb0")}${end(a.at(-1), "#b36400")}${end(b.at(-1), "#0b6f9e")}
+    <text x="${x(0) + 4}" y="${y(a[0][1]) - 10}" fill="#222">搶水位置 約 ${Math.round(a[0][1] / 10) * 10} m</text>
+    <text x="${(L + W) / 2}" y="${H - 4}" text-anchor="middle" fill="#5a6475">距離（公里）／高度單位：公尺</text></svg>`;
+}
+
+// 預設視角；窄螢幕拉遠，甲乙丙丁才都在畫面內
+function home() { return innerWidth < 760 ? look([121.4955, 24.2150], 9800, 0, 46) : look([121.4945, 24.2150], 6800, 0, 48); }
+
+// 鏡頭：對準河谷（高度約 1,000 m）：距離（公尺）、方位、傾角
+function look([lon, lat], range, heading, tilt) {
+  const h = heading * Math.PI / 180, t = tilt * Math.PI / 180, out = range * Math.sin(t);
+  return { position: { longitude: lon - out * Math.sin(h) / M_LON, latitude: lat - out * Math.cos(h) / M_LAT, z: 1000 + range * Math.cos(t) }, heading, tilt };
+}
+</script>
+</body>
+</html>
