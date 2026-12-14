@@ -1,0 +1,334 @@
+<!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題、原圖與答案：大學入學考試中心；底圖與影像：各提供單位；座標資料：OpenStreetMap 貢獻者等），
+  權利屬原權利人，不在上述範圍。
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>114 分科地理第 37–38 題 沿岸流與突堤效應｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<script src="../114-09-10/config.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa>.figs{position:sticky;top:8px}
+  figure{margin:0 0 6px}
+  .zoom{max-width:100%;height:auto;display:block;margin:0 auto;cursor:zoom-in;border-radius:6px}
+  #fig5{max-height:22vh}
+  #fig6{max-height:calc(78vh - 90px);min-height:240px;object-fit:contain}
+  .opts{display:grid;grid-template-columns:1fr;gap:6px}
+  .opts.half{grid-template-columns:1fr 1fr}
+  button.opt{font:inherit;padding:8px 12px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left;line-height:1.5}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  label.fill{display:block;font-size:.95rem;margin-top:6px}
+  label.fill input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #b9c3d1;border-radius:8px}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .answer{border:1.5px solid #1b7f3b;background:#f1faf3;border-radius:8px;padding:8px 14px;margin:8px 0}
+  .answer p{margin:4px 0}
+  .mine{color:#5a6475;font-size:.92rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px}
+  #stepbar{background:rgba(255,255,255,.95);border-radius:8px;padding:6px 10px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  #stepnote{margin:4px 0 0;font-size:.92rem;line-height:1.5}
+  .mapwrap{position:relative}
+  #mapSlot{position:absolute;z-index:2;top:8px;left:58px;right:8px}
+  #view{height:min(76vh,620px);min-height:460px;border-radius:8px;overflow:hidden;background:#dfe5ee}
+  #panel{position:absolute;z-index:2;right:8px;bottom:28px;background:rgba(255,255,255,.95);border-radius:8px;padding:8px 10px;box-shadow:0 1px 4px rgba(0,0,0,.2);font-size:.82rem;line-height:1.4;max-width:250px}
+  #panel table td,#panel table th{padding:1px 8px}
+  #panel b{display:block;margin-bottom:3px}
+  .key{display:flex;align-items:center;gap:6px}
+  .key i{display:inline-block;width:12px;height:12px;border:1px solid #333;flex:none}
+  #bases{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+  #chart{width:100%;max-width:640px;height:auto;display:block;margin:6px auto;max-height:calc(100vh - 260px)}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1400px,220vw);max-width:none;cursor:zoom-out;background:#fff}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  #view{height:min(72vh,560px);min-height:420px}
+  #stepbar{box-shadow:none;border:1px solid #d5dbe4;margin-bottom:8px}
+  #rot{margin-top:6px}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two{grid-template-columns:minmax(0,1fr)}
+    .qa>.figs{position:static}
+    .card{padding:14px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+    #mapSlot{position:static;margin-bottom:8px}
+    #view{height:56vh;min-height:340px}
+    #stepnote{min-height:3em}
+    #panel{position:static;max-width:none;margin-top:8px;box-shadow:none;border:1px solid #d5dbe4;font-size:.9rem}
+    #panel .key{display:inline-flex;width:48%}
+  }
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>114 學年度　第 37–38 題</h2>
+    <p>義大利某都市海岸侵蝕嚴重，當地政府為此委託專家進行海岸管理計畫。專家們首先判斷沿岸流的方向以瞭解該市海岸侵蝕的機制，接著訪問漁業、旅遊業、環保組織、公民等權益關係人，將他們的訴求與建議帶回，之後建立各項海岸管理指標，再以網路地圖的方式呈現指標資訊，作為規劃海岸管理計畫使用，並提供民眾查詢，圖 9 是該市海岸的局部衛星影像圖。某生以此案例進行公眾參與式地理資訊系統（PPGIS）的專題報告。請問：</p>
+    <div class="qa">
+      <div class="figs" id="figSlot">
+        <div id="mapbox">
+          <div id="stepbar" hidden>
+            <div class="btns" id="steps"></div>
+            <p id="stepnote"></p>
+          </div>
+          <div id="view"></div>
+          <div class="btns" id="rot">
+            <calcite-button data-r="90" scale="s">北在右（和考卷同方向）</calcite-button>
+            <calcite-button data-r="0" scale="s" appearance="outline">北在上</calcite-button>
+          </div>
+          <p class="src">考卷圖 9 改以 Esri World Imagery 呈現同一處海岸（拍攝時間與考卷不同），可拖曳、縮放。</p>
+        </div>
+      </div>
+      <div>
+        <p><b>37.</b> 老師認為該生所引用的案例並未完全符合 PPGIS 的理念，其理由最可能是因為該計畫進行的過程，缺乏下列何種行動？</p>
+        <div class="opts" data-q="37" data-answer="C">
+          <button class="opt" data-v="A">(A) 研究人員使用GIS整合海岸土地利用資料</button>
+          <button class="opt" data-v="B">(B) 宣導民眾透過GIS網站查詢海岸地區風險</button>
+          <button class="opt" data-v="C">(C) 以GIS為平臺與權益關係人討論管理計畫</button>
+          <button class="opt" data-v="D">(D) 政府以GIS網站公開海岸地區景觀分區圖</button>
+        </div>
+        <p><b>38.</b>（非選擇題）在答題卷作答區中勾選此區沿岸流的主要方向，並根據圖 9 中港口附近的地貌景觀，以 30 字內說明文中專家判斷此區沿岸流方向的依據與海岸侵蝕的機制（5 分）。</p>
+        <div class="opts half" data-q="38" data-answer="C">
+          <button class="opt" data-v="A">由東北到西南</button><button class="opt" data-v="B">由西南到東北</button>
+          <button class="opt" data-v="C">由東南到西北</button><button class="opt" data-v="D">由西北到東南</button>
+        </div>
+        <label class="fill">依據與機制（30 字內）<input id="why" maxlength="30" placeholder="可先寫下自己的答案"></label>
+        <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group">
+        <calcite-tab-title selected data-tab="expl">解析</calcite-tab-title>
+        <calcite-tab-title data-tab="map">地圖上看沿岸流</calcite-tab-title>
+      </calcite-tab-nav>
+
+      <calcite-tab selected>
+        <p class="concept"><b>第 37 題解題觀念：</b>PPGIS 的重點是民眾「參與」，不只是「看得到、查得到」</p>
+        <p><b>第 37 題：(C)。</b>專家訪問權益關係人後把意見帶回去自己整理，網路地圖只用來呈現指標與查詢；缺少以 GIS 為平臺、讓權益關係人一起討論管理計畫的過程。</p>
+        <ul>
+          <li><b>(A)：</b>研究人員整合資料，是專業分析，不是公眾參與。</li>
+          <li><b>(B)、(D)：</b>都是單向提供資訊；題文中已經有「提供民眾查詢」。</li>
+        </ul>
+
+        <p class="concept"><b>第 38 題解題觀念：</b>突堤效應：伸出海岸的結構物擋住沿岸漂沙，上游側堆積、下游側侵蝕</p>
+        <p><b>第 38 題</b>（非選擇題，以下依大考中心公布的滿分參考答案與評分原則）</p>
+        <div class="answer">
+          <p><b>沿岸流主要方向：</b>由東南到西北。</p>
+          <p class="mine" id="m1"></p>
+          <p><b>依據與機制：</b>港口造成突堤效應，使得港口的東南側堆積、西北側侵蝕。</p>
+          <p class="mine" id="m2"></p>
+        </div>
+        <p>自己對照給分（依據與機制）：「港口的東南側堆積」「港口的西北側侵蝕」「港口造成突堤效應」三項都寫到是完全給分，只寫到其中一、二項是部分給分。</p>
+        <p><calcite-button id="goMap" scale="l">到地圖上看證據 →</calcite-button></p>
+      </calcite-tab>
+
+      <calcite-tab>
+        <h2>跟著四個步驟找證據</h2>
+        <div id="tabSlot"></div>
+        <p class="concept"><b>看現在的影像要注意：</b>港口西北側如今仍看得到沙灘，但近岸建了一排離岸堤。離岸堤是用來削弱波浪、保護海岸的工程，正好提示這一側有侵蝕問題。影像拍攝時間和考卷不同，沙灘寬窄可能有差異。</p>
+      </calcite-tab>
+    </calcite-tabs>
+
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid">
+        <div style="--c:#1d5fa7"><calcite-icon icon="globe"></calcite-icon><span><small>衛星影像</small>Esri World Imagery（影像提供單位見地圖下方標示）</span></div>
+        <div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題與評分原則</small>大考中心 114 學年度分科測驗地理考科試卷、答案與非選擇題評分原則</span></div>
+      </div>
+
+      <div class="two">
+        <div class="box how">
+          <h3><calcite-icon icon="calculator"></calcite-icon>計算方式</h3>
+          <p>地點依考卷圖 9 標示的經緯度（43.31°N、13.73°E）定位。沙灘寬度是在影像上沿一條橫斷線量的大地線距離。</p>
+        </div>
+        <div class="box limit">
+          <h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3>
+          <p>範圍框線、箭頭與沙粒動畫是依影像手繪的教學示意，不是實測或水理模擬。沙灘寬度會隨拍攝時間、潮位與人工整理而改變。</p>
+        </div>
+      </div>
+
+      <div class="box tool">
+        <h3><calcite-icon icon="code"></calcite-icon>製作工具</h3>
+        <p>本頁互動地圖以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作，具備強大的地圖與空間分析功能，並有豐富的<a href="https://developers.arcgis.com/javascript/latest/sample-code/" target="_blank" rel="noopener">應用範例</a>可參考。</p>
+        <p>搭配 AI 輔助開發時，以實際地理資料為基礎，配合 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a>，有助提升成果的可信度。如有後續開發應用需求，歡迎與互動國際討論。</p>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題、答案與評分原則引自財團法人大學入學考試中心基金會公布之 114 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。解析、互動地圖與圖解為互動國際自行製作，非大考中心官方解析。
+</footer>
+
+<script type="module">
+const $ = s => document.querySelector(s);
+
+// ── 作答 ──
+const chosen = {};
+document.querySelectorAll(".opts[data-q]").forEach(box => box.onclick = e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  chosen[box.dataset.q] = btn.dataset.v;
+  box.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === btn));
+});
+$("#submit").onclick = () => {
+  if (!chosen[37] || !chosen[38]) { alert("第 37 題和沿岸流方向都選好再看答案。"); return; }
+  const mine38 = document.querySelector('.opts[data-q="38"] .sel').textContent;
+  document.querySelectorAll(".opts[data-q]").forEach(box => {
+    const a = box.dataset.answer, mine = chosen[box.dataset.q];
+    box.querySelectorAll(".opt").forEach(b => {
+      b.disabled = true; b.classList.remove("sel");
+      if (b.dataset.v === a) b.classList.add("right"); else if (b.dataset.v === mine) b.classList.add("wrong");
+    });
+  });
+  $("#m1").textContent = "你的答案：" + mine38;
+  $("#m2").textContent = "你的答案：" + ($("#why").value.trim() || "（未作答）");
+  $("#why").disabled = true;
+  $("#score").textContent = `第 37 題${chosen[37] === "C" ? "答對了" : "答錯了"}，沿岸流方向${chosen[38] === "C" ? "答對了" : "答錯了"}。依據與機制請對照下方參考答案自評。`;
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+$("#goMap").onclick = () => { $('calcite-tab-title[data-tab="map"]').click(); $("calcite-tabs").scrollIntoView({ behavior: "smooth" }); };
+// 進到地圖分頁時，把題目區的地圖搬過來並打開步驟列
+$('calcite-tab-title[data-tab="map"]').addEventListener("calciteTabsActivate", () => {
+  if (!$("#stepbar").hidden) return;
+  $("#tabSlot").append($("#mapbox"));
+  $("#figSlot").innerHTML = '<p class="concept">地圖已移到下方「地圖上看沿岸流」分頁。</p>';
+  $("#stepbar").hidden = false;
+  showStep(0);
+});
+
+// ── 地圖 ──
+let showStep = () => {};
+(async () => {
+  const [Map, MapView, Graphic, GraphicsLayer, ScaleBar, lengthOp, Polyline] = await $arcgis.import([
+    "@arcgis/core/Map", "@arcgis/core/views/MapView", "@arcgis/core/Graphic", "@arcgis/core/layers/GraphicsLayer",
+    "@arcgis/core/widgets/ScaleBar", "@arcgis/core/geometry/operators/geodeticLengthOperator", "@arcgis/core/geometry/Polyline"]);
+  await lengthOp.load();
+  const key = ["localhost", "127.0.0.1"].includes(location.hostname) ? "" : window.ARCGIS_API_KEY; // 金鑰只認正式網址
+  if (key) { const [esriConfig] = await $arcgis.import(["@arcgis/core/config"]); esriConfig.apiKey = key; }
+
+  const marks = new GraphicsLayer(), sand = new GraphicsLayer();
+  const view = new MapView({ container: "view", map: new Map({ basemap: key ? "arcgis/imagery/standard" : "satellite", layers: [marks, sand] }),
+    center: [13.7315, 43.3112], scale: matchMedia("(max-width:760px)").matches ? 24000 : 14000, rotation: 90, popupEnabled: false, constraints: { snapToZoom: false } });
+  view.ui.add(new ScaleBar({ view, unit: "metric" }), "bottom-left");
+
+  document.querySelectorAll("#rot calcite-button").forEach(b => b.onclick = () => {
+    view.goTo({ rotation: +b.dataset.r });
+    document.querySelectorAll("#rot calcite-button").forEach(x => x.appearance = x === b ? "solid" : "outline");
+  });
+
+  const sr = { wkid: 4326 };
+  const add = (geometry, symbol) => marks.add(new Graphic({ geometry: { spatialReference: sr, ...geometry }, symbol }));
+  const area = (ring, color) => add({ type: "polygon", rings: [[...ring, ring[0]]] }, { type: "simple-fill", color: [...color, .35], outline: { color, width: 2.5 } });
+  const line = (path, color, width, arrow) => add({ type: "polyline", paths: [path] }, { type: "simple-line", color, width,
+    ...(arrow && { marker: { style: "arrow", placement: "end", color } }) });
+  const label = ([x, y], text, color = "#111") => add({ type: "point", x, y }, { type: "text", text, color, haloColor: "white", haloSize: 2.5,
+    font: { size: 13, weight: "bold", family: "sans-serif" } });
+
+  const breakwaters = [[[13.73327, 43.31016], [13.73656, 43.31116], [13.73442, 43.3138], [13.73552, 43.31564]], [[13.72871, 43.31264], [13.72909, 43.3138], [13.7331, 43.31428]]];
+  const southBeach = [[13.7342, 43.31024], [13.73519, 43.31064], [13.73547, 43.3092], [13.73585, 43.3079], [13.73637, 43.3067], [13.73695, 43.3055], [13.73602, 43.3055], [13.73538, 43.3068], [13.73429, 43.3084], [13.7336, 43.30996]];
+  const northBeach = [[13.72562, 43.3164], [13.72665, 43.3146], [13.72754, 43.31395], [13.72877, 43.31353], [13.72839, 43.3134], [13.72713, 43.314], [13.72575, 43.3144], [13.72438, 43.3163]];
+  const transect = [[13.73403, 43.30854], [13.73564, 43.30854]];
+  const width = Math.round(lengthOp.execute(new Polyline({ paths: [transect], spatialReference: sr }), { unit: "meters" }) / 10) * 10;
+
+  const STEPS = [
+    { name: "① 港口突堤", note: "港口的防波堤從海岸伸向海中，會擋住沿著海岸移動的泥沙。" },
+    { name: "② 堆積側", note: `港口東南側沙灘寬而連續（圖上黑線約 ${width} 公尺），泥沙被堤防擋下、堆積。` },
+    { name: "③ 侵蝕側", note: "港口西北側得不到泥沙補充，容易侵蝕；近岸的一排離岸堤是保護海岸的工程。" },
+    { name: "④ 沿岸流", note: "堆積在上游、侵蝕在下游，所以沿岸流由東南往西北。" }
+  ];
+
+  let step = -1;
+  function draw(n) {
+    step = n;
+    marks.removeAll();
+    for (const p of breakwaters) line(p, n === 0 ? "#ffe100" : "#ffffff", n === 0 ? 5 : 2);
+    label([13.7322, 43.3125], "港口");
+    if (n >= 1) { area(southBeach, [240, 150, 0]); line(transect, "#000", 3); label([13.73665, 43.3084], `堆積　約 ${width} 公尺`, "#9a5200"); }
+    if (n >= 2) { area(northBeach, [200, 40, 40]); label([13.7277, 43.3163], "侵蝕", "#b3201b"); label([13.7285, 43.3170], "離岸堤"); }
+    if (n >= 3) { line([[13.7398, 43.3058], [13.739, 43.312], [13.7368, 43.3163], [13.732, 43.319]], "#00e5ff", 6, true); label([13.7383, 43.3112], "沿岸流", "#005f73"); }
+    document.querySelectorAll("#steps calcite-button").forEach((b, i) => b.appearance = i === n ? "solid" : "outline");
+    $("#stepnote").textContent = STEPS[n]?.note ?? "";
+  }
+  STEPS.forEach((s, n) => {
+    const b = document.createElement("calcite-button");
+    b.textContent = s.name; b.scale = "s"; b.onclick = () => draw(n);
+    $("#steps").append(b);
+  });
+  showStep = draw;
+  if (!$("#stepbar").hidden) draw(0); else { label([13.7322, 43.3125], "港口"); }
+
+  // 沙粒動畫（示意）：東南側的沙往港口堆積；西北側的沙被帶走
+  const at = (path, t) => {
+    const s = t * (path.length - 1), i = Math.min(Math.floor(s), path.length - 2), f = s - i;
+    return { type: "point", x: path[i][0] + (path[i + 1][0] - path[i][0]) * f, y: path[i][1] + (path[i + 1][1] - path[i][1]) * f, spatialReference: sr };
+  };
+  const flows = [[[13.7378, 43.305], [13.7366, 43.3075], [13.7358, 43.3095], [13.7346, 43.3103]], [[13.7282, 43.3139], [13.7268, 43.315], [13.7254, 43.3168], [13.7236, 43.3186]]];
+  const grains = flows.flatMap(path => Array.from({ length: 10 }, (_, i) => {
+    const g = new Graphic({ symbol: { type: "simple-marker", color: "#ffd24a", size: 7, outline: { color: "#6b4a00", width: 1 } } });
+    sand.add(g);
+    return { g, path, offset: i / 10 };
+  }));
+  (function tick(ms) {
+    sand.visible = step === 3;
+    if (sand.visible) for (const p of grains) p.g.geometry = at(p.path, (ms / 6000 + p.offset) % 1);
+    requestAnimationFrame(tick);
+  })(0);
+})();
+</script>
+</body>
+</html>
