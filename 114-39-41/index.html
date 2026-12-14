@@ -1,0 +1,360 @@
+<!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題、原圖與答案：大學入學考試中心；底圖與影像：各提供單位；座標資料：OpenStreetMap 貢獻者等），
+  權利屬原權利人，不在上述範圍。
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>114 分科地理第 39–41 題 淨通勤與產業｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<script src="../114-09-10/config.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa>.figs{position:sticky;top:8px}
+  figure{margin:0 0 6px}
+  .zoom{max-width:100%;height:auto;display:block;margin:0 auto;cursor:zoom-in;border-radius:6px}
+  #fig5{max-height:22vh}
+  #fig6{max-height:calc(78vh - 90px);min-height:240px;object-fit:contain}
+  .opts{display:grid;grid-template-columns:1fr;gap:6px}
+  .opts.half{grid-template-columns:1fr 1fr}
+  button.opt{font:inherit;padding:8px 12px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left;line-height:1.5}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  label.fill{display:block;font-size:.95rem;margin-top:6px}
+  label.fill input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #b9c3d1;border-radius:8px}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .answer{border:1.5px solid #1b7f3b;background:#f1faf3;border-radius:8px;padding:8px 14px;margin:8px 0}
+  .answer p{margin:4px 0}
+  .mine{color:#5a6475;font-size:.92rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px}
+  #stepbar{background:rgba(255,255,255,.95);border-radius:8px;padding:6px 10px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  #stepnote{margin:4px 0 0;font-size:.92rem;line-height:1.5}
+  .mapwrap{position:relative}
+  #mapSlot{position:absolute;z-index:2;top:8px;left:58px;right:8px}
+  #view{height:min(76vh,620px);min-height:460px;border-radius:8px;overflow:hidden;background:#dfe5ee}
+  #panel{position:absolute;z-index:2;right:8px;bottom:28px;background:rgba(255,255,255,.95);border-radius:8px;padding:8px 10px;box-shadow:0 1px 4px rgba(0,0,0,.2);font-size:.82rem;line-height:1.4;max-width:250px}
+  #panel table td,#panel table th{padding:1px 8px}
+  #panel b{display:block;margin-bottom:3px}
+  .key{display:flex;align-items:center;gap:6px}
+  .key i{display:inline-block;width:12px;height:12px;border:1px solid #333;flex:none}
+  #bases{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+  #chart{width:100%;max-width:640px;height:auto;display:block;margin:6px auto;max-height:calc(100vh - 260px)}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1400px,220vw);max-width:none;cursor:zoom-out;background:#fff}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  caption{font-weight:bold;margin-bottom:4px}
+  .figs table{font-size:.85rem;margin-bottom:10px}
+  .calc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .calc select{font:inherit;padding:6px 8px;border:1.5px solid #b9c3d1;border-radius:8px;max-width:100%}
+  #view{height:min(62vh,520px);min-height:380px}
+  .ctrl{display:flex;align-items:center;gap:10px;margin:8px 0}
+  .ctrl input{flex:1;max-width:320px}
+  #stepnote{margin:6px 0;font-size:1rem}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two{grid-template-columns:minmax(0,1fr)}
+    .qa>.figs{position:static}
+    .card{padding:14px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+    #mapSlot{position:static;margin-bottom:8px}
+    #view{height:56vh;min-height:340px}
+    #panel{position:static;max-width:none;margin-top:8px;box-shadow:none;border:1px solid #d5dbe4;font-size:.9rem}
+    #panel .key{display:inline-flex;width:48%}
+  }
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>114 學年度　第 39–41 題</h2>
+    <p>某生欲以人口活動強度來進行地理課題的探究，他從文獻分析中發現第三級產業活動興盛區，主要為零售百貨業或服務業等產業所聚集，具有地價高和易達性高的特色，由於這些區域提供許多就業機會，吸引鄰近人口跨區通勤來此工作。該生因此想探討北臺灣（北北基桃）每日淨通勤人數較多的區域，是否即為第三級產業活動興盛區。</p>
+    <p>為了探究這個課題，他從國土資訊系統社會經濟資料服務平台中，下載以鄉鎮區為統計單元的「電信信令人口統計」GIS 資料，該資料是以手機使用人口的位置，推估各個鄉鎮區的人口活動數量，表 3 為該資料的部分屬性資料表。該生利用 GIS 的屬性分析功能計算出各鄉鎮區的每日淨通勤人數估計值後，將研究成果繪製成圖 10。</p>
+    <p>該生從圖 10 的資訊發現，臺北市淨通勤人數較多的區域，的確與第三級產業活動興盛區高度重疊。請問：</p>
+    <div class="qa">
+      <div class="figs">
+        <table>
+          <caption>表 3</caption>
+          <thead><tr><th>行政區</th><th>平日夜間停留人數</th><th>平日日間活動人數</th><th>假日夜間停留人數</th><th>假日日間活動人數</th></tr></thead>
+          <tbody>
+            <tr><td>甲區</td><td>577,007</td><td>461,811</td><td>574,620</td><td>552,865</td></tr>
+            <tr><td>乙區</td><td>426,580</td><td>343,466</td><td>424,259</td><td>395,318</td></tr>
+          </tbody>
+        </table>
+        <figure><img id="fig10" class="zoom" src="img/official-114-fig10.png" alt="圖 10：北北基桃淨通勤人數大於 1 萬人的區域，以及工業區、火車站、百貨公司位置"><figcaption class="src">圖 10（大考中心原圖），引自 114 學年度分科測驗地理考科試卷。點圖可放大。</figcaption></figure>
+      </div>
+      <div>
+        <p><b>39.</b> 根據題文，該生最可能從下列哪個地理概念進行研究發問？</p>
+        <div class="opts half" data-q="39" data-answer="D">
+          <button class="opt" data-v="A">(A) 交通革新</button><button class="opt" data-v="B">(B) 競租理論</button>
+          <button class="opt" data-v="C">(C) 時空收斂</button><button class="opt" data-v="D">(D) 城鄉關係</button>
+        </div>
+        <p><b>40.</b> 根據題文，該生以 GIS 的屬性資料分析方法，從表 3 計算各區每日淨通勤人數的估計值，下列何者最可能是其使用的操作步驟？</p>
+        <div class="opts" data-q="40" data-answer="B">
+          <button class="opt" data-v="A">(A) 平日夜間停留人數的欄位數值加上平日日間活動人數的欄位數值</button>
+          <button class="opt" data-v="B">(B) 平日日間活動人數的欄位數值減去平日夜間停留人數的欄位數值</button>
+          <button class="opt" data-v="C">(C) 假日日間活動人數的欄位數值加上假日夜間停留人數的欄位數值</button>
+          <button class="opt" data-v="D">(D) 假日日間活動人數的欄位數值減去平日日間活動人數的欄位數值</button>
+        </div>
+        <p><b>41.</b>（非選擇題）老師審視該生的研究結果，發現缺乏桃園市的分析與推論，要求他補齊。如果你是該生，根據題文與圖 10 的資訊，從桃園市淨通勤人數大於 1 萬人區域內的產業類別，推論臺北市的研究結果在桃園市是否成立？請在答題卷作答區中勾選，並以 40 字內陳述判斷的理由（4 分）。</p>
+        <div class="opts half" data-q="41" data-answer="B">
+          <button class="opt" data-v="A">是</button><button class="opt" data-v="B">否</button>
+        </div>
+        <label class="fill">判斷理由（40 字內）<input id="why" maxlength="40" placeholder="可先寫下自己的答案"></label>
+        <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group">
+        <calcite-tab-title selected data-tab="expl">解析</calcite-tab-title>
+        <calcite-tab-title data-tab="calc">欄位計算</calcite-tab-title>
+        <calcite-tab-title data-tab="map">疊到真實地圖</calcite-tab-title>
+      </calcite-tab-nav>
+
+      <calcite-tab selected>
+        <p class="concept"><b>第 39 題解題觀念：</b>跨區通勤反映中心都市和周邊鄉鎮之間的依賴關係</p>
+        <p><b>第 39 題：(D) 城鄉關係。</b>該生想知道就業機會集中的區域，是否吸引鄰近人口通勤前來，探討的是不同區域之間的互動。</p>
+        <ul>
+          <li><b>(A)、(C)：</b>交通革新、時空收斂談的是交通進步使移動時間縮短，題文沒有比較前後差異。</li>
+          <li><b>(B)：</b>競租理論解釋土地利用怎麼隨地租和距離分布。題文雖提到地價高，但要探究的是通勤人口。</li>
+        </ul>
+
+        <p class="concept"><b>第 40 題解題觀念：</b>淨通勤＝白天在這裡的人 − 晚上住在這裡的人</p>
+        <p><b>第 40 題：(B)。</b>用平日才能反映上班通勤；日間減夜間，正值代表淨流入，負值代表淨流出。</p>
+        <ul>
+          <li><b>(A)、(C)：</b>相加得不到「淨」人數。</li>
+          <li><b>(D)：</b>比的是假日和平日的白天，不是日夜差異。</li>
+        </ul>
+        <p><calcite-button id="goCalc" scale="l">自己做一次欄位計算 →</calcite-button></p>
+
+        <p class="concept"><b>第 41 題解題觀念：</b>同一個推論換到另一個地區，要重新看證據</p>
+        <p><b>第 41 題</b>（非選擇題，以下依大考中心公布的滿分參考答案與評分原則）</p>
+        <div class="answer">
+          <p><b>在桃園市是否成立：</b>否。</p>
+          <p class="mine" id="m1"></p>
+          <p><b>判斷理由：</b>桃園市每日淨通勤人數大於 1 萬人的區域內，多為工業區。（寫「多為二級產業活動興盛區」也給滿分）</p>
+          <p class="mine" id="m2"></p>
+        </div>
+        <ul>
+          <li><b>部分給分：</b>勾「否」但理由寫「區域內沒有百貨公司」，或只勾對「否」。</li>
+          <li><b>不給分：</b>未勾選，或勾「是」。</li>
+        </ul>
+        <p><calcite-button id="goMap" scale="l">到地圖上比較臺北和桃園 →</calcite-button></p>
+      </calcite-tab>
+
+      <calcite-tab>
+        <h2>屬性資料表的欄位計算</h2>
+        <p>選兩個欄位和運算方式，看算出來的數字代表什麼。</p>
+        <div class="calc">
+          <select id="colA" aria-label="第一個欄位"></select>
+          <select id="op" aria-label="運算方式"><option value="-">減去</option><option value="+">加上</option></select>
+          <select id="colB" aria-label="第二個欄位"></select>
+        </div>
+        <table>
+          <thead><tr><th>行政區</th><th>計算式</th><th>新欄位數值</th></tr></thead>
+          <tbody id="calcRows"></tbody>
+        </table>
+        <p class="concept" id="calcNote"></p>
+      </calcite-tab>
+
+      <calcite-tab>
+        <h2>把圖 10 疊到真實地圖上</h2>
+        <div class="btns" id="steps"></div>
+        <p id="stepnote"></p>
+        <div id="view"></div>
+        <label class="ctrl">圖 10 透明度<input type="range" id="op10" min="0" max="1" step="0.05" value="0.9"></label>
+        <p class="src"><span style="color:#e8590c">●</span> 工業區　<span style="color:#7a1fa2">●</span> 百貨公司　（位置由圖 10 換算，誤差可能有數百公尺）</p>
+      </calcite-tab>
+    </calcite-tabs>
+
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid">
+        <div style="--c:#8a5a2b"><calcite-icon icon="map"></calcite-icon><span><small>電子地圖</small>內政部國土測繪中心（臺灣通用電子地圖（灰階）WMTS）</span></div>
+        <div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題、表 3、圖 10</small>大考中心 114 學年度分科測驗地理考科試卷、答案與非選擇題評分原則</span></div>
+      </div>
+
+      <div class="two">
+        <div class="box how">
+          <h3><calcite-icon icon="calculator"></calcite-icon>計算方式</h3>
+          <p>以圖 10 上四個火車站符號（臺北、板橋、桃園、中壢）對應實際經緯度，將整張圖定位到地圖上；工業區與百貨公司位置用同樣方式換算。</p>
+        </div>
+        <div class="box limit">
+          <h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3>
+          <p>圖 10 是考卷示意圖，疊合結果僅供對照位置，界線與點位不可當作實測資料。淨通勤人數未另行下載原始統計，以考卷內容為準。</p>
+        </div>
+      </div>
+
+      <div class="box tool">
+        <h3><calcite-icon icon="code"></calcite-icon>製作工具</h3>
+        <p>本頁互動地圖以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作，具備強大的地圖與空間分析功能，並有豐富的<a href="https://developers.arcgis.com/javascript/latest/sample-code/" target="_blank" rel="noopener">應用範例</a>可參考。</p>
+        <p>搭配 AI 輔助開發時，以實際地理資料為基礎，配合 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a>，有助提升成果的可信度。如有後續開發應用需求，歡迎與互動國際討論。</p>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題、試卷原圖、答案與評分原則引自財團法人大學入學考試中心基金會公布之 114 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。底圖：內政部國土測繪中心。解析、互動地圖與圖解為互動國際自行製作，非大考中心官方解析。
+</footer>
+<dialog id="big"><img alt="放大圖"></dialog>
+
+<script type="module">
+const $ = s => document.querySelector(s);
+
+// ── 作答 ──
+const chosen = {};
+document.querySelectorAll(".opts[data-q]").forEach(box => box.onclick = e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  chosen[box.dataset.q] = btn.dataset.v;
+  box.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === btn));
+});
+$("#submit").onclick = () => {
+  if (Object.keys(chosen).length < 3) { alert("第 39、40、41 題都選好再看答案。"); return; }
+  let ok = 0;
+  document.querySelectorAll(".opts[data-q]").forEach(box => {
+    const a = box.dataset.answer, mine = chosen[box.dataset.q];
+    if (a === mine && box.dataset.q !== "41") ok++;
+    box.querySelectorAll(".opt").forEach(b => {
+      b.disabled = true; b.classList.remove("sel");
+      if (b.dataset.v === a) b.classList.add("right"); else if (b.dataset.v === mine) b.classList.add("wrong");
+    });
+  });
+  $("#m1").textContent = "你的答案：" + (chosen[41] === "A" ? "是" : "否");
+  $("#m2").textContent = "你的答案：" + ($("#why").value.trim() || "（未作答）");
+  $("#why").disabled = true;
+  $("#score").textContent = `第 39、40 題你答對 ${ok} 題（共 2 題）。第 41 題理由請對照下方參考答案自評。`;
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+const showBig = src => { $("#big img").src = src; $("#big").showModal(); };
+document.querySelectorAll(".zoom").forEach(img => img.onclick = () => showBig(img.src));
+$("#big").onclick = () => $("#big").close();
+
+// ── 分頁 ──
+const goTab = tab => { $(`calcite-tab-title[data-tab="${tab}"]`).click(); $("calcite-tabs").scrollIntoView({ behavior: "smooth" }); };
+$("#goCalc").onclick = () => goTab("calc");
+$("#goMap").onclick = () => goTab("map");
+$('calcite-tab-title[data-tab="map"]').addEventListener("calciteTabsActivate", () => initMap());
+
+// ── 欄位計算 ──
+const COLS = ["平日夜間停留人數", "平日日間活動人數", "假日夜間停留人數", "假日日間活動人數"];
+const DATA = { 甲區: [577007, 461811, 574620, 552865], 乙區: [426580, 343466, 424259, 395318] };
+for (const id of ["#colA", "#colB"]) $(id).innerHTML = COLS.map((c, i) => `<option value="${i}">${c}</option>`).join("");
+$("#colA").value = "1"; $("#colB").value = "0";
+function calc() {
+  const a = +$("#colA").value, b = +$("#colB").value, plus = $("#op").value === "+";
+  const fmt = v => v.toLocaleString("en-US");
+  $("#calcRows").innerHTML = Object.entries(DATA).map(([town, v]) =>
+    `<tr><td>${town}</td><td>${fmt(v[a])} ${plus ? "＋" : "－"} ${fmt(v[b])}</td><td><b>${fmt(plus ? v[a] + v[b] : v[a] - v[b])}</b></td></tr>`).join("");
+  $("#calcNote").textContent = !plus && a === 1 && b === 0
+    ? "這就是淨通勤人數。甲、乙兩區都是負值：白天的人比晚上少，屬於淨流出（居住區特徵）。圖 10 標示的是淨通勤大於 1 萬人的區域，也就是白天淨流入多的地方。"
+    : plus ? "相加會把同一批人重複計算，看不出通勤的流入或流出。"
+    : "這個差值比較的不是平日的日夜人數，不能代表每日通勤。";
+}
+["#colA", "#colB", "#op"].forEach(s => $(s).onchange = calc);
+calc();
+
+// ── 地圖 ──
+const INDUSTRY = [[121.1118, 25.0597], [121.1783, 25.0741], [121.2616, 25.0311], [121.3281, 24.988]];
+const STORES = [[121.5196, 25.0472], [121.5285, 25.0553], [121.5506, 25.0418], [121.556, 25.0418], [121.571, 25.0382], [121.1987, 24.962], [121.3139, 24.9898]];
+const STEPS = [
+  { name: "① 全圖", note: "網點區是淨通勤人數大於 1 萬人的鄉鎮區。可以拉透明度，對照底圖上的地名。", center: [121.42, 25.1], scale: 560000, show: "both" },
+  { name: "② 臺北市", note: "臺北市的網點區裡有多家百貨公司：淨流入多的地方，和第三級產業興盛區重疊。", center: [121.545, 25.045], scale: 110000, show: "store" },
+  { name: "③ 桃園市", note: "桃園市的網點區裡以工業區為主：淨流入多，是因為二級產業提供工作，不是百貨與服務業。", center: [121.23, 25.035], scale: 200000, show: "industry" }
+];
+
+let started = false;
+async function initMap() {
+  if (started) return;
+  started = true;
+  const [Map, MapView, Graphic, GraphicsLayer, WebTileLayer, Basemap, MediaLayer, ImageElement, Georeference, Extent] = await $arcgis.import([
+    "@arcgis/core/Map", "@arcgis/core/views/MapView", "@arcgis/core/Graphic", "@arcgis/core/layers/GraphicsLayer",
+    "@arcgis/core/layers/WebTileLayer", "@arcgis/core/Basemap", "@arcgis/core/layers/MediaLayer",
+    "@arcgis/core/layers/support/ImageElement", "@arcgis/core/layers/support/ExtentAndRotationGeoreference", "@arcgis/core/geometry/Extent"]);
+
+  const tile = id => new WebTileLayer({ urlTemplate: `https://wmts.nlsc.gov.tw/wmts/${id}/default/GoogleMapsCompatible/{level}/{row}/{col}`, copyright: "內政部國土測繪中心" });
+  const fig = new MediaLayer({ opacity: .9, source: [new ImageElement({ image: "img/fig10-overlay.png",
+    georeference: new Georeference({ extent: new Extent({ xmin: 121.0284, ymin: 24.9378, xmax: 121.8122, ymax: 25.3412, spatialReference: { wkid: 4326 } }) }) })] });
+  const pts = new GraphicsLayer();
+  const map = new Map({ basemap: new Basemap({ baseLayers: [tile("EMAP01")] }), layers: [fig, pts] });
+  const view = new MapView({ container: "view", map, popupEnabled: false, constraints: { snapToZoom: false }, center: STEPS[0].center, scale: STEPS[0].scale });
+
+  const marks = (list, color, show) => list.map(([longitude, latitude]) => new Graphic({ geometry: { type: "point", longitude, latitude },
+    attributes: { show }, symbol: { type: "simple-marker", color, size: 12, outline: { color: "white", width: 2 } } }));
+  const all = [...marks(INDUSTRY, "#e8590c", "industry"), ...marks(STORES, "#7a1fa2", "store")];
+
+  await view.when();
+  function show(n) {
+    const s = STEPS[n];
+    pts.removeAll();
+    pts.addMany(all.filter(g => s.show === "both" || g.attributes.show === s.show));
+    $("#stepnote").textContent = s.note;
+    document.querySelectorAll("#steps calcite-button").forEach((b, i) => b.appearance = i === n ? "solid" : "outline");
+    view.goTo({ center: s.center, scale: matchMedia("(max-width:760px)").matches ? s.scale * 1.9 : s.scale });
+  }
+  STEPS.forEach((s, n) => {
+    const b = document.createElement("calcite-button");
+    b.textContent = s.name; b.scale = "s"; b.onclick = () => show(n);
+    $("#steps").append(b);
+  });
+  show(0);
+  $("#op10").oninput = () => fig.opacity = +$("#op10").value;
+
+}
+</script>
+</body>
+</html>
