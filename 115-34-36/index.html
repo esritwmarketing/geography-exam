@@ -1,0 +1,400 @@
+<!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題、原圖與答案：大學入學考試中心；底圖與影像：各提供單位；座標資料：OpenStreetMap 貢獻者等），
+  權利屬原權利人，不在上述範圍。
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>115 分科地理第 34–36 題 聚落取水點｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<script src="../114-09-10/config.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa>.figs{position:sticky;top:8px}
+  figure{margin:0 0 6px}
+  .zoom{max-width:100%;height:auto;display:block;margin:0 auto;cursor:zoom-in;border-radius:6px}
+  #fig5{max-height:22vh}
+  #fig6{max-height:calc(78vh - 90px);min-height:240px;object-fit:contain}
+  .opts{display:grid;grid-template-columns:1fr;gap:6px}
+  .opts.half{grid-template-columns:1fr 1fr}
+  button.opt{font:inherit;padding:8px 12px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left;line-height:1.5}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  label.fill{display:block;font-size:.95rem;margin-top:6px}
+  label.fill input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #b9c3d1;border-radius:8px}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .answer{border:1.5px solid #1b7f3b;background:#f1faf3;border-radius:8px;padding:8px 14px;margin:8px 0}
+  .answer p{margin:4px 0}
+  .mine{color:#5a6475;font-size:.92rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px}
+  #stepbar{background:rgba(255,255,255,.95);border-radius:8px;padding:6px 10px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  #stepnote{margin:4px 0 0;font-size:.92rem;line-height:1.5}
+  .mapwrap{position:relative}
+  #mapSlot{position:absolute;z-index:2;top:8px;left:58px;right:8px}
+  #view{height:min(76vh,620px);min-height:460px;border-radius:8px;overflow:hidden;background:#dfe5ee}
+  #panel{position:absolute;z-index:2;right:8px;bottom:28px;background:rgba(255,255,255,.95);border-radius:8px;padding:8px 10px;box-shadow:0 1px 4px rgba(0,0,0,.2);font-size:.82rem;line-height:1.4;max-width:250px}
+  #panel table td,#panel table th{padding:1px 8px}
+  #panel b{display:block;margin-bottom:3px}
+  .key{display:flex;align-items:center;gap:6px}
+  .key i{display:inline-block;width:12px;height:12px;border:1px solid #333;flex:none}
+  #bases{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+  #chart{width:100%;max-width:640px;height:auto;display:block;margin:6px auto;max-height:calc(100vh - 260px)}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1400px,220vw);max-width:none;cursor:zoom-out;background:#fff}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  #fig7{max-height:calc(100vh - 90px)}
+  .opts.four{grid-template-columns:repeat(4,1fr)}
+  .opts.four button.opt{text-align:center}
+  .charts button.opt{padding:6px}
+  .charts img{display:block;width:100%;height:auto;margin-top:2px}
+  #points{margin-bottom:8px}
+  #view{height:min(52vh,460px);min-height:320px}
+  #chart{max-width:560px;max-height:34vh}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two{grid-template-columns:minmax(0,1fr)}
+    .qa>.figs{position:static}
+    .card{padding:14px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+    #mapSlot{position:static;margin-bottom:8px}
+    #view{height:56vh;min-height:340px}
+    #panel{position:static;max-width:none;margin-top:8px;box-shadow:none;border:1px solid #d5dbe4;font-size:.9rem}
+    #panel .key{display:inline-flex;width:48%}
+  }
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>115 學年度　第 34–36 題</h2>
+    <p>近年來受氣候變遷影響，某聚落的年降水變率增大，造成河流水量不穩，使得原本的取水點有時取不到足夠的水，影響居民生計。此聚落附近高中的老師帶領學生對此進行探究與實作的田野實察後，提出增設新取水點引流進聚落的儲水槽，以降低缺乏民生用水風險的建議，並利用研究區地圖（圖 7），依據河流與聚落的相對高度所產生的高低差，選出甲、乙、丙、丁四個候選取水點的位置。請問：</p>
+    <div class="qa">
+      <div class="figs">
+        <figure><img id="fig7" class="zoom" src="img/official-115-fig7.png" alt="圖 7：研究區地圖，含河床、河道、橋梁道路、四個候選取水點、聚落儲水槽與等高線"><figcaption class="src">圖 7（大考中心原圖），引自 115 學年度分科測驗地理考科試卷。點圖可放大。</figcaption></figure>
+      </div>
+      <div>
+        <p><b>34.</b> 根據題文，此次探究與實作之目的最可能是下列何者？</p>
+        <div class="opts" data-q="34" data-answer="C">
+          <button class="opt" data-v="A">(A) 應用公民科學於水資源的調查</button>
+          <button class="opt" data-v="B">(B) 探究聚落水源的時空變動特性</button>
+          <button class="opt" data-v="C">(C) 提升聚落的水資源利用調適力</button>
+          <button class="opt" data-v="D">(D) 應用公眾參與式地理資訊系統進行水資源經營</button>
+        </div>
+        <p><b>35.</b> 根據題文，為瞭解此聚落的降水變化，學生取得雨量站的歷年觀測資料並繪製成折線圖，下列何者最可能是學生的繪製成果？</p>
+        <div class="opts half charts" data-q="35" data-answer="D">
+          <button class="opt" data-v="A">(A)<img src="img/official-115-q35-A.png" alt="選項 A：前期年雨量起伏大，後期穩定"></button>
+          <button class="opt" data-v="B">(B)<img src="img/official-115-q35-B.png" alt="選項 B：年雨量後期減少"></button>
+          <button class="opt" data-v="C">(C)<img src="img/official-115-q35-C.png" alt="選項 C：年雨量後期增加"></button>
+          <button class="opt" data-v="D">(D)<img src="img/official-115-q35-D.png" alt="選項 D：前期穩定，後期起伏大"></button>
+        </div>
+        <p><b>36.</b>（非選擇題）根據題文與圖 7，勾選 1 個最為節能永續的取水點（2 分），並從「取水點位置跟聚落的相對高度」與「輸水耗能」關係，以 20 字內說明選擇該取水點的理由（3 分）。</p>
+        <div class="opts four" data-q="36" data-answer="C">
+          <button class="opt" data-v="A">甲</button><button class="opt" data-v="B">乙</button><button class="opt" data-v="C">丙</button><button class="opt" data-v="D">丁</button>
+        </div>
+        <label class="fill">理由（20 字內）<input id="why" maxlength="20" placeholder="可先寫下自己的答案"></label>
+        <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group">
+        <calcite-tab-title selected data-tab="expl">解析</calcite-tab-title>
+        <calcite-tab-title data-tab="map">3D 看取水點高低</calcite-tab-title>
+      </calcite-tab-nav>
+
+      <calcite-tab selected>
+        <p class="concept"><b>第 34 題解題觀念：</b>面對氣候變遷，「減緩」是減少溫室氣體，「調適」是調整做法以降低衝擊</p>
+        <p><b>第 34 題：(C)。</b>降水變率增大造成缺水風險，師生實察後提出增設取水點的建議，目的就是提高聚落的調適能力。</p>
+        <ul>
+          <li><b>(A)：</b>公民科學是由大眾協助蒐集或分析資料，題文沒有。</li>
+          <li><b>(B)：</b>了解水源如何變動只是研究過程，題文的落點是提出解決建議。</li>
+          <li><b>(D)：</b>公眾參與式 GIS 是讓居民在地圖上提供資訊、參與決策，題文沒有提到。</li>
+        </ul>
+
+        <p class="concept"><b>第 35 題解題觀念：</b>「降水變率大」指各年雨量忽多忽少，不是總量變多或變少</p>
+        <p><b>第 35 題：(D)。</b>前期各年雨量穩定，後期起伏明顯加大，符合「年降水變率增大」。</p>
+        <ul>
+          <li><b>(A)：</b>起伏由大變小，是變率縮小。</li>
+          <li><b>(B)、(C)：</b>分別是雨量減少、增加，但各年起伏不大。</li>
+        </ul>
+        <p class="src">註：題幹寫「折線圖」，選項呈現的是長條圖；依媒體報導，大考中心承認此瑕疵但不送分。</p>
+
+        <p class="concept"><b>第 36 題解題觀念：</b>水往低處流，取水點比儲水槽高，就能靠重力輸水</p>
+        <p><b>第 36 題</b>（非選擇題，以下依大考中心公布的滿分參考答案與評分原則）</p>
+        <div class="answer">
+          <p><b>取水點：</b>丙。</p>
+          <p class="mine" id="m1"></p>
+          <p><b>理由：</b>該取水點的高度需高於聚落儲水槽，不需耗用其他能量進行輸水。</p>
+          <p class="mine" id="m2"></p>
+        </div>
+        <p>自己對照給分（理由 3 分）：</p>
+        <ul>
+          <li><b>完全給分：</b>寫出取水點「高」於儲水槽，且「不需耗用其他能量」輸水。</li>
+          <li><b>部分給分：</b>高低寫對但耗能說明有誤；或高低寫成「低」於但耗能說明正確。</li>
+        </ul>
+        <p><calcite-button id="goMap" scale="l">到 3D 地形上比高低 →</calcite-button></p>
+
+        <p class="concept"><b>延伸思考：</b>實際選址還要看什麼？（以下為互動國際的整理，非官方說明）</p>
+        <ul>
+          <li><b>河岸穩定：</b>圖例標出河岸侵蝕範圍，靠近侵蝕處的取水設施容易受損。</li>
+          <li><b>管線路徑：</b>中途若要翻越高地或跨河，施工與維護成本會提高。</li>
+          <li><b>水量與水質：</b>高度夠了，仍要確認枯水期取得到水。</li>
+        </ul>
+      </calcite-tab>
+
+      <calcite-tab>
+        <h2>四個候選點，誰比儲水槽高？</h2>
+        <p>把圖 7 依等高線拉成示意 3D 地形。點甲、乙、丙、丁，看該點到聚落儲水槽的直線剖面。可以拖曳旋轉、滾輪縮放。</p>
+        <div class="btns" id="points"></div>
+        <div id="view"></div>
+        <p id="verdict" class="concept"></p>
+        <svg id="chart" viewBox="0 0 640 260" role="img" aria-label="取水點到儲水槽的地形剖面"></svg>
+        <p class="src">高度是依圖 7 等高線估讀的示意值（圖上多數地方沒有標高），地形起伏放大顯示；這是題目虛構的研究區，不是真實地點。剖面是直線切面，實際管線會沿地形佈設。</p>
+      </calcite-tab>
+    </calcite-tabs>
+
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid">
+        <div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題、圖 7、第 35 題選項圖</small>大考中心 115 學年度分科測驗地理考科試卷、答案與非選擇題評分原則</span></div>
+        <div style="--c:#8a5a2b"><calcite-icon icon="map"></calcite-icon><span><small>3D 示意地形</small>互動國際依圖 7 等高線估讀高度製作，表面貼圖為圖 7</span></div>
+      </div>
+
+      <div class="two">
+        <div class="box how">
+          <h3><calcite-icon icon="calculator"></calcite-icon>計算方式</h3>
+          <p>在圖 7 上取控制點並估讀高度，以內插方式建立地形格網；剖面沿取水點到儲水槽的直線取樣。距離依圖上比例尺換算。</p>
+        </div>
+        <div class="box limit">
+          <h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3>
+          <p>高度為示意估讀，只用來理解「高於或低於儲水槽」，不可當作實測數值。</p>
+        </div>
+      </div>
+
+      <div class="box tool">
+        <h3><calcite-icon icon="code"></calcite-icon>製作工具</h3>
+        <p>本頁 3D 地形以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作，具備強大的地圖與空間分析功能，並有豐富的<a href="https://developers.arcgis.com/javascript/latest/sample-code/" target="_blank" rel="noopener">應用範例</a>可參考。</p>
+        <p>搭配 AI 輔助開發時，以實際地理資料為基礎，配合 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a>，有助提升成果的可信度。如有後續開發應用需求，歡迎與互動國際討論。</p>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題、試卷原圖、答案與評分原則引自財團法人大學入學考試中心基金會公布之 115 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。解析、互動地形與圖解為互動國際自行製作，非大考中心官方解析。
+</footer>
+<dialog id="big"><img alt="放大圖"></dialog>
+
+<script type="module">
+const $ = s => document.querySelector(s);
+
+// ── 作答 ──
+const chosen = {};
+document.querySelectorAll(".opts[data-q]").forEach(box => box.onclick = e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  chosen[box.dataset.q] = btn.dataset.v;
+  box.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === btn));
+});
+$("#submit").onclick = () => {
+  if (Object.keys(chosen).length < 3) { alert("第 34、35、36 題都選好再看答案。"); return; }
+  let ok = 0;
+  document.querySelectorAll(".opts[data-q]").forEach(box => {
+    const a = box.dataset.answer, mine = chosen[box.dataset.q];
+    if (a === mine && box.dataset.q !== "36") ok++;
+    box.querySelectorAll(".opt").forEach(b => {
+      b.disabled = true; b.classList.remove("sel");
+      if (b.dataset.v === a) b.classList.add("right"); else if (b.dataset.v === mine) b.classList.add("wrong");
+    });
+  });
+  $("#m1").textContent = "你的答案：" + "甲乙丙丁"["ABCD".indexOf(chosen[36])];
+  $("#m2").textContent = "你的答案：" + ($("#why").value.trim() || "（未作答）");
+  $("#why").disabled = true;
+  $("#score").textContent = `第 34、35 題你答對 ${ok} 題（共 2 題）。第 36 題理由請對照下方參考答案自評。`;
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+const showBig = src => { $("#big img").src = src; $("#big").showModal(); };
+document.querySelectorAll(".zoom").forEach(img => img.onclick = () => showBig(img.src));
+$("#big").onclick = () => $("#big").close();
+
+// ── 分頁 ──
+document.querySelectorAll("calcite-tab-title").forEach(t => t.addEventListener("calciteTabsActivate", () => {
+  if (t.dataset.tab === "map") initMap();
+}));
+$("#goMap").onclick = () => { $('calcite-tab-title[data-tab="map"]').click(); $("calcite-tabs").scrollIntoView({ behavior: "smooth" }); };
+
+// ── 示意地形 ──
+// 座標沿用試卷頁面像素：圖 7 左上 (367,474)、寬 685、高 1012；比例尺 127 像素 = 1 公里
+const BOX = { x: 367, y: 474, w: 685, h: 1012 }, M = 1000 / 127, BASE = 30, VE = 40;
+const CTRL = [ // [x, y, 高度（公尺，依等高線估讀）]
+  // 北側中央高地
+  [690,500,47],[722,550,45],[735,615,40],[690,620,42],
+  // 河床（由北向南漸低）
+  [770,480,43],[780,650,40],[700,800,39],[620,1000,37],[510,1190,35],[420,1400,33],[560,620,42],[610,860,39],[480,1060,37],
+  // 西側
+  [380,500,48],[500,540,46],[380,720,46],[440,775,43],[380,980,42],[480,880,40],[380,1190,39],[380,1470,35],
+  // 聚落周邊
+  [1003,890,47],[960,780,45],[1040,490,40],[960,560,41],[880,700,42],[855,630,41],[805,900,45],[1040,700,43],
+  // 東南側山坡
+  [800,1008,50],[900,975,50],[1040,900,51],[660,1140,49],[850,1105,60],[975,1075,60],[760,1160,60],[875,1160,70],[1040,1150,71],[590,1290,56],[670,1360,64],[700,1440,70],[900,1300,80],[1040,1400,88],[520,1460,45]
+];
+const POINTS = { 甲: [855,630], 乙: [805,900], 丙: [590,1290], 丁: [440,775] };
+const TANK = [1003,890];
+
+// 薄板樣條內插
+const U = r2 => r2 ? r2 * Math.log(r2) / 2 : 0;
+const r2 = (x, y, c) => ((x - c[0]) / 100) ** 2 + ((y - c[1]) / 100) ** 2;
+const weights = (() => {
+  const n = CTRL.length, N = n + 3;
+  const A = Array.from({ length: N }, () => new Array(N + 1).fill(0));
+  CTRL.forEach((p, i) => {
+    CTRL.forEach((q, j) => A[i][j] = U(r2(p[0], p[1], q)) + (i === j ? .05 : 0));
+    [1, p[0] / 100, p[1] / 100].forEach((v, k) => A[i][n + k] = A[n + k][i] = v);
+    A[i][N] = p[2];
+  });
+  for (let c = 0; c < N; c++) {
+    let p = c;
+    for (let r = c + 1; r < N; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+    [A[c], A[p]] = [A[p], A[c]];
+    for (let r = 0; r < N; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k <= N; k++) A[r][k] -= f * A[c][k]; }
+  }
+  return A.map((row, i) => row[N] / row[i]);
+})();
+const height = (x, y) => CTRL.reduce((s, c, i) => s + weights[i] * U(r2(x, y, c)), 0)
+  + weights[CTRL.length] + weights[CTRL.length + 1] * x / 100 + weights[CTRL.length + 2] * y / 100;
+const world = (x, y, lift = 0) => [(x - BOX.x - BOX.w / 2) * M, (BOX.y + BOX.h / 2 - y) * M, (height(x, y) - BASE) * VE + lift];
+const along = (a, t) => [a[0] + (TANK[0] - a[0]) * t, a[1] + (TANK[1] - a[1]) * t];
+
+let current = "丙", drawPipe = () => {};
+function show(name) {
+  current = name;
+  const a = POINTS[name], h = Math.round(height(...a)), ht = Math.round(height(...TANK)), diff = h - ht;
+  const km = Math.hypot(a[0] - TANK[0], a[1] - TANK[1]) * M / 1000;
+  document.querySelectorAll("#points calcite-button").forEach(b => b.appearance = b.dataset.n === name ? "solid" : "outline");
+  $("#verdict").innerHTML = `<b>${name}點：</b>約 ${h} 公尺，儲水槽約 ${ht} 公尺，直線距離約 ${km.toFixed(1)} 公里。` +
+    (diff > 0 ? `比儲水槽<b>高</b>約 ${diff} 公尺，水可以靠重力流進儲水槽，<b>不必抽水</b>。`
+      : `比儲水槽<b>低</b>約 ${-diff} 公尺，要靠抽水機把水送上去，<b>持續耗能</b>。`);
+  // 剖面圖
+  const prof = Array.from({ length: 81 }, (_, i) => height(...along(a, i / 80)));
+  const lo = Math.min(...prof, ht) - 4, hi = Math.max(...prof, ht) + 6;
+  const X = i => 40 + i / 80 * 560, Y = v => 220 - (v - lo) / (hi - lo) * 190;
+  const line = prof.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
+  $("#chart").innerHTML = `<polygon points="40,220 ${line} 600,220" fill="#e6dccb" stroke="#8a5a2b" stroke-width="2"/>
+    <line x1="40" x2="600" y1="${Y(ht)}" y2="${Y(ht)}" stroke="#1d5fa7" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <circle cx="40" cy="${Y(prof[0])}" r="6" fill="${diff > 0 ? "#1b7f3b" : "#c0392b"}"/><circle cx="600" cy="${Y(prof[80])}" r="6" fill="#1d5fa7"/>
+    <text x="40" y="${Y(prof[0]) - 12}" font-size="17" font-weight="bold" text-anchor="middle">${name} ${h}</text>
+    <text x="600" y="${Y(prof[80]) - 12}" font-size="17" font-weight="bold" text-anchor="middle">儲水槽 ${ht}</text>
+    <text x="320" y="248" font-size="15" text-anchor="middle" fill="#5a6475">${name}點 → 儲水槽（藍虛線＝儲水槽高度，單位：公尺）</text>`;
+  drawPipe(diff > 0);
+}
+for (const n of Object.keys(POINTS)) {
+  const b = document.createElement("calcite-button");
+  b.textContent = n + "點"; b.dataset.n = n; b.onclick = () => show(n);
+  $("#points").append(b);
+}
+show(current);
+
+let started = false;
+async function initMap() {
+  if (started) return;
+  started = true;
+  const [Map, SceneView, Graphic, GraphicsLayer, Mesh] = await $arcgis.import([
+    "@arcgis/core/Map", "@arcgis/core/views/SceneView", "@arcgis/core/Graphic",
+    "@arcgis/core/layers/GraphicsLayer", "@arcgis/core/geometry/Mesh"]);
+  const sr = { wkid: 3857 };
+
+  const nx = 70, ny = 104, position = [], uv = [], faces = [];
+  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
+    position.push(...world(BOX.x + BOX.w * i / nx, BOX.y + BOX.h * j / ny));
+    uv.push(i / nx, j / ny);
+  }
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const a = j * (nx + 1) + i, b = a + nx + 1;
+    faces.push(a, b, a + 1, a + 1, b, b + 1);
+  }
+  const mesh = new Mesh({ spatialReference: sr, vertexAttributes: { position, uv },
+    components: [{ faces, shading: "smooth", material: { colorTexture: { url: "img/official-115-fig7.png" }, doubleSided: true } }] });
+  const terrain = new Graphic({ geometry: mesh, symbol: { type: "mesh-3d", symbolLayers: [{ type: "fill" }] } });
+
+  const marks = new GraphicsLayer({ elevationInfo: { mode: "absolute-height" } });
+  const pipe = new GraphicsLayer({ elevationInfo: { mode: "absolute-height" } });
+  const view = new SceneView({ container: "view", viewingMode: "local", spatialReference: sr,
+    map: new Map({ ground: { opacity: 0 }, layers: [new GraphicsLayer({ graphics: [terrain] }), pipe, marks] }),
+    qualityProfile: "high", popupEnabled: false,
+    environment: { background: { type: "color", color: [238, 241, 245, 1] }, starsEnabled: false, atmosphereEnabled: false,
+      lighting: { type: "virtual" } },
+    camera: { position: { spatialReference: sr, x: 0, y: -13000, z: 11000 }, heading: 0, tilt: 50 } });
+
+  for (const [name, p, color] of [...Object.entries(POINTS).map(([n, p]) => [n, p, "#c4123c"]), ["儲水槽", TANK, "#1d5fa7"]]) {
+    const [x, y, z] = world(...p, 40);
+    const geometry = { type: "point", x, y, z, spatialReference: sr };
+    marks.add(new Graphic({ geometry, symbol: { type: "point-3d", verticalOffset: { screenLength: 36 }, callout: { type: "line", color, size: 1.5 },
+      symbolLayers: [{ type: "icon", resource: { primitive: "circle" }, material: { color }, size: 13, outline: { color: "white", size: 1.5 } }] } }));
+    marks.add(new Graphic({ geometry, symbol: { type: "point-3d", verticalOffset: { screenLength: 46 },
+      symbolLayers: [{ type: "text", text: name, size: 14, material: { color: "#111" }, halo: { color: "white", size: 2 }, font: { weight: "bold", family: "sans-serif" } }] } }));
+  }
+
+  drawPipe = up => {
+    pipe.removeAll();
+    const path = Array.from({ length: 61 }, (_, i) => world(...along(POINTS[current], i / 60), 60));
+    pipe.add(new Graphic({ geometry: { type: "polyline", paths: [path], spatialReference: sr },
+      symbol: { type: "line-3d", symbolLayers: [{ type: "line", size: 5, material: { color: up ? "#1b7f3b" : "#c0392b" } }] } }));
+  };
+  show(current);
+}
+</script>
+</body>
+</html>
