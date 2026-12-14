@@ -295,13 +295,28 @@ const load = $arcgis.import(["@arcgis/core/config", "@arcgis/core/Map", "@arcgis
   "@arcgis/core/Graphic", "@arcgis/core/layers/GraphicsLayer"]);
 const basemap = () => key ? "arcgis/imagery/standard" : "satellite"; // 不含註記的影像，地名自行標繁體
 
+// 3D 地球只吃 ±180 內的經度：超出的折回，跨換日線的線切成兩段
+const wrap = ([lon, lat]) => [((lon + 540) % 360) - 180, lat];
+function splitAtDateline(path) {
+  const parts = [[wrap(path[0])]];
+  for (let i = 1; i < path.length; i++) {
+    const a = wrap(path[i - 1]), b = wrap(path[i]), part = parts.at(-1);
+    if (Math.abs(b[0] - a[0]) > 180) {
+      const edge = a[0] > 0 ? 180 : -180, t = (edge - a[0]) / (b[0] + 2 * edge - a[0]), lat = a[1] + t * (b[1] - a[1]);
+      part.push([edge, lat]);
+      parts.push([[-edge, lat]]);
+    }
+    parts.at(-1).push(b);
+  }
+  return parts;
+}
 // 畫線、點、字。flat=true 時座標先轉成麥卡托，跨換日線才不會繞一大圈
 function painter(Graphic, layer, flat) {
-  const sr = { wkid: flat ? 102100 : 4326 }, pt = p => flat ? merc(p) : p;
+  const sr = { wkid: flat ? 102100 : 4326 }, pt = p => flat ? merc(p) : wrap(p);
   const point = p => { const [x, y] = pt(p); return { type: "point", x, y, spatialReference: sr }; };
   const add = (geometry, symbol) => layer.add(new Graphic({ geometry, symbol }));
   return {
-    line: (path, color, width, style = "solid", arrow) => add({ type: "polyline", paths: [path.map(pt)], spatialReference: sr },
+    line: (path, color, width, style = "solid", arrow) => add({ type: "polyline", paths: flat ? [path.map(merc)] : splitAtDateline(path), spatialReference: sr },
       { type: "simple-line", color, width, style, ...(arrow && { marker: { type: "line-marker", style: "arrow", placement: "end", color } }) }),
     dot: (p, color, style = "circle", size = 9) => add(point(p), { type: "simple-marker", style, color, size, outline: { color: "#000", width: 1 } }),
     text: (p, text, color = "#fff", yoffset = 8, xoffset = 0, size = 11) => add(point(p),
