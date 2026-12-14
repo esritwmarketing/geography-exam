@@ -1,0 +1,400 @@
+<!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題、原圖與答案：大學入學考試中心；底圖與影像：各提供單位；底圖影像：Esri 等），
+  權利屬原權利人，不在上述範圍。
+-->
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>114 分科地理第 12 題 火山灰與大圓航線｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script src="../114-09-10/config.js"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa>.figs{position:sticky;top:8px}
+  figure{margin:0 0 6px}
+  .zoom{max-width:100%;height:auto;display:block;margin:0 auto;cursor:zoom-in;border-radius:6px}
+  .opts{display:grid;grid-template-columns:1fr;gap:6px}
+  .opts.half{grid-template-columns:1fr 1fr}
+  button.opt{font:inherit;padding:8px 12px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left;line-height:1.5}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  label.fill{display:block;font-size:.95rem;margin-top:6px}
+  label.fill input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #b9c3d1;border-radius:8px}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .answer{border:1.5px solid #1b7f3b;background:#f1faf3;border-radius:8px;padding:8px 14px;margin:8px 0}
+  .answer p{margin:4px 0}
+  .mine{color:#5a6475;font-size:.92rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1400px,220vw);max-width:none;cursor:zoom-out;background:#fff}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  caption{font-weight:bold;margin-bottom:4px}
+  .figs table{font-size:.85rem;margin-bottom:10px}
+  .calc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .calc select{font:inherit;padding:6px 8px;border:1.5px solid #b9c3d1;border-radius:8px;max-width:100%}
+  #view{height:min(62vh,520px);min-height:380px}
+  .ctrl{display:flex;align-items:center;gap:10px;margin:8px 0}
+  .ctrl input{flex:1;max-width:320px}
+  #stepnote{margin:6px 0;font-size:1rem}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two{grid-template-columns:minmax(0,1fr)}
+    .qa>.figs{position:static}
+    .card{padding:14px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+    #mapSlot{position:static;margin-bottom:8px}
+    #view{height:56vh;min-height:340px}
+    #panel{position:static;max-width:none;margin-top:8px;box-shadow:none;border:1px solid #d5dbe4;font-size:.9rem}
+  }
+  .qa{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  #loc{height:min(52vh,440px);min-height:320px;border-radius:8px;overflow:hidden;background:#0b1a2c}
+  .btns{margin-bottom:8px}
+  .maps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .maps h3{margin:0 0 4px;font-size:1rem}
+  #globe,#flat{height:min(68vh,560px);min-height:380px;border-radius:8px;overflow:hidden;background:#0b1a2c}
+  .legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem;margin:8px 0}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .legend i{display:inline-block;width:26px;border-top:4px solid}
+  #info{margin:8px 0;font-size:1rem}
+  tr.hit{background:#fff3d6;font-weight:bold}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two,.maps{grid-template-columns:minmax(0,1fr)}
+    .qa>.figs{position:static}
+    .card{padding:14px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+    #loc{height:36vh;min-height:250px}
+    #globe,#flat{height:48vh;min-height:320px}
+    td,th{padding:3px 4px;font-size:.85rem}
+  }
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>114 學年度　第 12 題</h2>
+    <div class="qa">
+      <figure class="figs">
+        <div id="loc"></div>
+        <figcaption class="src">題目中的火山與各地位置（本頁自製，非考卷附圖；地圖可拖曳、縮放）</figcaption>
+      </figure>
+      <div>
+        <p>2023 年 4 月，位於堪察加半島的舍維留奇火山爆發。當地緊急應變小組立即發布航空紅色警報，指出有「大片火山灰雲」可能噴至十幾公里高，並且隨風飄移，可能影響鄰近空域的飛航安全。（原題組另附圖 4 衛星影像，供第 11 題判讀風向。）請問：</p>
+        <p><b>下列哪兩地之間的大圓航線，最可能受到這次航空紅色警報的影響？</b></p>
+        <div class="opts" data-q="12" data-answer="D">
+          <button class="opt" data-v="A">(A) 中國北京到新加坡</button>
+          <button class="opt" data-v="B">(B) 臺灣桃園到英國倫敦</button>
+          <button class="opt" data-v="C">(C) 澳洲雪梨到日本東京</button>
+          <button class="opt" data-v="D">(D) 韓國首爾到美國阿拉斯加</button>
+        </div>
+        <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group">
+        <calcite-tab-title selected data-tab="expl">解析</calcite-tab-title>
+        <calcite-tab-title data-tab="map">3D 地球與平面地圖</calcite-tab-title>
+      </calcite-tab-nav>
+
+      <calcite-tab selected>
+        <p class="concept"><b>解題觀念：</b>大圓航線是球面上兩點間的最短路徑；在北半球、東西向的長程航線，會比平面地圖上的直線更往北彎。</p>
+        <p><b>答案：(D) 韓國首爾到美國阿拉斯加。</b>堪察加半島位在俄羅斯遠東、約北緯 51–62 度。首爾（約北緯 37 度）到阿拉斯加（約北緯 61 度）的大圓航線往北彎，經日本海、鄂霍次克海、堪察加半島進入白令海，離舍維留奇火山最近約 170 公里。</p>
+        <ul>
+          <li><b>(A) 北京到新加坡：</b>大致南北向，在亞洲大陸東部與南海上空，離火山很遠。</li>
+          <li><b>(B) 桃園到倫敦：</b>大圓航線雖然往北彎，但是向西北穿過歐亞大陸，沒有往堪察加的方向。</li>
+          <li><b>(C) 雪梨到東京：</b>在西太平洋上空南北飛行，最北只到日本。</li>
+        </ul>
+        <table>
+          <thead><tr><th>航線</th><th>大圓距離（約）</th><th>離火山最近（約）</th></tr></thead>
+          <tbody>
+            <tr><td>(A) 北京－新加坡</td><td>4,500 公里</td><td>3,700 公里</td></tr>
+            <tr><td>(B) 桃園－倫敦</td><td>9,800 公里</td><td>4,200 公里</td></tr>
+            <tr><td>(C) 雪梨－東京</td><td>7,800 公里</td><td>2,900 公里</td></tr>
+            <tr class="hit"><td>(D) 首爾－安克拉治</td><td>6,100 公里</td><td>170 公里</td></tr>
+          </tbody>
+        </table>
+        <p><calcite-button id="goMap" scale="l">到地球上看航線 →</calcite-button></p>
+        <p class="concept"><b>延伸思考</b>（非大考中心官方內容）</p>
+        <p>只在平面地圖上把首爾和阿拉斯加連成直線，線會從堪察加半島南邊的海上通過，容易誤判。高空的西風帶會把火山灰往東吹，正好朝北太平洋航路的方向。火山灰進入噴射引擎可能熔化後附著在零件上，造成引擎受損甚至熄火，所以收到紅色警報時航班常需改道。</p>
+      </calcite-tab>
+
+      <calcite-tab>
+        <div class="btns" id="routes"></div>
+        <p id="info"></p>
+        <div class="maps">
+          <div><h3>3D 地球：大圓是最短路徑</h3><div id="globe"></div></div>
+          <div><h3>平面地圖（麥卡托投影）：大圓變成曲線</h3><div id="flat"></div></div>
+        </div>
+        <div class="legend">
+          <span><i style="border-color:#ffd43b"></i>大圓航線</span>
+          <span><i style="border-color:#ff3b30"></i>正確答案 (D)</span>
+          <span><i style="border-top:3px dashed #fff;background:#555;height:0"></i>平面地圖上的直線（僅右圖）</span>
+          <span><i style="border-color:#ff922b;border-top-style:dotted"></i>火山周邊 500 公里（示意）與西風方向</span>
+        </div>
+      </calcite-tab>
+    </calcite-tabs>
+
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid">
+        <div style="--c:#1d5fa7"><calcite-icon icon="satellite-3"></calcite-icon><span><small>底圖影像</small>Esri World Imagery（出處見地圖右下角）</span></div>
+        <div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題</small>大考中心 114 學年度分科測驗地理考科試卷與答案</span></div>
+      </div>
+
+      <div class="two">
+        <div class="box how">
+          <h3><calcite-icon icon="calculator"></calcite-icon>計算方式</h3>
+          <p>以半徑 6,371 公里的球體計算兩點間大圓路徑，沿線取點後找出離舍維留奇火山（約北緯 56.65 度、東經 161.36 度）最近的距離。</p>
+          <p>題目寫「阿拉斯加」，本頁以安克拉治機場代表；「東京」以羽田機場代表。</p>
+        </div>
+        <div class="box limit">
+          <h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3>
+          <p>實際航路會依空域管制、風向與天氣調整，不一定照大圓走。地圖上的 500 公里範圍與西風箭頭是教學示意，不是當時的火山灰擴散模擬或警報範圍。</p>
+        </div>
+      </div>
+
+      <div class="box tool">
+        <h3><calcite-icon icon="code"></calcite-icon>製作工具</h3>
+        <p>本頁互動地圖以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作，具備強大的地圖與空間分析功能，並有豐富的<a href="https://developers.arcgis.com/javascript/latest/sample-code/" target="_blank" rel="noopener">應用範例</a>可參考。</p>
+        <p>搭配 AI 輔助開發時，以實際地理資料為基礎，配合 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a>，有助提升成果的可信度。如有後續開發應用需求，歡迎與互動國際討論。</p>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題與答案引自財團法人大學入學考試中心基金會公布之 114 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。底圖影像：Esri World Imagery。解析、互動地圖與圖解為互動國際自行製作，非大考中心官方解析。
+</footer>
+
+<script type="module">
+const $ = s => document.querySelector(s);
+
+// ── 作答 ──
+let chosen;
+const box = $(".opts[data-q]");
+box.onclick = e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  chosen = btn.dataset.v;
+  box.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === btn));
+};
+$("#submit").onclick = () => {
+  if (!chosen) { alert("先選一個答案再看解析。"); return; }
+  const a = box.dataset.answer;
+  box.querySelectorAll(".opt").forEach(b => {
+    b.disabled = true; b.classList.remove("sel");
+    if (b.dataset.v === a) b.classList.add("right"); else if (b.dataset.v === chosen) b.classList.add("wrong");
+  });
+  $("#score").textContent = chosen === a ? "答對了！" : `正確答案是 (${a})。`;
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+
+// ── 分頁 ──
+$("#goMap").onclick = () => { $('calcite-tab-title[data-tab="map"]').click(); $("calcite-tabs").scrollIntoView({ behavior: "smooth" }); };
+$('calcite-tab-title[data-tab="map"]').addEventListener("calciteTabsActivate", () => initMaps());
+
+// ── 資料與球面計算 ──
+const VOL = [161.36, 56.65]; // 經度, 緯度
+const ROUTES = {
+  A: { from: ["北京", 116.58, 40.08], to: ["新加坡", 103.99, 1.36] },
+  B: { from: ["桃園", 121.23, 25.08], to: ["倫敦", -0.45, 51.47] },
+  C: { from: ["雪梨", 151.18, -33.95], to: ["東京", 139.78, 35.55] },
+  D: { from: ["首爾", 126.44, 37.46], to: ["安克拉治（阿拉斯加）", -149.99, 61.17] }
+};
+const D2R = Math.PI / 180, R = 6371;
+const vec = ([lon, lat]) => [Math.cos(lat * D2R) * Math.cos(lon * D2R), Math.cos(lat * D2R) * Math.sin(lon * D2R), Math.sin(lat * D2R)];
+const angle = (a, b) => Math.acos(Math.max(-1, Math.min(1, vec(a).reduce((s, x, i) => s + x * vec(b)[i], 0))));
+// 大圓上等距取點；經度接續不跳 ±180
+function greatCircle(a, b, n = 200) {
+  const u = vec(a), v = vec(b), w = angle(a, b), out = [];
+  let prev = a[0];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, c = u.map((x, k) => (Math.sin((1 - t) * w) * x + Math.sin(t * w) * v[k]) / Math.sin(w));
+    let lon = Math.atan2(c[1], c[0]) / D2R;
+    while (lon - prev > 180) lon -= 360;
+    while (lon - prev < -180) lon += 360;
+    prev = lon;
+    out.push([lon, Math.asin(c[2]) / D2R]);
+  }
+  return out;
+}
+for (const r of Object.values(ROUTES)) {
+  r.path = greatCircle(r.from.slice(1), r.to.slice(1));
+  r.km = angle(r.from.slice(1), r.to.slice(1)) * R;
+  r.near = Math.min(...r.path.map(p => angle(p, VOL) * R));
+}
+// 以 (lon, lat) 為中心、距離 km、方位角 az 的點
+function offset([lon, lat], km, az) {
+  const d = km / R, p = lat * D2R, q = az * D2R;
+  const p2 = Math.asin(Math.sin(p) * Math.cos(d) + Math.cos(p) * Math.sin(d) * Math.cos(q));
+  return [lon + Math.atan2(Math.sin(q) * Math.sin(d) * Math.cos(p), Math.cos(d) - Math.sin(p) * Math.sin(p2)) / D2R, p2 / D2R];
+}
+const RING = Array.from({ length: 73 }, (_, i) => offset(VOL, 500, i * 5));
+const MX = 20037508.342789244;
+const merc = ([lon, lat]) => [lon * MX / 180, Math.log(Math.tan(Math.PI / 4 + lat * D2R / 2)) * MX / Math.PI];
+
+// ── 地圖共用 ──
+const phone = matchMedia("(max-width:760px)").matches;
+const key = ["localhost", "127.0.0.1"].includes(location.hostname) ? "" : window.ARCGIS_API_KEY; // 金鑰只認正式網址
+const load = $arcgis.import(["@arcgis/core/config", "@arcgis/core/Map", "@arcgis/core/views/MapView", "@arcgis/core/views/SceneView",
+  "@arcgis/core/Graphic", "@arcgis/core/layers/GraphicsLayer"]);
+const basemap = () => key ? "arcgis/imagery/standard" : "satellite"; // 不含註記的影像，地名自行標繁體
+
+// 畫線、點、字。flat=true 時座標先轉成麥卡托，跨換日線才不會繞一大圈
+function painter(Graphic, layer, flat) {
+  const sr = { wkid: flat ? 102100 : 4326 }, pt = p => flat ? merc(p) : p;
+  const point = p => { const [x, y] = pt(p); return { type: "point", x, y, spatialReference: sr }; };
+  const add = (geometry, symbol) => layer.add(new Graphic({ geometry, symbol }));
+  return {
+    line: (path, color, width, style = "solid", arrow) => add({ type: "polyline", paths: [path.map(pt)], spatialReference: sr },
+      { type: "simple-line", color, width, style, ...(arrow && { marker: { type: "line-marker", style: "arrow", placement: "end", color } }) }),
+    dot: (p, color, style = "circle", size = 9) => add(point(p), { type: "simple-marker", style, color, size, outline: { color: "#000", width: 1 } }),
+    text: (p, text, color = "#fff", yoffset = 8, xoffset = 0, size = 11) => add(point(p),
+      { type: "text", text, color, haloColor: "#000", haloSize: 1.5, yoffset, xoffset, font: { family: "sans-serif", size, weight: "bold" } })
+  };
+}
+const volcano = (draw, big = true) => {
+  draw.line(RING, "#ff922b", 2, "short-dot");
+  draw.dot(VOL, "#ff922b", "triangle", 14);
+  draw.text(VOL, big ? "舍維留奇火山" : "火山", "#ffd8a8", -18, -24);
+};
+const PLACES = [["北京", 116.58, 40.08], ["新加坡", 103.99, 1.36], ["桃園", 121.23, 25.08], ["倫敦", -0.45, 51.47],
+  ["雪梨", 151.18, -33.95], ["東京", 139.78, 35.55], ["首爾", 126.44, 37.46], ["阿拉斯加", -149.99, 61.17]];
+
+// ── 題目旁的位置圖（不畫航線）──
+(async () => {
+  const [esriConfig, Map, MapView, , Graphic, GraphicsLayer] = await load;
+  if (key) esriConfig.apiKey = key;
+  const layer = new GraphicsLayer();
+  const view = new MapView({ container: "loc", map: new Map({ basemap: basemap(), layers: [layer] }), popupEnabled: false,
+    center: [105, 28], zoom: 1, constraints: { snapToZoom: false, minZoom: 0 } });
+  await view.when();
+  const draw = painter(Graphic, layer, true);
+  for (const [name, lon, lat] of PLACES) {
+    const p = [name === "阿拉斯加" ? lon + 360 : lon, lat];
+    draw.dot(p, "#ffffff", "circle", 7);
+    const [dy, dx] = { 北京: [6, -15], 首爾: [2, 17], 桃園: [-12, -14], 東京: [-14, 14], 阿拉斯加: [-14, 0] }[name] || [6, 0];
+    draw.text(p, name, "#fff", dy, dx, phone ? 9 : 11);
+  }
+  draw.dot(VOL, "#ff922b", "triangle", 14);
+  draw.text(VOL, "舍維留奇火山", "#ffd8a8", 9, -12, phone ? 9 : 11);
+})();
+
+// ── 3D 地球＋平面地圖 ──
+let started = false;
+async function initMaps() {
+  if (started) return;
+  started = true;
+  const [esriConfig, Map, MapView, SceneView, Graphic, GraphicsLayer] = await load;
+  if (key) esriConfig.apiKey = key;
+  const gl = new GraphicsLayer({ elevationInfo: { mode: "on-the-ground" } }), fl = new GraphicsLayer();
+  const globe = new SceneView({ container: "globe", map: new Map({ basemap: basemap(), layers: [gl] }), popupEnabled: false,
+    camera: { position: { longitude: 150, latitude: 35, z: 17000000 } }, environment: { atmosphereEnabled: true, starsEnabled: false } });
+  const flat = new MapView({ container: "flat", map: new Map({ basemap: basemap(), layers: [fl] }), popupEnabled: false,
+    center: [105, 30], zoom: phone ? 0 : 1, constraints: { snapToZoom: false, minZoom: 0 } });
+  await Promise.all([globe.when(), flat.when()]);
+  const g = painter(Graphic, gl, false), f = painter(Graphic, fl, true);
+
+  // 3D 鏡頭位置 [經度, 緯度, 高度]；平面地圖 [中心經度, 緯度, 手機 zoom, 電腦 zoom]
+  const VIEWS = {
+    all: { cam: [130, 35, 19000000], map: [105, 25, 0, 1] },
+    A: { cam: [112, 20, 11000000], map: [112, 22, 1.6, 2.6] },
+    B: { cam: [62, 45, 15000000], map: [61, 45, .6, 1.7] },
+    C: { cam: [146, 0, 14000000], map: [146, 0, 1, 2] },
+    D: { cam: [170, 52, 10000000], map: [168, 50, 1.9, 2.3] }
+  };
+
+  function show(id) {
+    gl.removeAll(); fl.removeAll();
+    const ids = id === "all" ? Object.keys(ROUTES) : [id];
+    volcano(g, id !== "all"); volcano(f, id !== "all");
+    const wind = [offset(VOL, 150, 90), offset(VOL, 900, 90)];
+    for (const d of [g, f]) { d.line(wind, "#ff922b", 3, "solid", true); if (id === "D" && (!phone || d === f)) d.text(wind[1], "西風→", "#ffd8a8", 8, 24); }
+    for (const k of ids) {
+      const r = ROUTES[k], color = k === "D" ? "#ff3b30" : "#ffd43b";
+      for (const d of [g, f]) {
+        d.line(r.path, color, k === "D" ? 4 : 3);
+        for (const end of [r.path[0], r.path.at(-1)]) d.dot(end, color);
+      }
+      // 平面直線：兩端在麥卡托地圖上直接相連
+      if (id !== "all") fl.add(new Graphic({ geometry: { type: "polyline", paths: [[merc(r.path[0]), merc(r.path.at(-1))]], spatialReference: { wkid: 102100 } },
+        symbol: { type: "simple-line", color: "#fff", width: 2, style: "dash" } }));
+      for (const d of [g, f]) {
+        if (id === "all") d.text(r.path[k === "D" ? 55 : 100], k, color, 4, 0, 14);
+        else { d.text(r.path[0], r.from[0]); d.text(r.path.at(-1), r.to[0].replace(/（.*/, "")); }
+      }
+    }
+    const r = ROUTES[id], fmt = n => (Math.round(n / 100) * 100).toLocaleString();
+    $("#info").innerHTML = !r ? "四條大圓航線一起看：只有 (D) 往堪察加半島彎過去。點下面的按鈕逐條比較。"
+      : `<b>(${id}) ${r.from[0]} → ${r.to[0]}</b>：大圓距離約 ${fmt(r.km)} 公里，離火山最近約 <b>${r.near < 1000 ? Math.round(r.near / 10) * 10 : fmt(r.near).toString()} 公里</b>。`
+        + (id === "D" ? "注意右圖：白色虛線（平面直線）從火山南邊很遠處通過，紅色的大圓航線才經過堪察加。" : "");
+    const v = VIEWS[id];
+    globe.goTo({ position: { longitude: v.cam[0], latitude: v.cam[1], z: v.cam[2] * (phone ? 1.5 : 1) }, tilt: 0, heading: 0 }).catch(() => {});
+    flat.goTo({ center: [v.map[0], v.map[1]], zoom: v.map[phone ? 2 : 3] }).catch(() => {});
+    document.querySelectorAll("#routes calcite-button").forEach(b => b.appearance = b.dataset.id === id ? "solid" : "outline");
+  }
+  for (const [id, name] of [["all", "四條一起看"], ["A", "(A) 北京－新加坡"], ["B", "(B) 桃園－倫敦"], ["C", "(C) 雪梨－東京"], ["D", "(D) 首爾－阿拉斯加"]]) {
+    const b = document.createElement("calcite-button");
+    b.dataset.id = id; b.textContent = name; b.scale = "s"; b.onclick = () => show(id);
+    $("#routes").append(b);
+  }
+  show("all");
+}
+</script>
+</body>
+</html>
