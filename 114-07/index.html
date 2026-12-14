@@ -1,0 +1,386 @@
+<!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題、原圖與答案：大學入學考試中心；底圖與影像：各提供單位；座標資料：OpenStreetMap 貢獻者等），
+  權利屬原權利人，不在上述範圍。
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>114 分科地理第 7 題 外傘頂洲移動方位角｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa>.figs{position:sticky;top:8px}
+  figure{margin:0 0 6px}
+  .zoom{max-width:100%;height:auto;display:block;margin:0 auto;cursor:zoom-in;border-radius:6px}
+  #fig5{max-height:22vh}
+  #fig6{max-height:calc(78vh - 90px);min-height:240px;object-fit:contain}
+  .opts{display:grid;grid-template-columns:1fr;gap:6px}
+  .opts.half{grid-template-columns:1fr 1fr}
+  button.opt{font:inherit;padding:8px 12px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left;line-height:1.5}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  label.fill{display:block;font-size:.95rem;margin-top:6px}
+  label.fill input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #b9c3d1;border-radius:8px}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .answer{border:1.5px solid #1b7f3b;background:#f1faf3;border-radius:8px;padding:8px 14px;margin:8px 0}
+  .answer p{margin:4px 0}
+  .mine{color:#5a6475;font-size:.92rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px}
+  #stepbar{background:rgba(255,255,255,.95);border-radius:8px;padding:6px 10px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  #stepnote{margin:4px 0 0;font-size:.92rem;line-height:1.5}
+  .mapwrap{position:relative}
+  #mapSlot{position:absolute;z-index:2;top:8px;left:58px;right:8px}
+  #view{height:min(76vh,620px);min-height:460px;border-radius:8px;overflow:hidden;background:#dfe5ee}
+  #panel{position:absolute;z-index:2;right:8px;bottom:28px;background:rgba(255,255,255,.95);border-radius:8px;padding:8px 10px;box-shadow:0 1px 4px rgba(0,0,0,.2);font-size:.82rem;line-height:1.4;max-width:250px}
+  #panel table td,#panel table th{padding:1px 8px}
+  #panel b{display:block;margin-bottom:3px}
+  .key{display:flex;align-items:center;gap:6px}
+  .key i{display:inline-block;width:12px;height:12px;border:1px solid #333;flex:none}
+  #bases{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+  #chart{width:100%;max-width:640px;height:auto;display:block;margin:6px auto;max-height:calc(100vh - 260px)}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1400px,220vw);max-width:none;cursor:zoom-out;background:#fff}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  caption{font-weight:bold;margin-bottom:4px}
+  .figs table{font-size:.85rem;margin-bottom:10px}
+  .calc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .calc select{font:inherit;padding:6px 8px;border:1.5px solid #b9c3d1;border-radius:8px;max-width:100%}
+  #view{height:min(62vh,520px);min-height:380px}
+  .ctrl{display:flex;align-items:center;gap:10px;margin:8px 0}
+  .ctrl input{flex:1;max-width:320px}
+  #stepnote{margin:6px 0;font-size:1rem}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two{grid-template-columns:minmax(0,1fr)}
+    .qa>.figs{position:static}
+    .card{padding:14px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+    #mapSlot{position:static;margin-bottom:8px}
+    #view{height:56vh;min-height:340px}
+    #panel{position:static;max-width:none;margin-top:8px;box-shadow:none;border:1px solid #d5dbe4;font-size:.9rem}
+  }
+  .qa{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  .compass{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}
+  .years{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;align-items:center}
+  #panel{font-size:.9rem;max-width:230px}
+  #panel svg{display:block;width:120px;height:120px;margin:2px auto}
+  #panel .big{font-size:1.2rem;font-weight:bold;text-align:center;margin:0}
+  #panel p{margin:2px 0;text-align:center}
+  #view{height:min(74vh,600px);min-height:420px}
+  @media (max-width:760px){#view{height:58vh;min-height:360px} .cfig{order:2} .compass{max-width:220px} .qa{grid-template-columns:minmax(0,1fr)} #panel{position:static;max-width:none}}
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>114 學年度　第 7 題</h2>
+    <div class="qa">
+      <figure class="cfig">
+        <svg class="compass" viewBox="-145 -125 290 250" role="img" aria-label="方位角示意：北 0 度、東 90 度、南 180 度、西 270 度，順時針計算">
+          <circle r="88" fill="#f5f8fc" stroke="#123f70" stroke-width="2"/>
+          <path d="M0-88V88M-88 0H88" stroke="#b9c3d1"/>
+          <path d="M0-55A55 55 0 0 1 55 0" fill="none" stroke="#e8590c" stroke-width="3"/>
+          <path d="M55 6l-6-11h12z" fill="#e8590c"/>
+          <g font-size="14" text-anchor="middle" fill="#1c2330">
+            <text y="-96">北 0°</text><text x="118" y="5">東 90°</text><text y="110">南 180°</text><text x="-118" y="5">西 270°</text>
+            <text x="62" y="-60" fill="#e8590c">順時針</text>
+          </g>
+        </svg>
+        <figcaption class="src" style="text-align:center">方位角：從正北起，順時針量到目標方向的角度（自製示意圖）</figcaption>
+      </figure>
+      <div>
+        <p>1944 年的美軍地形圖中雲林縣外海有多處濱外沙洲，但近年來呈現縮小或消失的趨勢，例如外傘頂洲逐年縮小，並持續往嘉義縣的海岸線靠近，故被稱為「移動的國土」。若以方位角表示此移動方向，最可能為下列何者？</p>
+        <div class="opts half" data-q="7" data-answer="B">
+          <button class="opt" data-v="A">(A) 45 度</button><button class="opt" data-v="B">(B) 135 度</button>
+          <button class="opt" data-v="C">(C) 270 度</button><button class="opt" data-v="D">(D) 315 度</button>
+        </div>
+        <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group">
+        <calcite-tab-title selected data-tab="expl">解析</calcite-tab-title>
+        <calcite-tab-title data-tab="map">到衛星影像上量</calcite-tab-title>
+      </calcite-tab-nav>
+
+      <calcite-tab selected>
+        <p class="concept"><b>解題觀念：</b>先用相對位置判斷方向，再換成方位角</p>
+        <p><b>答案：(B) 135 度（東南）。</b>外傘頂洲在雲林外海，嘉義縣的海岸線位在它的東南方；「往嘉義縣海岸線靠近」就是往東南移動。東南介於東（90°）和南（180°）之間，方位角是 135°。</p>
+        <ul>
+          <li><b>(A) 45 度（東北）：</b>這是沙洲本身長軸延伸的方向，不是移動方向。往東北會朝雲林海岸，不是嘉義。</li>
+          <li><b>(C) 270 度（西）：</b>往西是離開陸地、移向外海。</li>
+          <li><b>(D) 315 度（西北）：</b>和實際移動方向相反。</li>
+        </ul>
+        <p><calcite-button id="goMap" scale="l">用 40 年的衛星影像驗證 →</calcite-button></p>
+        <p class="concept"><b>延伸思考</b>（非大考中心官方內容）</p>
+        <p>沙洲為什麼會移動又縮小？常見的解釋是：河川（例如濁水溪）帶來的沙減少，沙洲得不到補充；冬季東北季風引起的波浪與沿岸流不斷侵蝕外海側，把沙往南、往陸地側搬運。實際移動方向也會因時期與量測位置而有差異。</p>
+      </calcite-tab>
+
+      <calcite-tab>
+        <h2>外傘頂洲 40 年的變化</h2>
+        <div class="btns" id="steps"></div>
+        <p id="stepnote"></p>
+        <div class="years" id="years"></div>
+        <div class="mapwrap">
+          <div id="view"></div>
+          <div id="panel" hidden></div>
+        </div>
+        <div id="result" hidden>
+          <table>
+            <thead><tr><th>期間</th><th>移動方位角</th><th>平均移動距離</th></tr></thead>
+            <tbody>
+              <tr><td>1986 → 1995</td><td>138°</td><td>約 460 公尺</td></tr>
+              <tr><td>1995 → 2005</td><td>135°</td><td>約 470 公尺</td></tr>
+              <tr><td>2005 → 2015</td><td>123°</td><td>約 570 公尺</td></tr>
+              <tr><td>2015 → 2025</td><td>118°</td><td>約 620 公尺</td></tr>
+              <tr><th>1986 → 2025</th><th>121°</th><th>約 2 公里</th></tr>
+            </tbody>
+          </table>
+          <p class="src">各期都落在東南方向（118°–138°），四個選項中最接近的是 135°。南段移得比北段多，整條沙洲看起來也轉得更接近南北向。</p>
+        </div>
+      </calcite-tab>
+    </calcite-tabs>
+
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid">
+        <div style="--c:#1d5fa7"><calcite-icon icon="satellite-3"></calcite-icon><span><small>歷年衛星影像</small>Landsat 5、8、9（美國地質調查所 USGS 公開資料，經 Microsoft Planetary Computer 取得後自行合成）</span></div>
+        <div style="--c:#8a5a2b"><calcite-icon icon="map"></calcite-icon><span><small>底圖與地名</small>內政部國土測繪中心（正射影像圖、臺灣通用電子地圖透明 WMTS）</span></div>
+        <div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題</small>大考中心 114 學年度分科測驗地理考科試卷與答案</span></div>
+      </div>
+
+      <div class="two">
+        <div class="box how">
+          <h3><calcite-icon icon="calculator"></calcite-icon>計算方式</h3>
+          <p>每期取數年內雲量少的影像，逐像素取中位數，減少雲和單日潮位的影響。在各期影像上描出沙洲外海側邊緣，取中段各點到下一期邊緣的最近位置，平均後得到方位角與距離。</p>
+          <p>影像年份：1986（1984–1988）、1995（1993–1996）、2005（2003–2006）、2015（2013–2016）、2025（2023–2025）。</p>
+        </div>
+        <div class="box limit">
+          <h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3>
+          <p>影像解析度 30 公尺；邊緣為人工描繪，未做潮位校正，數值僅供教學參考。「最近位置」量法量到的是垂直於邊緣的移動，沿著沙洲長軸方向的搬運量不出來。題目提到的 1944 年地形圖未使用。</p>
+        </div>
+      </div>
+
+      <div class="box tool">
+        <h3><calcite-icon icon="code"></calcite-icon>製作工具</h3>
+        <p>本頁互動地圖以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作，具備強大的地圖與空間分析功能，並有豐富的<a href="https://developers.arcgis.com/javascript/latest/sample-code/" target="_blank" rel="noopener">應用範例</a>可參考。</p>
+        <p>搭配 AI 輔助開發時，以實際地理資料為基礎，配合 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a>，有助提升成果的可信度。如有後續開發應用需求，歡迎與互動國際討論。</p>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題與答案引自財團法人大學入學考試中心基金會公布之 114 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。影像：Landsat（USGS）。底圖：內政部國土測繪中心。解析、互動地圖與圖解為互動國際自行製作，非大考中心官方解析。
+</footer>
+
+<script type="module">
+const $ = s => document.querySelector(s);
+
+// ── 作答 ──
+let chosen;
+const box = $(".opts[data-q]");
+box.onclick = e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  chosen = btn.dataset.v;
+  box.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === btn));
+};
+$("#submit").onclick = () => {
+  if (!chosen) { alert("先選一個答案再看解析。"); return; }
+  const a = box.dataset.answer;
+  box.querySelectorAll(".opt").forEach(b => {
+    b.disabled = true; b.classList.remove("sel");
+    if (b.dataset.v === a) b.classList.add("right"); else if (b.dataset.v === chosen) b.classList.add("wrong");
+  });
+  $("#score").textContent = chosen === a ? "答對了！" : `正確答案是 (${a})。`;
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+
+// ── 分頁 ──
+$("#goMap").onclick = () => { $('calcite-tab-title[data-tab="map"]').click(); $("calcite-tabs").scrollIntoView({ behavior: "smooth" }); };
+$('calcite-tab-title[data-tab="map"]').addEventListener("calciteTabsActivate", () => initMap());
+
+// ── 地圖 ──
+const EDGES = {"1986":[[120.1208,23.56159],[120.11347,23.55273],[120.10613,23.54523],[120.09733,23.53227],[120.09293,23.52818],[120.0856,23.51727],[120.07827,23.51318],[120.068,23.505],[120.05773,23.49818],[120.04747,23.48932],[120.03573,23.48182],[120.024,23.47364],[120.01373,23.46409],[120.00347,23.45318],[119.99833,23.445]],"1995":[[120.12227,23.55818],[120.11347,23.54591],[120.10467,23.53705],[120.09733,23.52955],[120.08853,23.51727],[120.07973,23.50977],[120.068,23.50023],[120.05627,23.49],[120.04453,23.48045],[120.03427,23.47364],[120.024,23.46614],[120.01227,23.45591],[120.00493,23.44705],[119.9998,23.43955]],"2005":[[120.1208,23.55136],[120.11347,23.5425],[120.10467,23.53364],[120.0944,23.52068],[120.0856,23.51182],[120.0768,23.50295],[120.06507,23.49205],[120.0548,23.4825],[120.04307,23.47227],[120.0328,23.46409],[120.024,23.45591],[120.01667,23.44841],[120.0108,23.44159],[120.00493,23.43273]],"2015":[[120.11347,23.53841],[120.10613,23.53159],[120.09733,23.52136],[120.08853,23.51045],[120.07973,23.50091],[120.07093,23.49341],[120.06067,23.4825],[120.0504,23.47227],[120.046,23.46409],[120.04013,23.45318],[120.03573,23.445],[120.03427,23.4375]],"2025":[[120.1076,23.52614],[120.09953,23.51932],[120.0944,23.51455],[120.08707,23.50636],[120.07973,23.4975],[120.07387,23.49],[120.068,23.48114],[120.06433,23.47432],[120.0614,23.46955],[120.05847,23.46409],[120.0548,23.45591],[120.05333,23.44909]]};
+const YEARS = Object.keys(EDGES);
+const COLORS = { 1986: "#ffffff", 1995: "#ffe066", 2005: "#ffa94d", 2015: "#ff6bcb", 2025: "#ff3b30" };
+const STEPS = [
+  { name: "① 看沙洲怎麼變", note: "按年份切換，或按「播放」。外傘頂洲愈來愈短，位置愈來愈靠近嘉義海岸。地名和白色細線來自國土測繪中心電子地圖，年份與影像不同。" },
+  { name: "② 量移動方向", note: "彩色線是各年代沙洲的外海側邊緣；黃色箭頭是 1986 年邊緣到 2025 年邊緣的移動方向。" },
+  { name: "③ 自己量", note: "在地圖上點兩下：第一下點舊位置，第二下點新位置，量出方位角。" }
+];
+const K = Math.cos(23.49 * Math.PI / 180);
+const azimuth = (a, b) => (Math.atan2((b[0] - a[0]) * K, b[1] - a[1]) * 180 / Math.PI + 360) % 360;
+const km = (a, b) => Math.hypot((b[0] - a[0]) * K, b[1] - a[1]) * 111;
+const nearest = (p, line) => {
+  let best, bd = Infinity;
+  for (let i = 1; i < line.length; i++) {
+    const a = line[i - 1], b = line[i], dx = (b[0] - a[0]) * K, dy = b[1] - a[1];
+    const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * K * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy)));
+    const q = [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])];
+    const d = km(p, q);
+    if (d < bd) { bd = d; best = q; }
+  }
+  return best;
+};
+const dial = (az, title, sub) => {
+  const t = az * Math.PI / 180, x = Math.sin(t), y = -Math.cos(t);
+  return `<p>${title}</p><svg viewBox="-60 -60 120 120" aria-hidden="true">
+    <circle r="44" fill="#f5f8fc" stroke="#123f70" stroke-width="1.5"/>
+    <g font-size="11" text-anchor="middle"><text y="-48">北</text><text x="52" y="4">東</text><text y="56">南</text><text x="-52" y="4">西</text></g>
+    <path d="M0 0L${36 * x} ${36 * y}" stroke="#e8590c" stroke-width="4"/>
+    <circle cx="${36 * x}" cy="${36 * y}" r="5" fill="#e8590c"/><circle r="3" fill="#123f70"/></svg>
+    <p class="big">方位角約 ${Math.round(az)}°</p><p>${sub}</p>`;
+};
+
+let started = false;
+async function initMap() {
+  if (started) return;
+  started = true;
+  const [Map, MapView, Graphic, GraphicsLayer, WebTileLayer, Basemap, MediaLayer, ImageElement, Georeference, Extent] = await $arcgis.import([
+    "@arcgis/core/Map", "@arcgis/core/views/MapView", "@arcgis/core/Graphic", "@arcgis/core/layers/GraphicsLayer",
+    "@arcgis/core/layers/WebTileLayer", "@arcgis/core/Basemap", "@arcgis/core/layers/MediaLayer",
+    "@arcgis/core/layers/support/ImageElement", "@arcgis/core/layers/support/ExtentAndRotationGeoreference", "@arcgis/core/geometry/Extent"]);
+
+  const tile = id => new WebTileLayer({ urlTemplate: `https://wmts.nlsc.gov.tw/wmts/${id}/default/GoogleMapsCompatible/{level}/{row}/{col}`, copyright: "內政部國土測繪中心" });
+  const sat = {};
+  for (const y of YEARS) sat[y] = new MediaLayer({ visible: false, copyright: "Landsat: USGS", source: [new ImageElement({ image: `img/landsat-${y}.jpg`,
+    georeference: new Georeference({ extent: new Extent({ xmin: 119.98, ymin: 23.40, xmax: 120.20, ymax: 23.58, spatialReference: { wkid: 4326 } }) }) })] });
+  const lines = new GraphicsLayer(), mine = new GraphicsLayer();
+  const map = new Map({ basemap: new Basemap({ baseLayers: [tile("PHOTO2")], referenceLayers: [tile("EMAP2")] }), layers: [...Object.values(sat), lines, mine] });
+  const view = new MapView({ container: "view", map, popupEnabled: false, constraints: { snapToZoom: false }, center: matchMedia("(max-width:760px)").matches ? [120.07, 23.49] : [120.105, 23.49], scale: matchMedia("(max-width:760px)").matches ? 190000 : 135000 });
+
+  const line = (path, color, width) => new Graphic({ geometry: { type: "polyline", paths: [path] }, symbol: { type: "simple-line", color, width } });
+  const arrow = (a, b, color) => new Graphic({ geometry: { type: "polyline", paths: [[a, b]] },
+    symbol: { type: "simple-line", color, width: 3, marker: { type: "line-marker", style: "arrow", placement: "end", color } } });
+  const dot = (p, color) => new Graphic({ geometry: { type: "point", longitude: p[0], latitude: p[1] }, symbol: { type: "simple-marker", color, size: 10, outline: { color: "#000", width: 1 } } });
+  const label = (p, text, color) => new Graphic({ geometry: { type: "point", longitude: p[0], latitude: p[1] },
+    symbol: { type: "text", text, color, haloColor: "#000", haloSize: 1.5, xoffset: -18, yoffset: 2, font: { size: 11, weight: "bold" } } });
+
+  await view.when();
+  let step = 0, year = "1986", timer, first;
+
+  function draw() {
+    lines.removeAll();
+    if (step !== 1) return;
+    for (const y of YEARS) {
+      lines.add(line(EDGES[y], COLORS[y], 2.5));
+      lines.add(label(EDGES[y][0], y, COLORS[y]));
+    }
+    const old = EDGES[1986];
+    for (const i of [3, 5, 7, 9, 11]) lines.add(arrow(old[i], nearest(old[i], EDGES[2025]), "#ffff00"));
+  }
+  function setYear(y) {
+    year = y;
+    for (const k of YEARS) sat[k].visible = k === y;
+    document.querySelectorAll("#years calcite-button").forEach(b => b.appearance = b.dataset.y === y ? "solid" : "outline");
+  }
+  const stop = () => { clearInterval(timer); timer = null; play.textContent = "▶ 播放"; };
+
+  for (const y of YEARS) {
+    const b = document.createElement("calcite-button");
+    b.dataset.y = y; b.textContent = y; b.scale = "s";
+    b.onclick = () => { stop(); setYear(y); };
+    $("#years").append(b);
+  }
+  const play = document.createElement("calcite-button");
+  play.scale = "s"; play.kind = "neutral"; play.textContent = "▶ 播放";
+  play.onclick = () => {
+    if (timer) return stop();
+    let i = 0; setYear(YEARS[0]); play.textContent = "■ 停止";
+    timer = setInterval(() => { if (++i >= YEARS.length) return stop(); setYear(YEARS[i]); }, 1200);
+  };
+  $("#years").append(play);
+
+  function show(n) {
+    step = n; first = null; stop(); mine.removeAll(); draw();
+    $("#stepnote").textContent = STEPS[n].note;
+    $("#result").hidden = n !== 1;
+    $("#panel").hidden = n === 0;
+    if (n === 1) { setYear("2025"); $("#panel").innerHTML = dial(121, "1986 → 2025", "東南方向，約 2 公里<br>最接近 (B) 135°"); }
+    if (n === 2) $("#panel").innerHTML = "<p>點第一下：舊位置</p>";
+    view.container.style.cursor = n === 2 ? "crosshair" : "";
+    document.querySelectorAll("#steps calcite-button").forEach((b, i) => b.appearance = i === n ? "solid" : "outline");
+  }
+  STEPS.forEach((s, n) => {
+    const b = document.createElement("calcite-button");
+    b.textContent = s.name; b.scale = "s"; b.onclick = () => show(n);
+    $("#steps").append(b);
+  });
+
+  view.on("click", e => {
+    if (step !== 2 || !e.mapPoint) return;
+    const p = [e.mapPoint.longitude, e.mapPoint.latitude];
+    if (!first) {
+      first = p; mine.removeAll(); mine.add(dot(p, "#ffffff"));
+      $("#panel").innerHTML = "<p>再點第二下：新位置</p>";
+      return;
+    }
+    mine.addMany([arrow(first, p, "#00e5ff"), dot(p, "#00e5ff")]);
+    const az = azimuth(first, p);
+    const names = ["北", "東北", "東", "東南", "南", "西南", "西", "西北"];
+    $("#panel").innerHTML = dial(az, "你量的方向", `${names[Math.round(az / 45) % 8]}，約 ${km(first, p).toFixed(1)} 公里<br>再點一下可重量`);
+    first = null;
+  });
+
+  setYear("1986");
+  show(0);
+}
+</script>
+</body>
+</html>
