@@ -1,0 +1,279 @@
+<!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題、原圖與答案：大學入學考試中心；地圖與影像：各圖資提供者），權利屬原權利人，不在上述範圍。
+-->
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>112 分科地理第 15–16 題 同一張等值線圖的兩種讀法｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<script src="../114-09-10/config.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa>.figs{position:sticky;top:8px}
+  figure{margin:0 0 6px}
+  .zoom{width:100%;height:auto;display:block;margin:0 auto;cursor:zoom-in;border-radius:6px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .opts.one{grid-template-columns:1fr}
+  #chart,#dam{width:100%;height:auto;display:block}
+  .opts.three{grid-template-columns:repeat(3,1fr)}
+  .opts.three button.opt{text-align:center}
+  button.opt{font:inherit;padding:8px 12px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left;line-height:1.5}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  label.fill{display:block;font-size:.95rem;margin-top:6px}
+  label.fill input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #b9c3d1;border-radius:8px}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .answer{border:1.5px solid #1b7f3b;background:#f1faf3;border-radius:8px;padding:8px 14px;margin:8px 0}
+  .answer p{margin:4px 0}
+  .mine{color:#5a6475;font-size:.92rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+  .lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+  .map{display:block;width:100%;max-width:min(100%,72vh);margin:0 auto;aspect-ratio:1;background:#e4e7ec;border-radius:8px;cursor:crosshair;touch-action:manipulation}
+  .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .ctl input[type=range]{flex:1;min-width:140px}
+  .result{border-radius:8px;padding:8px 12px;background:#f2f5fa;margin:8px 0}
+  .result.ok{background:#dff3e4}
+  .result.no{background:#fbe3e0}
+  .legend{font-size:.85rem;color:#3d4657;display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;justify-content:center}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1400px,220vw);max-width:none;cursor:zoom-out;background:#fff}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  #view,#map{height:min(72vh,600px);min-height:420px;border-radius:8px;overflow:hidden;background:#dfe5ee}
+  .legend i{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .nums div{background:#f2f5fa;border-radius:8px;text-align:center;padding:4px}
+  .nums b{display:block;font-size:2rem;line-height:1.25;color:#123f70}
+  .nums span{font-size:.82rem}
+  tr.on td{background:#dcebfb;font-weight:bold}
+  #summary{font-size:.9rem;margin-top:8px}
+  #view,#map{height:min(64vh,520px);min-height:360px}
+  .stage{position:relative;width:min(100%,460px);aspect-ratio:1;margin:8px auto;overflow:hidden}
+  .turn{position:absolute;left:18%;top:0;width:64%;height:100%;transition:transform 1s}
+  .turn img{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .north{position:absolute;left:-12%;top:50%;transform:translateY(-50%);background:#c4123c;color:#fff;border-radius:6px;padding:2px 8px;font-weight:bold;white-space:nowrap}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two,.lab{grid-template-columns:minmax(0,1fr)}
+    .qa>.figs{position:static}
+    .card{padding:14px}
+    #view,#map{height:56vh;min-height:320px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+  }
+  .q{border-top:1px solid #e1e6ee;margin-top:12px;padding-top:4px}
+  #prof{width:100%;height:auto;display:block}
+  .years{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+  .years canvas{width:100%;height:auto;display:block;border:2px solid #333;background:#f6ecd6}
+  @media (max-width:760px){.years{grid-template-columns:1fr}}
+  label.fill select{font:inherit;padding:6px 8px;border:1.5px solid #b9c3d1;border-radius:8px}
+  .mapbox{height:460px;width:100%}
+  .table-wrap{overflow-x:auto}
+  .over{position:relative}.over img{display:block;width:100%}.over svg{position:absolute;inset:0;width:100%;height:100%}
+  select,input[type=number]{font:inherit;padding:6px 8px;border:1.5px solid #b9c3d1;border-radius:8px}
+  .note{background:#eef3fb;border-radius:8px;padding:10px 12px}
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>112 學年度　第 15–16 題</h2>
+    <p>圖 3 為某地的等值線圖。</p>
+    <div class="qa"><div class="figs"><figure><img class="zoom" src="img/fig3.png" alt="圖 3"><figcaption class="src">圖 3（大考中心原圖）。點圖可放大。</figcaption></figure></div><div>
+        <div class="q"><p><b>15.</b> 若圖 3 為等高線地形圖（高度與比例尺單位均為公尺），乙處最可能為下列哪種地形？</p><div class="opts" data-q="15" data-answer="D"><button class="opt" data-v="A">(A) 山峰</button><button class="opt" data-v="B">(B) 稜線</button><button class="opt" data-v="C">(C) 鞍部</button><button class="opt" data-v="D">(D) 谷地</button></div></div><div class="q"><p><b>16.</b> 若圖 3 為等雨量線圖（雨量單位 mm，比例尺單位公里），哪個地點附近雨量的空間分布變化最大？</p><div class="opts" data-q="16" data-answer="C"><button class="opt" data-v="A">(A) 甲</button><button class="opt" data-v="B">(B) 乙</button><button class="opt" data-v="C">(C) 丙</button><button class="opt" data-v="D">(D) 丁</button></div></div>
+        <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+    </div>
+  </div>
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group"><calcite-tab-title selected data-tab="expl">解析</calcite-tab-title><calcite-tab-title data-tab="d3">3D 地形</calcite-tab-title><calcite-tab-title data-tab="rain">當成雨量圖</calcite-tab-title></calcite-tab-nav>
+      <calcite-tab selected><h2>第 15 題：(D) 谷地</h2><p>乙處的等高線向<b>高處</b>凹進去（V 字尖端指向山頂），水往這裡匯集，就是谷地。如果向低處凸出去才是稜線。</p>
+  <h2>第 16 題：(C) 丙</h2><p>變化最大就是等值線最密的地方。丙旁邊幾條線擠在一起，同樣距離內數值差最多。</p>
+  <p><calcite-button data-go="d3" scale="l">切成 3D 看 →</calcite-button></p></calcite-tab><calcite-tab><h2>把等高線立起來</h2><div id="s" class="mapbox"></div><p class="src">地形依圖 3 描繪後內插，高度壓為實際的一半方便觀看；紅點為甲、乙、丙、丁。可拖曳旋轉，找乙處往山頂凹進去的溝。</p></calcite-tab><calcite-tab><h2>同樣的線，數值換成雨量</h2><canvas id="c" width="906" height="949" style="width:100%;max-width:520px;border:2px solid #333" aria-label="雨量分布色階"></canvas>
+  <p class="note" id="g"></p><p class="src">顏色依描繪的等值線內插；每 100 公里的數值變化為約略值。</p></calcite-tab>
+    </calcite-tabs>
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid"><div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題、原圖與答案</small>大考中心 112 學年度分科測驗地理考科試卷、答案與評分原則</span></div><div style="--c:#8a5a2b"><calcite-icon icon="altitude"></calcite-icon><span><small>示意地形</small>互動國際依圖 3 描繪內插</span></div></div>
+      <div class="box limit" style="margin-top:10px"><h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3><p>題目未指明地點；地形與雨量色階由描繪線內插，僅供示意。</p></div>
+      <div class="box tool"><h3><calcite-icon icon="code"></calcite-icon>製作工具</h3><p>本頁 3D 場景以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作。如有後續開發應用需求，歡迎與互動國際討論。</p></div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題、試卷原圖與答案引自財團法人大學入學考試中心基金會公布之 112 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。解析、示意資料與互動內容為互動國際自行製作，非大考中心官方解析。
+</footer>
+<dialog id="big"><img alt="放大圖"></dialog>
+<script type="module">
+const D = {"lines":[[830,[[24,310],[100,150],[160,80],[225,33]]],[830,[[24,765],[60,820],[130,865],[230,897],[340,910],[420,940],[460,982]]],[830,[[852,33],[900,80],[870,140],[840,190],[890,240],[900,350],[905,450],[905,700],[890,982]]],[880,[[400,33],[340,110],[250,260],[160,430],[90,620],[75,720],[75,790],[110,828],[250,835],[380,838],[470,870],[500,930],[530,982]]],[880,[[638,33],[720,60],[805,105],[790,140],[740,195],[735,215],[760,250],[820,300],[860,380],[875,500],[880,700],[860,850],[830,982]]],[930,[[540,68],[430,110],[360,200],[300,350],[240,560],[205,670],[205,715],[300,760],[420,780],[520,830],[600,920],[670,975],[760,950],[830,880],[865,800],[875,700],[865,560],[845,420],[800,300],[740,250],[690,230],[680,215],[725,160],[720,130],[690,110],[540,68]]],[980,[[580,183],[500,250],[420,420],[385,560],[400,630],[520,665],[650,700],[780,775],[840,730],[858,620],[845,480],[820,380],[780,320],[700,290],[660,340],[645,335],[620,250],[600,190],[580,183]]],[1030,[[570,275],[550,300],[540,420],[510,540],[540,580],[620,620],[720,640],[815,692],[845,640],[845,560],[825,460],[780,390],[715,365],[655,390],[630,340],[600,290],[570,275]]],[1080,[[730,413],[680,450],[672,540],[740,590],[815,670],[832,600],[828,540],[800,470],[760,420],[730,413]]]],"pts":{"甲":[62,350],"乙":[645,275],"丙":[836,510],"丁":[430,873]}};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+$$(".opts").forEach(box => box.onclick = e => {
+  const b = e.target.closest(".opt");
+  if (!b || b.disabled) return;
+  box.dataset.chosen = b.dataset.v;
+  box.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === b));
+});
+$("#submit").onclick = () => {
+  const boxes = $$(".opts[data-answer]"), sels = $$("[data-answer]:is(select,input)");
+  if (boxes.some(b => !b.dataset.chosen) || sels.some(s => !s.value)) { alert("每一格都作答後再看解析。"); return; }
+  const res = {};
+  const mark = (q, ok) => res[q] = (res[q] ?? true) && ok;
+  boxes.forEach(box => {
+    mark(box.dataset.q, box.dataset.chosen === box.dataset.answer);
+    box.querySelectorAll(".opt").forEach(b => {
+      b.disabled = true; b.classList.remove("sel");
+      if (b.dataset.v === box.dataset.answer) b.classList.add("right"); else if (b.dataset.v === box.dataset.chosen) b.classList.add("wrong");
+    });
+  });
+  sels.forEach(s => {
+    const ok = s.type === "number" ? +s.value >= +s.min && +s.value <= +s.max : s.value === s.dataset.answer;
+    mark(s.dataset.q, ok); s.disabled = true;
+    s.style.borderColor = ok ? "#2b8a3e" : "#c4123c";
+  });
+  $("#score").textContent = Object.entries(res).sort((a, b) => a[0] - b[0]).map(([q, ok]) => `第 ${q} 題${ok ? "答對" : "答錯"}`).join("；") + "。";
+  $$(".mine").forEach(m => { const i = $("#" + m.dataset.for); i.disabled = true; m.textContent = "你寫的：" + (i.value || "（沒有填）"); });
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  document.dispatchEvent(new Event("graded"));
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+$$(".zoom").forEach(z => z.onclick = () => { $("#big img").src = z.src; $("#big").showModal(); });
+$("#big").onclick = () => $("#big").close();
+const onTab = (name, fn) => {
+  let done = false;
+  const run = () => { if (!done) { done = true; fn(); } };
+  const tab = $(`calcite-tab-title[data-tab="${name}"]`);
+  tab.addEventListener("calciteTabsActivate", run);
+  tab.addEventListener("click", () => setTimeout(run, 100));
+};
+$$("[data-go]").forEach(b => b.onclick = () => { $(`calcite-tab-title[data-tab="${b.dataset.go}"]`).click(); $("calcite-tabs").scrollIntoView({ behavior: "smooth" }); });
+const key = ["localhost", "127.0.0.1"].includes(location.hostname) ? "" : window.ARCGIS_API_KEY; // 金鑰只認正式網址
+const imagery = () => key ? "arcgis/imagery/standard" : "satellite"; // 不含註記的影像，地名自行標繁體
+const load = async (...names) => {
+  const [config, ...rest] = await $arcgis.import(["@arcgis/core/config", ...names.map(n => "@arcgis/core/" + n)]);
+  if (key) config.apiKey = key;
+  return rest;
+};
+const pt = ([longitude, latitude]) => ({ type: "point", longitude, latitude });
+const dot = color => ({ type: "simple-marker", color, size: 12, outline: { color: "#fff", width: 1.5 } });
+const label = (text, yoffset = 10, color = "#fff", halo = "#000") => ({ type: "text", text, color, haloColor: halo, haloSize: 1.5, yoffset, font: { family: "sans-serif", size: 12, weight: "bold" } });
+const nlsc = (WebTileLayer, id) => new WebTileLayer({ urlTemplate: `https://wmts.nlsc.gov.tw/wmts/${id}/default/GoogleMapsCompatible/{level}/{row}/{col}`, copyright: "內政部國土測繪中心" });
+const km = (a, b) => { const r = Math.PI / 180, x = Math.sin((b[1] - a[1]) * r / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin((b[0] - a[0]) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
+const N = 181, W = 342; // 圖幅約 342 單位見方
+let G;
+function seg(px, py, pts) { let b = 1e18; for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], dx = pts[i][0] - ax, dy = pts[i][1] - ay; const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy || 1))); b = Math.min(b, (px - ax - t * dx) ** 2 + (py - ay - t * dy) ** 2); } return Math.sqrt(b); }
+function grid() {
+  if (G) return G;
+  G = new Float32Array(N * N);
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const x = 24 + (c + .5) * 906 / N, y = 33 + (r + .5) * 949 / N;
+    const d = D.lines.map(([z, p]) => [seg(x, y, p), z]).sort((a, b) => a[0] - b[0]);
+    const [d1, z1] = d[0], o = d.find(e => e[1] !== z1);
+    G[r * N + c] = (z1 / (d1 + .5) + o[1] / (o[0] + .5)) / (1 / (d1 + .5) + 1 / (o[0] + .5));
+  }
+  return G;
+}
+const cell = ([x, y]) => [Math.floor((x - 24) * N / 906), Math.floor((y - 33) * N / 949)];
+const at = (c, r) => grid()[Math.max(0, Math.min(N - 1, r)) * N + Math.max(0, Math.min(N - 1, c))];
+onTab("rain", () => {
+  const ctx = $("#c").getContext("2d");
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const t = Math.max(0, Math.min(1, (at(c, r) - 790) / 300));
+    ctx.fillStyle = `rgb(${235 - 210 * t},${245 - 170 * t},${255 - 90 * t})`;
+    ctx.fillRect(c * 906 / N, r * 949 / N, 906 / N + 1, 949 / N + 1);
+  }
+  ctx.strokeStyle = "#333"; ctx.lineWidth = 2;
+  for (const [, p] of D.lines) { ctx.beginPath(); p.forEach(([x, y], i) => i ? ctx.lineTo(x - 24, y - 33) : ctx.moveTo(x - 24, y - 33)); ctx.stroke(); }
+  ctx.font = "bold 40px sans-serif";
+  const out = [];
+  for (const [name, p] of Object.entries(D.pts)) {
+    ctx.fillStyle = "#c4123c"; ctx.beginPath(); ctx.arc(p[0] - 24, p[1] - 33, 9, 0, 7); ctx.fill(); ctx.fillText(name, p[0] - 10, p[1] - 30);
+    const [c, r] = cell(p), k = 8, len = 2 * k * W / N;
+    out.push(`${name} ${Math.round(Math.hypot(at(c + k, r) - at(c - k, r), at(c, r + k) - at(c, r - k)) / len * 100)}`);
+  }
+  $("#g").textContent = "每 100 公里約變化（mm）：" + out.join("、");
+});
+onTab("d3", async () => {
+  const [Map, SceneView, Graphic, GraphicsLayer, BaseElevationLayer, MediaLayer, ImageElement, Geo, Extent, Ground] = await load("Map", "views/SceneView", "Graphic", "layers/GraphicsLayer", "layers/BaseElevationLayer",
+    "layers/MediaLayer", "layers/support/ImageElement", "layers/support/ExtentAndRotationGeoreference", "geometry/Extent", "Ground");
+  const sr = { wkid: 102100 }, H = W * 949 / 906, EX = 0.5, BASE = 780;
+  const Terrain = BaseElevationLayer.createSubclass({ fetchTile(level, row, col) {
+    const [xmin, ymin, xmax, ymax] = this.getTileBounds(level, row, col), n = 65, values = [];
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const x = xmin + (xmax - xmin) * i / (n - 1), y = ymax - (ymax - ymin) * j / (n - 1);
+      values.push((at(Math.floor(x / W * N), Math.floor((H - y) / H * N)) - BASE) * EX);
+    }
+    return Promise.resolve({ values, width: n, height: n, noDataValue: -9999 });
+  } });
+  const extent = new Extent({ xmin: 0, ymin: 0, xmax: W, ymax: H, spatialReference: sr });
+  const cv = document.createElement("canvas"); cv.width = 906; cv.height = 949;
+  const ctx = cv.getContext("2d");
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const t = Math.max(0, Math.min(1, (at(c, r) - 790) / 300));
+    ctx.fillStyle = `rgb(${150 + 80 * t},${190 - 60 * t},${120 - 40 * t})`; ctx.fillRect(c * 906 / N, r * 949 / N, 906 / N + 1, 949 / N + 1);
+  }
+  ctx.strokeStyle = "#3b2f1e"; ctx.lineWidth = 3;
+  for (const [, p] of D.lines) { ctx.beginPath(); p.forEach(([x, y], i) => i ? ctx.lineTo(x - 24, y - 33) : ctx.moveTo(x - 24, y - 33)); ctx.stroke(); }
+  const drape = new MediaLayer({ source: [new ImageElement({ image: cv, georeference: new Geo({ extent }) })], spatialReference: sr });
+  // 點名直接畫在地表上，避免被地形擋住
+  ctx.font = "bold 58px sans-serif"; ctx.lineWidth = 10; ctx.strokeStyle = "#fff";
+  for (const [name, [x, y]] of Object.entries(D.pts)) {
+    ctx.fillStyle = "#c4123c"; ctx.beginPath(); ctx.arc(x - 24, y - 33, 14, 0, 7); ctx.fill();
+    ctx.strokeText(name, x - 6, y - 52); ctx.fillText(name, x - 6, y - 52);
+  }
+  new SceneView({ container: "s", viewingMode: "local", clippingArea: extent, spatialReference: sr, popupEnabled: false,
+    map: new Map({ ground: new Ground({ layers: [new Terrain()] }), layers: [drape] }),
+    environment: { atmosphereEnabled: false, starsEnabled: false, background: { type: "color", color: [222, 233, 244] } },
+    camera: { position: { x: 171, y: -380, z: 800, spatialReference: sr }, heading: 0, tilt: 40 } });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題、原圖與答案：大學入學考試中心；地圖與影像：各圖資提供者），權利屬原權利人，不在上述範圍。
+-->
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>113 分科地理第 38–40 題 聚落名的「頂」與「下」｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<script src="../114-09-10/config.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa>.figs{position:sticky;top:8px}
+  figure{margin:0 0 6px}
+  .zoom{width:100%;height:auto;display:block;margin:0 auto;cursor:zoom-in;border-radius:6px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .opts.one{grid-template-columns:1fr}
+  #chart,#dam{width:100%;height:auto;display:block}
+  .opts.three{grid-template-columns:repeat(3,1fr)}
+  .opts.three button.opt{text-align:center}
+  button.opt{font:inherit;padding:8px 12px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left;line-height:1.5}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  label.fill{display:block;font-size:.95rem;margin-top:6px}
+  label.fill input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #b9c3d1;border-radius:8px}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .answer{border:1.5px solid #1b7f3b;background:#f1faf3;border-radius:8px;padding:8px 14px;margin:8px 0}
+  .answer p{margin:4px 0}
+  .mine{color:#5a6475;font-size:.92rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+  .lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+  .map{display:block;width:100%;max-width:min(100%,72vh);margin:0 auto;aspect-ratio:1;background:#e4e7ec;border-radius:8px;cursor:crosshair;touch-action:manipulation}
+  .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .ctl input[type=range]{flex:1;min-width:140px}
+  .result{border-radius:8px;padding:8px 12px;background:#f2f5fa;margin:8px 0}
+  .result.ok{background:#dff3e4}
+  .result.no{background:#fbe3e0}
+  .legend{font-size:.85rem;color:#3d4657;display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;justify-content:center}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1400px,220vw);max-width:none;cursor:zoom-out;background:#fff}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  #view,#map{height:min(72vh,600px);min-height:420px;border-radius:8px;overflow:hidden;background:#dfe5ee}
+  .legend i{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .nums div{background:#f2f5fa;border-radius:8px;text-align:center;padding:4px}
+  .nums b{display:block;font-size:2rem;line-height:1.25;color:#123f70}
+  .nums span{font-size:.82rem}
+  tr.on td{background:#dcebfb;font-weight:bold}
+  #summary{font-size:.9rem;margin-top:8px}
+  #view,#map{height:min(64vh,520px);min-height:360px}
+  .stage{position:relative;width:min(100%,460px);aspect-ratio:1;margin:8px auto;overflow:hidden}
+  .turn{position:absolute;left:18%;top:0;width:64%;height:100%;transition:transform 1s}
+  .turn img{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .north{position:absolute;left:-12%;top:50%;transform:translateY(-50%);background:#c4123c;color:#fff;border-radius:6px;padding:2px 8px;font-weight:bold;white-space:nowrap}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two,.lab{grid-template-columns:minmax(0,1fr)}
+    .qa>.figs{position:static}
+    .card{padding:14px}
+    #view,#map{height:56vh;min-height:320px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+  }
+  .q{border-top:1px solid #e1e6ee;margin-top:12px;padding-top:4px}
+  #prof{width:100%;height:auto;display:block}
+  .years{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+  .years canvas{width:100%;height:auto;display:block;border:2px solid #333;background:#f6ecd6}
+  @media (max-width:760px){.years{grid-template-columns:1fr}}
+  label.fill select{font:inherit;padding:6px 8px;border:1.5px solid #b9c3d1;border-radius:8px}
+  .mapbox{height:460px;width:100%}
+  .table-wrap{overflow-x:auto}
+  .over{position:relative}.over img{display:block;width:100%}.over svg{position:absolute;inset:0;width:100%;height:100%}
+  select,input[type=number]{font:inherit;padding:6px 8px;border:1.5px solid #b9c3d1;border-radius:8px}
+  .note{background:#eef3fb;border-radius:8px;padding:10px 12px}
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>113 學年度　第 38–40 題</h2>
+    <p>某生透過 1921 年臺灣地形圖，整理宜蘭縣五結鄉「頂三結／下三結」、彰化縣竹塘鄉「頂溪墘／下溪墘」、新北市板橋區「頂溪洲／下溪洲」三組成對聚落地名，判讀河流流向，歸納「頂」、「下」用字與河流地形的關係。</p>
+    <div class="qa"><div class="figs"><figure><img class="zoom" src="img/map1.png" alt="頂三結／下三結"><figcaption class="src">頂三結／下三結：蘭陽溪從兩聚落北側流過，注入太平洋。（大考中心原圖）</figcaption></figure><figure><img class="zoom" src="img/map2.png" alt="頂溪墘／下溪墘"><figcaption class="src">頂溪墘／下溪墘：濁水溪從兩聚落南側流過，注入臺灣海峽。（大考中心原圖）</figcaption></figure><figure><img class="zoom" src="img/map3.png" alt="頂溪洲／下溪洲"><figcaption class="src">頂溪洲／下溪洲：大漢溪從兩聚落東側流過，於盆地中部匯入淡水河。（大考中心原圖）</figcaption></figure></div><div>
+        <div class="q"><p><b>38.</b> 頂溪墘、下溪墘聚落所在地區，最可能具有下列哪項地形特色？</p><div class="opts" data-q="38" data-answer="B"><button class="opt" data-v="A">(A) 河階</button><button class="opt" data-v="B">(B) 沙丘</button><button class="opt" data-v="C">(C) 牛軛湖</button><button class="opt" data-v="D">(D) 外洗扇</button></div></div><div class="q"><p><b>39.</b> 標示三張地圖的河流流向。（3 分）<span class='src'>本頁改成選方向。</span></p><label class="fill">蘭陽溪 <select id="r1" data-q="39" data-answer="向東"><option value="">請選</option><option>向東</option><option>向西</option><option>向南</option><option>向北</option></select></label> <label class="fill">濁水溪 <select id="r2" data-q="39" data-answer="向西"><option value="">請選</option><option>向東</option><option>向西</option><option>向南</option><option>向北</option></select></label> <label class="fill">大漢溪 <select id="r3" data-q="39" data-answer="向北"><option value="">請選</option><option>向東</option><option>向西</option><option>向南</option><option>向北</option></select></label> </div><div class="q"><p><b>40.</b> 簡述聚落的「頂」、「下」用字與河流流向、地勢的關係。（4 分，30 字內）</p><label class="fill"><input type="text" id="why" maxlength="30" autocomplete="off"></label></div>
+        <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+    </div>
+  </div>
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group"><calcite-tab-title selected data-tab="expl">解析</calcite-tab-title><calcite-tab-title data-tab="gis">上下游與高度</calcite-tab-title></calcite-tab-nav>
+      <calcite-tab selected><h2>第 38 題：(B) 沙丘</h2><p>濁水溪下游河床寬、泥沙多，冬季東北季風把河床的沙吹上岸堆成沙丘。</p>
+  <h2>第 39 題：蘭陽溪向東、濁水溪向西、大漢溪向北</h2><p>看出海口：蘭陽溪注入太平洋（東），濁水溪注入臺灣海峽（西），大漢溪往盆地中部匯入淡水河（北）。</p>
+  <h2>第 40 題</h2><p class="answer">「頂」位於河流上游、地勢較高；「下」位於河流下游、地勢較低。</p><p class="mine" data-for="why"></p>
+  <p><calcite-button data-go="gis" scale="l">查真實地點的高度 →</calcite-button></p></calcite-tab><calcite-tab><h2>在現在的地圖上驗證</h2><div class="btns"><calcite-button data-a="y">蘭陽平原</calcite-button><calcite-button data-a="c" appearance="outline">濁水溪旁</calcite-button></div>
+  <div id="m" class="mapbox"></div><p class="note" id="h">查詢高度中…</p>
+  <p class="src">聚落位置取自地名查詢，高度查自 Esri World Elevation（全球高程資料，精度有限，平原上一兩公尺的差異僅供參考）。板橋的頂溪洲、下溪洲查不到可確認的位置，不列。</p></calcite-tab>
+    </calcite-tabs>
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid"><div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題、原圖與答案</small>大考中心 113 學年度分科測驗地理考科試卷、答案與評分原則</span></div><div style="--c:#2b8a3e"><calcite-icon icon="map"></calcite-icon><span><small>臺灣地圖</small>內政部國土測繪中心 臺灣通用電子地圖</span></div><div style="--c:#1c6e8c"><calcite-icon icon="globe"></calcite-icon><span><small>高程</small>Esri World Elevation</span></div></div>
+      <div class="box limit" style="margin-top:10px"><h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3><p>聚落點位是現在地名查詢的結果，不一定與 1921 年聚落範圍完全一致。</p></div>
+      <div class="box tool"><h3><calcite-icon icon="code"></calcite-icon>製作工具</h3><p>本頁地圖與高程查詢以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作。如有後續開發應用需求，歡迎與互動國際討論。</p></div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題、試卷原圖與答案引自財團法人大學入學考試中心基金會公布之 113 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。解析、示意資料與互動內容為互動國際自行製作，非大考中心官方解析。
+</footer>
+<dialog id="big"><img alt="放大圖"></dialog>
+<script type="module">
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+$$(".opts").forEach(box => box.onclick = e => {
+  const b = e.target.closest(".opt");
+  if (!b || b.disabled) return;
+  box.dataset.chosen = b.dataset.v;
+  box.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === b));
+});
+$("#submit").onclick = () => {
+  const boxes = $$(".opts[data-answer]"), sels = $$("[data-answer]:is(select,input)");
+  if (boxes.some(b => !b.dataset.chosen) || sels.some(s => !s.value)) { alert("每一格都作答後再看解析。"); return; }
+  const res = {};
+  const mark = (q, ok) => res[q] = (res[q] ?? true) && ok;
+  boxes.forEach(box => {
+    mark(box.dataset.q, box.dataset.chosen === box.dataset.answer);
+    box.querySelectorAll(".opt").forEach(b => {
+      b.disabled = true; b.classList.remove("sel");
+      if (b.dataset.v === box.dataset.answer) b.classList.add("right"); else if (b.dataset.v === box.dataset.chosen) b.classList.add("wrong");
+    });
+  });
+  sels.forEach(s => {
+    const ok = s.type === "number" ? +s.value >= +s.min && +s.value <= +s.max : s.value === s.dataset.answer;
+    mark(s.dataset.q, ok); s.disabled = true;
+    s.style.borderColor = ok ? "#2b8a3e" : "#c4123c";
+  });
+  $("#score").textContent = Object.entries(res).sort((a, b) => a[0] - b[0]).map(([q, ok]) => `第 ${q} 題${ok ? "答對" : "答錯"}`).join("；") + "。";
+  $$(".mine").forEach(m => { const i = $("#" + m.dataset.for); i.disabled = true; m.textContent = "你寫的：" + (i.value || "（沒有填）"); });
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  document.dispatchEvent(new Event("graded"));
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+$$(".zoom").forEach(z => z.onclick = () => { $("#big img").src = z.src; $("#big").showModal(); });
+$("#big").onclick = () => $("#big").close();
+const onTab = (name, fn) => {
+  let done = false;
+  const run = () => { if (!done) { done = true; fn(); } };
+  const tab = $(`calcite-tab-title[data-tab="${name}"]`);
+  tab.addEventListener("calciteTabsActivate", run);
+  tab.addEventListener("click", () => setTimeout(run, 100));
+};
+$$("[data-go]").forEach(b => b.onclick = () => { $(`calcite-tab-title[data-tab="${b.dataset.go}"]`).click(); $("calcite-tabs").scrollIntoView({ behavior: "smooth" }); });
+const key = ["localhost", "127.0.0.1"].includes(location.hostname) ? "" : window.ARCGIS_API_KEY; // 金鑰只認正式網址
+const imagery = () => key ? "arcgis/imagery/standard" : "satellite"; // 不含註記的影像，地名自行標繁體
+const load = async (...names) => {
+  const [config, ...rest] = await $arcgis.import(["@arcgis/core/config", ...names.map(n => "@arcgis/core/" + n)]);
+  if (key) config.apiKey = key;
+  return rest;
+};
+const pt = ([longitude, latitude]) => ({ type: "point", longitude, latitude });
+const dot = color => ({ type: "simple-marker", color, size: 12, outline: { color: "#fff", width: 1.5 } });
+const label = (text, yoffset = 10, color = "#fff", halo = "#000") => ({ type: "text", text, color, haloColor: halo, haloSize: 1.5, yoffset, font: { family: "sans-serif", size: 12, weight: "bold" } });
+const nlsc = (WebTileLayer, id) => new WebTileLayer({ urlTemplate: `https://wmts.nlsc.gov.tw/wmts/${id}/default/GoogleMapsCompatible/{level}/{row}/{col}`, copyright: "內政部國土測繪中心" });
+const km = (a, b) => { const r = Math.PI / 180, x = Math.sin((b[1] - a[1]) * r / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin((b[0] - a[0]) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
+const A = { y: { name: ["頂三結", "下三結"], p: [[121.7782, 24.7016], [121.7985, 24.7023]], river: "蘭陽溪向東流（左 → 右）" },
+  c: { name: ["頂溪墘", "下溪墘"], p: [[120.4176, 23.8457], [120.4079, 23.8398]], river: "濁水溪向西流（右 → 左）" } };
+onTab("gis", async () => {
+  const [Map, MapView, Graphic, GraphicsLayer, WebTileLayer, ElevationLayer, Multipoint] = await load("Map", "views/MapView", "Graphic", "layers/GraphicsLayer", "layers/WebTileLayer", "layers/ElevationLayer", "geometry/Multipoint");
+  const layer = new GraphicsLayer();
+  const view = new MapView({ container: "m", popupEnabled: false, center: [121.788, 24.702], zoom: 14, map: new Map({ layers: [nlsc(WebTileLayer, "EMAP2"), layer] }), constraints: { snapToZoom: false } });
+  const dem = new ElevationLayer({ url: "https://elevation3d.arcgis.com/arcgis/rest/services/WorldElevation3D/Terrain3D/ImageServer" });
+  let now = "y";
+  const show = async k => {
+    now = k; const a = A[k];
+    $$("[data-a]").forEach(x => x.appearance = x.dataset.a === k ? "solid" : "outline");
+    layer.removeAll();
+    a.p.forEach((p, i) => { layer.add(new Graphic({ geometry: pt(p), symbol: dot(i ? "#1c7ed6" : "#c4123c") })); layer.add(new Graphic({ geometry: pt(p), symbol: label(a.name[i], 10, "#111", "#fff") })); });
+    view.goTo({ center: [(a.p[0][0] + a.p[1][0]) / 2, (a.p[0][1] + a.p[1][1]) / 2], zoom: 14 });
+    $("#h").textContent = "查詢高度中…";
+    try {
+      const r = await dem.queryElevation(new Multipoint({ points: a.p, spatialReference: { wkid: 4326 } }), { demResolution: "finest-contiguous" });
+      if (now === k) $("#h").textContent = `${a.river}。${a.name[0]}約 ${r.geometry.points[0][2].toFixed(1)} 公尺，${a.name[1]}約 ${r.geometry.points[1][2].toFixed(1)} 公尺。`;
+    } catch { $("#h").textContent = a.river + "。高度暫時查不到。"; }
+  };
+  $$("[data-a]").forEach(b => b.onclick = () => show(b.dataset.a));
+  view.when(() => show("y"));
+});
+</script>
+</body>
+</html>
