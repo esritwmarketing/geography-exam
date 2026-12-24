@@ -1,0 +1,222 @@
+<!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題、照片與答案：大學入學考試中心），權利屬原權利人，不在上述範圍。
+-->
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>114 分科地理第 3 題 河狸壩的水文影響｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa>.figs{position:sticky;top:8px}
+  figure{margin:0 0 6px}
+  .zoom{width:100%;height:auto;display:block;margin:0 auto;cursor:zoom-in;border-radius:6px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .opts.one{grid-template-columns:1fr}
+  #chart,#dam{width:100%;height:auto;display:block}
+  .opts.three{grid-template-columns:repeat(3,1fr)}
+  .opts.three button.opt{text-align:center}
+  button.opt{font:inherit;padding:8px 12px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left;line-height:1.5}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  label.fill{display:block;font-size:.95rem;margin-top:6px}
+  label.fill input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #b9c3d1;border-radius:8px}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .answer{border:1.5px solid #1b7f3b;background:#f1faf3;border-radius:8px;padding:8px 14px;margin:8px 0}
+  .answer p{margin:4px 0}
+  .mine{color:#5a6475;font-size:.92rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+  .lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+  .map{display:block;width:100%;max-width:min(100%,72vh);margin:0 auto;aspect-ratio:1;background:#e4e7ec;border-radius:8px;cursor:crosshair;touch-action:manipulation}
+  .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .ctl input[type=range]{flex:1;min-width:140px}
+  .result{border-radius:8px;padding:8px 12px;background:#f2f5fa;margin:8px 0}
+  .result.ok{background:#dff3e4}
+  .result.no{background:#fbe3e0}
+  .legend{font-size:.85rem;color:#3d4657;display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;justify-content:center}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1400px,220vw);max-width:none;cursor:zoom-out;background:#fff}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  #view{height:min(72vh,600px);min-height:420px;border-radius:8px;overflow:hidden;background:#dfe5ee}
+  .legend i{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .nums div{background:#f2f5fa;border-radius:8px;text-align:center;padding:4px}
+  .nums b{display:block;font-size:2rem;line-height:1.25;color:#123f70}
+  .nums span{font-size:.82rem}
+  tr.on td{background:#dcebfb;font-weight:bold}
+  #summary{font-size:.9rem;margin-top:8px}
+  #view{height:min(64vh,520px);min-height:360px}
+  .stage{position:relative;width:min(100%,460px);aspect-ratio:1;margin:8px auto;overflow:hidden}
+  .turn{position:absolute;left:18%;top:0;width:64%;height:100%;transition:transform 1s}
+  .turn img{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .north{position:absolute;left:-12%;top:50%;transform:translateY(-50%);background:#c4123c;color:#fff;border-radius:6px;padding:2px 8px;font-weight:bold;white-space:nowrap}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two,.lab{grid-template-columns:minmax(0,1fr)}
+    .qa>.figs{position:static}
+    .card{padding:14px}
+    #view{height:56vh;min-height:320px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+  }
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>114 學年度　第 3 題</h2>
+    <div class="qa">
+      <div class="figs"><figure><img class="zoom" src="img/official-114-photo2.png" alt="照片 2：河狸以樹枝築成的水壩，壩後積水成池"><figcaption class="src">照片 2（大考中心原圖），引自 114 學年度分科測驗地理考科試卷。點圖可放大。</figcaption></figure></div>
+      <div>
+        <p><b>3.</b> 河狸是一種半水生的囓齒動物，會利用樹枝、泥土和石頭等材料，在河流中建造水壩，為自己創造理想的棲息地，有「自然界水壩工程師」之稱，這些水壩有些可能長達數百公尺。照片 2 為河狸在某河流所興建的水壩。該水壩未被洪水沖毀的期間，其對於該河流最可能產生下列哪些影響？</p><p>甲、減少水壩上游入滲量<br>乙、降低水壩下游洪峰流量<br>丙、減少水壩上游地表逕流量<br>丁、減少水壩下游河流輸沙量</p>
+        <div class="opts " data-q="3" data-answer="C"><button class="opt" data-v="A">(A) 甲乙</button><button class="opt" data-v="B">(B) 甲丙</button><button class="opt" data-v="C">(C) 乙丁</button><button class="opt" data-v="D">(D) 丙丁</button></div>
+        <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+    </div>
+  </div>
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group">
+        <calcite-tab-title selected data-tab="expl">解析</calcite-tab-title>
+        <calcite-tab-title data-tab="sim">水壩模擬</calcite-tab-title>
+      </calcite-tab-nav>
+      <calcite-tab selected>
+        <p class="concept"><b>解題觀念：</b>水壩把水攔住、讓流速變慢：下游的洪水被削峰，泥沙在壩後沉積。</p>
+        <p><b>答案：(C) 乙丁。</b></p>
+        <ul>
+          <li><b>甲（錯）：</b>壩後積水，水停留更久、接觸面積更大，入滲量應<b>增加</b>。</li>
+          <li><b>乙（對）：</b>壩後可暫時蓄水，下游洪峰流量降低。</li>
+          <li><b>丙（錯）：</b>上游地表逕流來自降雨和集水區，水壩在下游端，不會讓它減少。</li>
+          <li><b>丁（對）：</b>流速變慢，泥沙沉在壩後，往下游的輸沙量減少。</li>
+        </ul>
+        <p><calcite-button data-go="sim" scale="l">蓋上水壩試試看 →</calcite-button></p>
+      </calcite-tab>
+      <calcite-tab>
+        <h2>蓋上水壩，下一場大雨</h2>
+        <div class="btns"><calcite-button id="toggle">蓋上水壩</calcite-button></div>
+        <svg id="dam" viewBox="0 0 720 230" role="img" aria-label="河流縱剖面示意：有無水壩時的水位、入滲與泥沙"></svg>
+        <div class="ctl">下雨後經過時間<input type="range" id="time" min="0" max="24" step="1" value="6" aria-label="下雨後經過時間"><output id="timev"></output></div>
+        <svg id="chart" viewBox="0 0 720 260" role="img" aria-label="下游流量歷線比較"></svg>
+        <p class="result" id="simnote" aria-live="polite"></p>
+        <p class="src">數值與曲線是教學示意，不是實測或水文模型。</p>
+      </calcite-tab>
+    </calcite-tabs>
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid"><div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題與照片 2</small>大考中心 114 學年度分科測驗地理考科試卷與答案</span></div><div style="--c:#8a5a2b"><calcite-icon icon="graph-time-series"></calcite-icon><span><small>模擬圖</small>互動國際自行製作的示意圖</span></div></div>
+      <div class="box limit" style="margin-top:10px"><h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3><p>模擬只呈現方向（增加或減少），實際影響大小會隨河川、壩體與降雨而不同。</p></div>
+      <div class="box tool"><h3><calcite-icon icon="code"></calcite-icon>製作工具</h3><p>本頁示意圖由網頁程式繪製。如有後續開發應用需求，歡迎與互動國際討論。</p></div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題、試卷照片與答案引自財團法人大學入學考試中心基金會公布之 114 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。解析與互動內容為互動國際自行製作，非大考中心官方解析。
+</footer>
+<dialog id="big"><img alt="放大圖"></dialog>
+<script type="module">
+const $ = s => document.querySelector(s);
+let chosen;
+const box = $(".opts[data-q]");
+box.onclick = e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  chosen = btn.dataset.v;
+  box.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === btn));
+};
+$("#submit").onclick = () => {
+  if (!chosen) { alert("先選一個答案再看解析。"); return; }
+  box.querySelectorAll(".opt").forEach(b => {
+    b.disabled = true; b.classList.remove("sel");
+    if (b.dataset.v === "C") b.classList.add("right"); else if (b.dataset.v === chosen) b.classList.add("wrong");
+  });
+  $("#score").textContent = chosen === "C" ? "答對了！" : "正確答案是 (C)。";
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+$(".zoom").onclick = e => { $("#big img").src = e.target.src; $("#big").showModal(); };
+$("#big").onclick = () => $("#big").close();
+const onTab = (name, fn) => {
+  const tab = $(`calcite-tab-title[data-tab="${name}"]`);
+  tab.addEventListener("calciteTabsActivate", fn);
+  tab.addEventListener("click", () => setTimeout(fn, 100));
+};
+const go = name => { $(`calcite-tab-title[data-tab="${name}"]`).click(); $("calcite-tabs").scrollIntoView({ behavior: "smooth" }); };
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+let dam = false;
+const flow = (h, d) => d ? 8 + 45 * Math.exp(-(((h - 10) / 6) ** 2)) : 8 + 85 * Math.exp(-(((h - 6) / 3.2) ** 2));
+function draw() {
+  const h = +$("#time").value;
+  $("#timev").textContent = `${h} 小時`;
+  $("#toggle").textContent = dam ? "拆掉水壩" : "蓋上水壩";
+  const bed = x => 120 + x * .1, up = flow(h, false) * .25, down = flow(h, dam) * .25;
+  const water = dam
+    ? `<polygon points="120,${bed(120)} 430,${bed(120) - up * .3} 430,${bed(430)}" fill="#5aa9e6"/><polygon points="0,${bed(0) - up} 180,${bed(180) - up} 180,${bed(180)} 0,${bed(0)}" fill="#5aa9e6"/><polygon points="450,${bed(450) - down} 720,${bed(720) - down} 720,${bed(720)} 450,${bed(450)}" fill="#5aa9e6"/>`
+    : `<polygon points="0,${bed(0) - up} 720,${bed(720) - up} 720,${bed(720)} 0,${bed(0)}" fill="#5aa9e6"/>`;
+  const arrows = (dam ? [200, 260, 320, 380] : [320]).map(x => `<path d="M${x} ${bed(x) + 10}v26m-6 -9l6 9 6 -9" stroke="#1d5fa7" stroke-width="3" fill="none"/>`).join("");
+  const sand = dam ? `<polygon points="210,${bed(210)} 430,${bed(430) - 22} 430,${bed(430)}" fill="#c9a15a"/>` + [500, 640].map(x => `<circle cx="${x}" cy="${bed(x) - 5}" r="3" fill="#8a5a2b"/>`).join("")
+    : [120, 260, 380, 470, 560, 660].map(x => `<circle cx="${x}" cy="${bed(x) - 5}" r="4" fill="#8a5a2b"/>`).join("");
+  $("#dam").innerHTML = `<polygon points="0,${bed(0)} 720,${bed(720)} 720,230 0,230" fill="#e6dccb"/>${water}${sand}${arrows}` +
+    (dam ? `<polygon points="425,${bed(430)} 440,${bed(430) - 55} 462,${bed(462)}" fill="#6b4a2b"/><text x="443" y="${bed(430) - 65}" font-size="17" text-anchor="middle">河狸壩</text>` : "") +
+    `<text x="90" y="30" font-size="17" text-anchor="middle">上游</text><text x="640" y="30" font-size="17" text-anchor="middle">下游</text><text x="320" y="${bed(320) + 56}" font-size="15" text-anchor="middle">入滲</text>`;
+  const X = i => 50 + i * 26.6, Y = v => 220 - v * 2, curve = d => Array.from({ length: 97 }, (_, i) => `${X(i / 4)},${Y(flow(i / 4, d)).toFixed(1)}`).join(" ");
+  $("#chart").innerHTML = `<line x1="50" x2="690" y1="220" y2="220" stroke="#5a6475"/><line x1="50" x2="50" y1="20" y2="220" stroke="#5a6475"/>
+    <text x="56" y="20" font-size="15">下游流量</text><text x="690" y="248" font-size="15" text-anchor="end">下雨後 24 小時</text>
+    <polyline points="${curve(false)}" fill="none" stroke="#c0392b" stroke-width="3" opacity="${dam ? .4 : 1}"/><text x="${X(6)}" y="${Y(93) - 8}" font-size="15" fill="#c0392b" text-anchor="middle">沒有水壩</text>
+    ${dam ? `<polyline points="${curve(true)}" fill="none" stroke="#1b7f3b" stroke-width="4"/><text x="${X(13)}" y="${Y(53) - 6}" font-size="15" fill="#1b7f3b">有水壩</text>` : ""}
+    <line x1="${X(h)}" x2="${X(h)}" y1="20" y2="220" stroke="#1d5fa7" stroke-dasharray="6 4"/>`;
+  $("#simnote").textContent = dam ? "洪峰變低、時間延後；壩後水面變寬、入滲增加；泥沙沉在壩後。" : "雨水很快流到下游：洪峰高，泥沙一路被帶走。";
+}
+$("#toggle").onclick = () => { dam = !dam; draw(); };
+$("#time").oninput = draw;
+draw();
+</script>
+</body>
+</html>

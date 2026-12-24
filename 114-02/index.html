@@ -1,0 +1,259 @@
+<!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題、照片與答案：大學入學考試中心；底圖與影像：內政部國土測繪中心、Esri），權利屬原權利人，不在上述範圍。
+-->
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>114 分科地理第 2 題 河口新市鎮｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa>.figs{position:sticky;top:8px}
+  figure{margin:0 0 6px}
+  .zoom{width:100%;height:auto;display:block;margin:0 auto;cursor:zoom-in;border-radius:6px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .opts.one{grid-template-columns:1fr}
+  #chart,#dam{width:100%;height:auto;display:block}
+  .opts.three{grid-template-columns:repeat(3,1fr)}
+  .opts.three button.opt{text-align:center}
+  button.opt{font:inherit;padding:8px 12px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left;line-height:1.5}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  label.fill{display:block;font-size:.95rem;margin-top:6px}
+  label.fill input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #b9c3d1;border-radius:8px}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .answer{border:1.5px solid #1b7f3b;background:#f1faf3;border-radius:8px;padding:8px 14px;margin:8px 0}
+  .answer p{margin:4px 0}
+  .mine{color:#5a6475;font-size:.92rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+  .lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+  .map{display:block;width:100%;max-width:min(100%,72vh);margin:0 auto;aspect-ratio:1;background:#e4e7ec;border-radius:8px;cursor:crosshair;touch-action:manipulation}
+  .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .ctl input[type=range]{flex:1;min-width:140px}
+  .result{border-radius:8px;padding:8px 12px;background:#f2f5fa;margin:8px 0}
+  .result.ok{background:#dff3e4}
+  .result.no{background:#fbe3e0}
+  .legend{font-size:.85rem;color:#3d4657;display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;justify-content:center}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1400px,220vw);max-width:none;cursor:zoom-out;background:#fff}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  #old,#view{height:min(72vh,600px);min-height:420px;border-radius:8px;overflow:hidden;background:#dfe5ee}
+  .legend i{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .nums div{background:#f2f5fa;border-radius:8px;text-align:center;padding:4px}
+  .nums b{display:block;font-size:2rem;line-height:1.25;color:#123f70}
+  .nums span{font-size:.82rem}
+  tr.on td{background:#dcebfb;font-weight:bold}
+  #summary{font-size:.9rem;margin-top:8px}
+  #old,#view{height:min(64vh,520px);min-height:360px}
+  .stage{position:relative;width:min(100%,460px);aspect-ratio:1;margin:8px auto;overflow:hidden}
+  .turn{position:absolute;left:18%;top:0;width:64%;height:100%;transition:transform 1s}
+  .turn img{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .north{position:absolute;left:-12%;top:50%;transform:translateY(-50%);background:#c4123c;color:#fff;border-radius:6px;padding:2px 8px;font-weight:bold;white-space:nowrap}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two,.lab{grid-template-columns:minmax(0,1fr)}
+    .qa>.figs{position:static}
+    .card{padding:14px}
+    #old,#view{height:56vh;min-height:320px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+  }
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>114 學年度　第 2 題</h2>
+    <div class="qa">
+      <div class="figs"><figure><img class="zoom" src="img/official-114-photo1.png" alt="照片 1：臺灣某河口空拍照，近處有許多興建中的建築，遠處是河流、海與山"><figcaption class="src">照片 1（大考中心原圖），引自 114 學年度分科測驗地理考科試卷。點圖可放大。</figcaption></figure></div>
+      <div>
+        <p><b>2.</b> 照片 1 是 2023 年臺灣某河口的空拍照片。照片中可看到河流右岸有許多正在興建的建築物，周圍部分地區為山林河海的自然環境。此地區位於大都市邊緣，土地開發潛力高，但對居民來說，聯外交通是其最關心的議題。根據照片 1 中的資訊，下列何者是此地在該都市發展過程中最主要扮演的角色？</p>
+        <div class="opts one" data-q="2" data-answer="D"><button class="opt" data-v="A">(A) 提供都市休閒的農林專區</button><button class="opt" data-v="B">(B) 增加都市之肺的公園專區</button><button class="opt" data-v="C">(C) 作為河港都市的倉儲用地</button><button class="opt" data-v="D">(D) 疏解都市人口的新興市鎮</button></div>
+        <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+    </div>
+  </div>
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group">
+        <calcite-tab-title selected data-tab="expl">解析</calcite-tab-title>
+        <calcite-tab-title data-tab="view3d">3D 照片視角</calcite-tab-title>
+        <calcite-tab-title data-tab="years">新舊影像比較</calcite-tab-title>
+      </calcite-tab-nav>
+      <calcite-tab selected>
+        <p class="concept"><b>解題觀念：</b>看照片裡「正在蓋什麼」。都市邊緣大量興建住宅，是為了容納從中心都市移出的人口。</p>
+        <p><b>答案：(D) 疏解都市人口的新興市鎮。</b>照片中高樓成群興建、道路格局整齊，加上位於大都市邊緣、居民關心聯外交通，都是新市鎮的特徵。</p>
+        <ul>
+          <li><b>(A)、(B)：</b>農林或公園專區不會大量興建高樓。</li>
+          <li><b>(C)：</b>倉儲用地多為低矮大面積廠房，照片以住宅大樓為主。</li>
+        </ul>
+        <p class="concept"><b>照片在哪裡？</b>（互動國際判讀，非官方說明）：從河口、對岸山形與興建中的街廓判斷，推測是淡水河口北岸的淡海新市鎮，對岸為觀音山。</p>
+        <p><calcite-button data-go="view3d" scale="l">用 3D 找回照片視角 →</calcite-button></p>
+      </calcite-tab>
+      <calcite-tab>
+        <h2>站到空中，看淡水河口</h2>
+        <div class="btns" id="cams"></div>
+        <p class="result" id="camnote" aria-live="polite"></p>
+        <div id="view"></div>
+        <p class="src">3D 建物與影像為國土測繪中心目前版本，和考卷照片的拍攝時間不同；視角是依照片推估。3D 建物（I3S）來源：<a href="https://3dmaps.nlsc.gov.tw/" target="_blank" rel="noopener">內政部國土測繪中心「多維度服務平台」</a>。</p>
+      </calcite-tab>
+      <calcite-tab>
+        <h2>同一地點：2014 年版與 2023 年版影像</h2>
+        <div class="btns" id="years"></div>
+        <div id="old"></div>
+        <p class="src">影像為 Esri World Imagery Wayback 的 2014 年 2 月版與 2023 年 3 月版。版本日期不等於拍攝日期，實際拍攝可能更早。</p>
+      </calcite-tab>
+    </calcite-tabs>
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid"><div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題與照片 1</small>大考中心 114 學年度分科測驗地理考科試卷與答案</span></div><div style="--c:#1d5fa7"><calcite-icon icon="map"></calcite-icon><span><small>3D 底圖</small>內政部國土測繪中心：正射影像<br>3D 建物（I3S）：<a href="https://3dmaps.nlsc.gov.tw/" target="_blank" rel="noopener">內政部國土測繪中心「多維度服務平台」</a>（https://3dmaps.nlsc.gov.tw/）</span></div><div style="--c:#8a5a2b"><calcite-icon icon="satellite-3"></calcite-icon><span><small>新舊影像</small>Esri World Imagery Wayback</span></div><div style="--c:#1b7f3b"><calcite-icon icon="altitude"></calcite-icon><span><small>地形高程</small>Esri World Elevation</span></div></div>
+      <div class="box limit" style="margin-top:10px"><h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3><p>拍攝地點與視角是本頁依照片推估，考卷沒有說明地點。</p></div>
+      <div class="box tool"><h3><calcite-icon icon="code"></calcite-icon>製作工具</h3><p>本頁 3D 地圖以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作。如有後續開發應用需求，歡迎與互動國際討論。</p></div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題、試卷照片與答案引自財團法人大學入學考試中心基金會公布之 114 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。底圖：內政部國土測繪中心。3D 建物（I3S）：內政部國土測繪中心多維度服務平台（https://3dmaps.nlsc.gov.tw/）。歷史影像：Esri World Imagery Wayback。解析與互動內容為互動國際自行製作，非大考中心官方解析。
+</footer>
+<dialog id="big"><img alt="放大圖"></dialog>
+<script type="module">
+const $ = s => document.querySelector(s);
+let chosen;
+const box = $(".opts[data-q]");
+box.onclick = e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  chosen = btn.dataset.v;
+  box.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === btn));
+};
+$("#submit").onclick = () => {
+  if (!chosen) { alert("先選一個答案再看解析。"); return; }
+  box.querySelectorAll(".opt").forEach(b => {
+    b.disabled = true; b.classList.remove("sel");
+    if (b.dataset.v === "D") b.classList.add("right"); else if (b.dataset.v === chosen) b.classList.add("wrong");
+  });
+  $("#score").textContent = chosen === "D" ? "答對了！" : "正確答案是 (D)。";
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+$(".zoom").onclick = e => { $("#big img").src = e.target.src; $("#big").showModal(); };
+$("#big").onclick = () => $("#big").close();
+const onTab = (name, fn) => {
+  const tab = $(`calcite-tab-title[data-tab="${name}"]`);
+  tab.addEventListener("calciteTabsActivate", fn);
+  tab.addEventListener("click", () => setTimeout(fn, 100));
+};
+const go = name => { $(`calcite-tab-title[data-tab="${name}"]`).click(); $("calcite-tabs").scrollIntoView({ behavior: "smooth" }); };
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+let started3d = false;
+onTab("view3d", async () => {
+  if (started3d) return;
+  started3d = true;
+  const [Map, SceneView, Graphic, GraphicsLayer, WebTileLayer, Basemap, SceneLayer] = await $arcgis.import(["@arcgis/core/Map", "@arcgis/core/views/SceneView",
+    "@arcgis/core/Graphic", "@arcgis/core/layers/GraphicsLayer", "@arcgis/core/layers/WebTileLayer", "@arcgis/core/Basemap", "@arcgis/core/layers/SceneLayer"]);
+  const tile = id => new WebTileLayer({ urlTemplate: `https://wmts.nlsc.gov.tw/wmts/${id}/default/GoogleMapsCompatible/{level}/{row}/{col}`, copyright: "內政部國土測繪中心" });
+  const marks = new GraphicsLayer({ elevationInfo: { mode: "relative-to-ground" } });
+  // 國土測繪中心 3D 建物（I3S）：layers/0 臺北市、layers/5 新北市
+  const buildings = [0, 5].map(n => new SceneLayer({ url: `https://i3s.nlsc.gov.tw/building/i3s/SceneServer/layers/${n}`, popupEnabled: false }));
+  const CAMS = {
+    photo: ["照片視角", "從淡海北側上空朝西南看：近處是淡海新市鎮，左後方是觀音山，右邊出海口。", { position: { longitude: 121.458, latitude: 25.222, z: 900 }, heading: 208, tilt: 79 }],
+    town: ["看新市鎮", "從正上方偏南看：整齊的街廓與成群大樓，旁邊仍有農地和山林。", { position: { longitude: 121.432, latitude: 25.165, z: 2600 }, heading: 0, tilt: 50 }],
+    city: ["和臺北市的關係", "淡海距臺北車站直線約 18 公里，位在大都市邊緣，所以聯外交通是居民最關心的事。", { position: { longitude: 121.47, latitude: 24.86, z: 24000 }, heading: 0, tilt: 50 }]
+  };
+  const view = new SceneView({ container: "view", popupEnabled: false, qualityProfile: "high", camera: CAMS.photo[2],
+    map: new Map({ basemap: new Basemap({ baseLayers: [tile("PHOTO2")] }), ground: "world-elevation", layers: [...buildings, marks] }) });
+  for (const [text, lon, lat] of [["淡海新市鎮", 121.432, 25.196], ["觀音山", 121.428, 25.135], ["臺北車站", 121.517, 25.048]])
+    marks.add(new Graphic({ geometry: { type: "point", longitude: lon, latitude: lat }, symbol: { type: "point-3d", verticalOffset: { screenLength: 40 },
+      callout: { type: "line", color: "#c4123c", size: 1.5 }, symbolLayers: [{ type: "text", text, size: 14, material: { color: "#111" }, halo: { color: "white", size: 2 }, font: { weight: "bold", family: "sans-serif" } }] } }));
+  const toCity = new Graphic({ geometry: { type: "polyline", paths: [[[121.432, 25.196], [121.517, 25.048]]] },
+    symbol: { type: "simple-line", color: "#c4123c", width: 3, style: "dash" } });
+  marks.add(toCity);
+  const show = id => {
+    document.querySelectorAll("#cams calcite-button").forEach(b => b.appearance = b.dataset.v === id ? "solid" : "outline");
+    toCity.visible = id === "city";
+    $("#camnote").textContent = CAMS[id][1];
+    view.when(() => view.goTo(CAMS[id][2], { duration: 2000 }).catch(() => {}));
+  };
+  const bt = document.createElement("calcite-button");
+  bt.textContent = "隱藏 3D 建物"; bt.appearance = "transparent";
+  bt.onclick = () => {
+    const on = !buildings[0].visible;
+    buildings.forEach(l => l.visible = on);
+    bt.textContent = on ? "隱藏 3D 建物" : "顯示 3D 建物";
+  };
+  for (const [id, [name]] of Object.entries(CAMS)) {
+    const b = document.createElement("calcite-button"); b.dataset.v = id; b.textContent = name; b.onclick = () => show(id); $("#cams").append(b);
+  }
+  $("#cams").append(bt);
+  show("photo");
+});
+let startedOld = false;
+onTab("years", async () => {
+  if (startedOld) return;
+  startedOld = true;
+  const [Map, MapView, WebTileLayer] = await $arcgis.import(["@arcgis/core/Map", "@arcgis/core/views/MapView", "@arcgis/core/layers/WebTileLayer"]);
+  const wayback = n => new WebTileLayer({ urlTemplate: `https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/${n}/{level}/{row}/{col}`, copyright: "Esri World Imagery Wayback" });
+  const layers = { "2014 年版": wayback(10), "2023 年版": wayback(44873) };
+  new MapView({ container: "old", popupEnabled: false, center: [121.432, 25.193], zoom: 14, map: new Map({ layers: Object.values(layers) }) });
+  const show = name => {
+    for (const [k, l] of Object.entries(layers)) l.visible = k === name;
+    document.querySelectorAll("#years calcite-button").forEach(b => b.appearance = b.dataset.v === name ? "solid" : "outline");
+  };
+  for (const name of Object.keys(layers)) {
+    const b = document.createElement("calcite-button"); b.dataset.v = name; b.textContent = name; b.onclick = () => show(name); $("#years").append(b);
+  }
+  show("2014 年版");
+});
+</script>
+</body>
+</html>

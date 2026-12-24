@@ -1,0 +1,281 @@
+<!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題、原圖與答案：大學入學考試中心；底圖影像：Esri 等），權利屬原權利人，不在上述範圍。
+-->
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>114 分科地理第 11 題 火山灰與風向｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script src="../114-09-10/config.js"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa>.figs{position:sticky;top:8px}
+  figure{margin:0 0 6px}
+  .zoom{width:100%;height:auto;display:block;margin:0 auto;cursor:zoom-in;border-radius:6px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .opts.three{grid-template-columns:repeat(3,1fr)}
+  .opts.three button.opt{text-align:center}
+  button.opt{font:inherit;padding:8px 12px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left;line-height:1.5}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  label.fill{display:block;font-size:.95rem;margin-top:6px}
+  label.fill input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #b9c3d1;border-radius:8px}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .answer{border:1.5px solid #1b7f3b;background:#f1faf3;border-radius:8px;padding:8px 14px;margin:8px 0}
+  .answer p{margin:4px 0}
+  .mine{color:#5a6475;font-size:.92rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+  .lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+  .map{display:block;width:100%;max-width:min(100%,72vh);margin:0 auto;aspect-ratio:1;background:#e4e7ec;border-radius:8px;cursor:crosshair;touch-action:manipulation}
+  .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .ctl input[type=range]{flex:1;min-width:140px}
+  .result{border-radius:8px;padding:8px 12px;background:#f2f5fa;margin:8px 0}
+  .result.ok{background:#dff3e4}
+  .result.no{background:#fbe3e0}
+  .legend{font-size:.85rem;color:#3d4657;display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;justify-content:center}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1400px,220vw);max-width:none;cursor:zoom-out;background:#fff}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  #view{height:min(72vh,600px);min-height:420px;border-radius:8px;overflow:hidden;background:#dfe5ee}
+  .legend i{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .nums div{background:#f2f5fa;border-radius:8px;text-align:center;padding:4px}
+  .nums b{display:block;font-size:2rem;line-height:1.25;color:#123f70}
+  .nums span{font-size:.82rem}
+  tr.on td{background:#dcebfb;font-weight:bold}
+  #summary{font-size:.9rem;margin-top:8px}
+  #view{height:min(64vh,520px);min-height:360px}
+  .stage{position:relative;width:min(100%,460px);aspect-ratio:1;margin:8px auto;overflow:hidden}
+  .turn{position:absolute;left:18%;top:0;width:64%;height:100%;transition:transform 1s}
+  .turn img{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .north{position:absolute;left:-12%;top:50%;transform:translateY(-50%);background:#c4123c;color:#fff;border-radius:6px;padding:2px 8px;font-weight:bold;white-space:nowrap}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two,.lab{grid-template-columns:minmax(0,1fr)}
+    .qa>.figs{position:static}
+    .card{padding:14px}
+    #view{height:56vh;min-height:320px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+  }
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>114 學年度　第 11 題</h2>
+    <p>2023 年 4 月，位於堪察加半島的舍維留奇火山爆發。當地緊急應變小組立即發布航空紅色警報，指出有「大片火山灰雲」可能噴至十幾公里高，並且隨風飄移，可能影響鄰近空域的飛航安全，圖 4 為火山噴發前後的兩張衛星影像比較圖。請問：</p>
+    <div class="qa">
+      <div class="figs">
+        <figure><img class="zoom" src="img/official-114-fig4.png" alt="圖 4：舍維留奇火山噴發前後的兩張衛星影像，附經緯度"><figcaption class="src">圖 4（大考中心原圖），引自 114 學年度分科測驗地理考科試卷。點圖可放大。</figcaption></figure>
+      </div>
+      <div>
+        <p><b>11.</b> 根據圖 4 中大片火山灰雲的位置，火山噴發時最主要吹下列何種風向的風？</p>
+        <div class="opts" data-q="11" data-answer="B">
+          <button class="opt" data-v="A">(A) 東風</button><button class="opt" data-v="B">(B) 西風</button>
+          <button class="opt" data-v="C">(C) 南風</button><button class="opt" data-v="D">(D) 北風</button>
+        </div>
+        <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group">
+        <calcite-tab-title selected data-tab="expl">解析</calcite-tab-title>
+        <calcite-tab-title data-tab="turn">把影像轉正</calcite-tab-title>
+        <calcite-tab-title data-tab="lab">風向實驗</calcite-tab-title>
+      </calcite-tab-nav>
+
+      <calcite-tab selected>
+        <p class="concept"><b>解題觀念：</b>先看經緯度判斷影像的方向，再看煙往哪裡飄。風向是指風「從哪裡來」。</p>
+        <p><b>答案：(B) 西風。</b>圖 4 不是北方朝上：緯度由左往右變小，所以<b>左邊是北</b>；經度由下往上變大，所以<b>上方是東</b>。火山灰雲往圖的上方延伸，就是往東飄，代表吹西風。</p>
+        <ul>
+          <li><b>(A) 東風：</b>火山灰會往西飄，也就是圖的下方。</li>
+          <li><b>(C) 南風：</b>火山灰會往北飄，也就是圖的左方。</li>
+          <li><b>(D) 北風：</b>火山灰會往南飄，也就是圖的右方。</li>
+        </ul>
+        <p><calcite-button data-go="turn" scale="l">把影像轉成北方朝上 →</calcite-button></p>
+        <p class="concept"><b>延伸思考</b>（互動國際整理，非官方說明）：堪察加位在中高緯度，高空常受西風帶影響。這片火山灰接著會影響哪條航線？可以看<a href="../114-12/">第 12 題：大圓航線</a>。</p>
+      </calcite-tab>
+
+      <calcite-tab>
+        <h2>轉成北方朝上，風向一眼就懂</h2>
+        <div class="btns"><calcite-button id="rot">轉成北方朝上</calcite-button></div>
+        <div class="stage"><div class="turn" id="turn">
+          <img src="img/fig4-before.png" alt="噴發前影像"><img id="after" src="img/fig4-after.png" alt="噴發後影像">
+          <span class="north">北 N</span>
+        </div></div>
+        <div class="ctl">噴發前<input type="range" id="mix" min="0" max="1" step="0.01" value="1" aria-label="噴發前後切換">噴發後</div>
+        <p class="result" id="turnnote" aria-live="polite"></p>
+        <p class="src">影像為考卷圖 4 裁切（大考中心原圖）。</p>
+      </calcite-tab>
+
+      <calcite-tab>
+        <h2>換個風向，火山灰會飄去哪？</h2>
+        <div class="btns" id="winds"></div>
+        <p class="result" id="windnote" aria-live="polite"></p>
+        <div id="view"></div>
+        <p class="src">橘色扇形是教學示意，不是火山灰擴散模擬。北方朝上。</p>
+      </calcite-tab>
+    </calcite-tabs>
+
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid">
+        <div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題與圖 4</small>大考中心 114 學年度分科測驗地理考科試卷與答案</span></div>
+        <div style="--c:#1d5fa7"><calcite-icon icon="satellite-3"></calcite-icon><span><small>風向實驗底圖</small>Esri World Imagery（出處見地圖右下角）</span></div>
+      </div>
+      <div class="box limit" style="margin-top:10px">
+        <h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3>
+        <p>實際火山灰會受不同高度的風向影響，方向與範圍可能隨時間改變；本題只依圖 4 當下的分布判讀。</p>
+      </div>
+      <div class="box tool">
+        <h3><calcite-icon icon="code"></calcite-icon>製作工具</h3>
+        <p>本頁互動地圖以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作。如有後續開發應用需求，歡迎與互動國際討論。</p>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題、試卷原圖與答案引自財團法人大學入學考試中心基金會公布之 114 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。底圖影像：Esri World Imagery。解析與互動內容為互動國際自行製作，非大考中心官方解析。
+</footer>
+<dialog id="big"><img alt="放大圖"></dialog>
+
+<script type="module">
+const $ = s => document.querySelector(s);
+let chosen;
+const box = $(".opts[data-q]");
+box.onclick = e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  chosen = btn.dataset.v;
+  box.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === btn));
+};
+$("#submit").onclick = () => {
+  if (!chosen) { alert("先選一個答案再看解析。"); return; }
+  box.querySelectorAll(".opt").forEach(b => {
+    b.disabled = true; b.classList.remove("sel");
+    if (b.dataset.v === "B") b.classList.add("right"); else if (b.dataset.v === chosen) b.classList.add("wrong");
+  });
+  $("#score").textContent = chosen === "B" ? "答對了！" : "正確答案是 (B)。";
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+$(".zoom").onclick = e => { $("#big img").src = e.target.src; $("#big").showModal(); };
+$("#big").onclick = () => $("#big").close();
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
+  $(`calcite-tab-title[data-tab="${b.dataset.go}"]`).click();
+  $("calcite-tabs").scrollIntoView({ behavior: "smooth" });
+});
+
+// ── 影像轉正：原圖左方是北，順時針轉 90 度 ──
+let turned = false;
+function turn() {
+  $("#turn").style.transform = turned ? "rotate(90deg) scale(.82)" : "none";
+  $("#rot").textContent = turned ? "轉回考卷方向" : "轉成北方朝上";
+  $(".north").style.transform = turned ? "translateY(-50%) rotate(-90deg)" : "";
+  $("#turnnote").textContent = turned ? "北方朝上了：火山在左上，火山灰往右（東）飄，風從西邊吹來，是西風。"
+    : "考卷的方向：北在左、東在上。火山灰往上飄，容易誤以為往北。";
+}
+$("#rot").onclick = () => { turned = !turned; turn(); };
+$("#mix").oninput = () => $("#after").style.opacity = $("#mix").value;
+turn();
+
+// ── 風向實驗 ──
+const VOL = [161.36, 56.65];
+const WINDS = { A: ["東風", 270, "西"], B: ["西風", 90, "東"], C: ["南風", 0, "北"], D: ["北風", 180, "南"] };
+const D2R = Math.PI / 180;
+function offset([lon, lat], km, az) {
+  const d = km / 6371, p = lat * D2R, q = az * D2R;
+  const p2 = Math.asin(Math.sin(p) * Math.cos(d) + Math.cos(p) * Math.sin(d) * Math.cos(q));
+  return [lon + Math.atan2(Math.sin(q) * Math.sin(d) * Math.cos(p), Math.cos(d) - Math.sin(p) * Math.sin(p2)) / D2R, p2 / D2R];
+}
+let started = false;
+async function initMap() {
+  if (started) return;
+  started = true;
+  const [esriConfig, Map, MapView, Graphic, GraphicsLayer] = await $arcgis.import(["@arcgis/core/config", "@arcgis/core/Map",
+    "@arcgis/core/views/MapView", "@arcgis/core/Graphic", "@arcgis/core/layers/GraphicsLayer"]);
+  const key = ["localhost", "127.0.0.1"].includes(location.hostname) ? "" : window.ARCGIS_API_KEY; // 金鑰只認正式網址
+  if (key) esriConfig.apiKey = key;
+  const layer = new GraphicsLayer();
+  const view = new MapView({ container: "view", popupEnabled: false, center: VOL, zoom: 4, constraints: { snapToZoom: false },
+    map: new Map({ basemap: key ? "arcgis/imagery/standard" : "satellite", layers: [layer] }) });
+  const text = (p, t, color, yoffset = 0) => layer.add(new Graphic({ geometry: { type: "point", longitude: p[0], latitude: p[1] },
+    symbol: { type: "text", text: t, color, haloColor: "#000", haloSize: 1.5, yoffset, font: { family: "sans-serif", size: 13, weight: "bold" } } }));
+  function show(id) {
+    const [name, az, to] = WINDS[id];
+    document.querySelectorAll("#winds calcite-button").forEach(b => b.appearance = b.dataset.v === id ? "solid" : "outline");
+    layer.removeAll();
+    const ring = [VOL, ...Array.from({ length: 9 }, (_, i) => offset(VOL, 600, az - 18 + i * 4.5)), VOL];
+    layer.add(new Graphic({ geometry: { type: "polygon", rings: [ring] }, symbol: { type: "simple-fill", color: [255, 146, 43, .55], outline: { color: "#ff922b", width: 2 } } }));
+    layer.add(new Graphic({ geometry: { type: "point", longitude: VOL[0], latitude: VOL[1] }, symbol: { type: "simple-marker", style: "triangle", color: "#ff3b30", size: 16, outline: { color: "#fff", width: 1.5 } } }));
+    text(VOL, "舍維留奇火山", "#ffd8a8", -20);
+    text(offset(VOL, 650, az), "火山灰往" + to, "#fff");
+    $("#windnote").className = "result " + (id === "B" ? "ok" : "");
+    $("#windnote").innerHTML = `<b>吹${name}：</b>火山灰往${to}飄。` + (id === "B" ? "往東進入海上，和圖 4 看到的一致。" : "和圖 4 看到的不一樣。");
+  }
+  for (const [id, [name]] of Object.entries(WINDS)) {
+    const b = document.createElement("calcite-button");
+    b.dataset.v = id; b.textContent = name; b.onclick = () => show(id);
+    $("#winds").append(b);
+  }
+  show("B");
+}
+const tab = $('calcite-tab-title[data-tab="lab"]');
+tab.addEventListener("calciteTabsActivate", initMap);
+tab.addEventListener("click", () => setTimeout(initMap, 100));
+</script>
+</body>
+</html>
