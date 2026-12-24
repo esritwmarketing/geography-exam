@@ -1,0 +1,451 @@
+<!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題、原圖與答案：大學入學考試中心；底圖、影像與學校地標：內政部國土測繪中心；公園清冊：宜蘭縣政府；其他設施資料：OpenStreetMap 貢獻者），權利屬原權利人，不在上述範圍。
+-->
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>114 分科地理第 35–36 題 15 分鐘生活圈｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa>.figs{position:sticky;top:8px}
+  figure{margin:0 0 6px}
+  .zoom{width:100%;height:auto;display:block;margin:0 auto;cursor:zoom-in;border-radius:6px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .opts.three{grid-template-columns:repeat(3,1fr)}
+  .opts.three button.opt{text-align:center}
+  button.opt{font:inherit;padding:8px 12px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left;line-height:1.5}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  label.fill{display:block;font-size:.95rem;margin-top:6px}
+  label.fill input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #b9c3d1;border-radius:8px}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .answer{border:1.5px solid #1b7f3b;background:#f1faf3;border-radius:8px;padding:8px 14px;margin:8px 0}
+  .answer p{margin:4px 0}
+  .mine{color:#5a6475;font-size:.92rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+  .lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+  .map{display:block;width:100%;max-width:min(100%,72vh);margin:0 auto;aspect-ratio:1;background:#e4e7ec;border-radius:8px;cursor:crosshair;touch-action:manipulation}
+  .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .ctl input[type=range]{flex:1;min-width:140px}
+  .result{border-radius:8px;padding:8px 12px;background:#f2f5fa;margin:8px 0}
+  .result.ok{background:#dff3e4}
+  .result.no{background:#fbe3e0}
+  .legend{font-size:.85rem;color:#3d4657;display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;justify-content:center}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1400px,220vw);max-width:none;cursor:zoom-out;background:#fff}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  #view{height:min(72vh,600px);min-height:420px;border-radius:8px;overflow:hidden;background:#dfe5ee}
+  .legend i{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .nums div{background:#f2f5fa;border-radius:8px;text-align:center;padding:4px}
+  .nums b{display:block;font-size:2rem;line-height:1.25;color:#123f70}
+  .nums span{font-size:.82rem}
+  tr.on td{background:#dcebfb;font-weight:bold}
+  #summary{font-size:.9rem;margin-top:8px}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two,.lab{grid-template-columns:minmax(0,1fr)}
+    .qa>.figs{position:static}
+    .card{padding:14px}
+    #view{height:56vh;min-height:320px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+  }
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>114 學年度　第 35–36 題</h2>
+    <p>「15 分鐘生活圈」是一個都市規劃與發展的理想概念，希望讓社區居民在步行 15 分鐘可及的範圍內，滿足大部分日常生活所需的服務。圖 8 為甲、乙、丙三個都市街區的生活資源分布圖，其比例尺大小一致，地圖下方實線符號長度代表居民 15 分鐘的步行距離。請問：</p>
+    <div class="qa">
+      <div class="figs">
+        <figure><img class="zoom" src="img/official-114-fig8.png" alt="圖 8：甲、乙、丙三個都市街區的日常生活消費設施、學校與托育中心、公園及居民休閒設施分布，附 15 分鐘步行距離比例尺"><figcaption class="src">圖 8（大考中心原圖），引自 114 學年度分科測驗地理考科試卷。點圖可放大。</figcaption></figure>
+      </div>
+      <div>
+        <p><b>35.</b> 某生欲利用服務區分析（或稱節點服務範圍）功能，找出都市內某地步行 15 分鐘的可及範圍，其在操作步驟中輸入下列哪個道路屬性，可直接產出分析結果？</p>
+        <div class="opts" data-q="35" data-answer="D">
+          <button class="opt" data-v="A">(A) 道路寬度</button>
+          <button class="opt" data-v="B">(B) 道路長度</button>
+          <button class="opt" data-v="C">(C) 平均高度</button>
+          <button class="opt" data-v="D">(D) 通過時間</button>
+        </div>
+        <p><b>36.</b>（非選擇題）根據題文和圖 8，哪個都市最符合「15 分鐘生活圈」的規劃與發展概念？請勾選最符合的都市，並以 20 字內從服務設施空間分布特色的角度說明判斷依據（4 分）。</p>
+        <div class="opts three" data-q="36" data-answer="A">
+          <button class="opt" data-v="A">甲</button><button class="opt" data-v="B">乙</button><button class="opt" data-v="C">丙</button>
+        </div>
+        <label class="fill">判斷依據（20 字內）<input id="why" maxlength="20" placeholder="可先寫下自己的答案"></label>
+        <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group">
+        <calcite-tab-title selected data-tab="expl">解析</calcite-tab-title>
+        <calcite-tab-title data-tab="area">服務區分析</calcite-tab-title>
+        <calcite-tab-title data-tab="city">15 分鐘生活圈</calcite-tab-title>
+      </calcite-tab-nav>
+
+      <calcite-tab selected>
+        <p class="concept"><b>第 35 題解題觀念：</b>服務區分析是沿著路網一段一段「累加成本」，加到設定的上限就停。上限是 15 分鐘，累加的欄位就要是時間。</p>
+        <p><b>第 35 題：(D)。</b>每段道路的「通過時間」可以直接累加，加到 15 分鐘就是答案。</p>
+        <ul>
+          <li><b>(A)、(C)：</b>寬度和高度加總起來不代表走了多久或多遠。</li>
+          <li><b>(B)：</b>道路長度也能做服務區，但要先用步行速度把 15 分鐘換算成距離，不是「直接」產出。</li>
+        </ul>
+        <p><calcite-button data-go="area" scale="l">換四種屬性試試看 →</calcite-button></p>
+
+        <p class="concept"><b>第 36 題解題觀念：</b>15 分鐘生活圈看的是「每個住在裡面的人」能不能就近用到各類服務，所以要看分布是否平均，不只看數量。</p>
+        <p><b>第 36 題</b>（非選擇題，以下依大考中心公布的滿分參考答案與評分原則）</p>
+        <div class="answer">
+          <p><b>都市：</b>甲。</p>
+          <p class="mine" id="m1"></p>
+          <p><b>判斷依據：</b>此都市的三類服務設施在空間分布上較平均。</p>
+          <p class="mine" id="m2"></p>
+        </div>
+        <p>自己對照給分（共 4 分）：</p>
+        <ul>
+          <li><b>完全給分：</b>勾選甲，並寫出三類服務設施在空間分布上較平均。</li>
+          <li><b>部分給分：</b>勾選甲，但判斷依據沒寫對。</li>
+          <li><b>不給分：</b>沒勾選，或勾選乙、丙。</li>
+        </ul>
+        <p class="concept"><b>讀圖補充</b>（互動國際的觀察，非官方說明）：乙的設施很少、彼此很遠；丙的設施多，但同一類傾向聚在某一側；甲的三類設施散布在整個街區。</p>
+        <p><calcite-button data-go="city" scale="l">到三個台灣地點比比看 →</calcite-button></p>
+      </calcite-tab>
+
+      <calcite-tab>
+        <h2>同樣輸入「15」，換個道路屬性會怎樣？</h2>
+        <div class="lab">
+          <div>
+            <svg class="map" id="areaMap" viewBox="-60 -60 4120 4120" role="img" aria-label="示意路網與步行服務區，點地圖可換起點"></svg>
+            <div class="legend"><span style="color:#d35400">━ 可及路段</span><span style="color:#1d5fa7">┅ 直線環域</span><span style="color:#3b8fc4">▬ 河流</span><span>點地圖任一處換起點</span></div>
+          </div>
+          <div>
+            <b>1. 選道路屬性</b>
+            <div class="btns" id="attrs"></div>
+            <label class="ctl" id="convertRow"><input type="checkbox" id="convert"> 先把 15 分鐘換算成距離（步行速度 × 15）</label>
+            <b>2. 調整步行速度</b>
+            <div class="ctl"><input type="range" id="speed1" min="2.5" max="6" step="0.1" value="4.8" aria-label="步行速度"><output id="speed1v"></output></div>
+            <label class="ctl"><input type="checkbox" id="ring"> 疊上直線距離的環域，比比看</label>
+            <div class="result" id="areaResult" aria-live="polite"></div>
+            <p class="src">路段舉例（起點旁的一段）：</p>
+            <table id="attrTable"></table>
+            <p class="src">示意路網。粗白線是幹道，通過幹道路口另加等紅燈 1 分鐘（已算進通過時間）。</p>
+          </div>
+        </div>
+      </calcite-tab>
+
+      <calcite-tab>
+        <h2>走 15 分鐘，三個台灣地點各能到哪裡？</h2>
+        <div class="btns" id="places"></div>
+        <div class="lab">
+          <div>
+            <div id="view"></div>
+            <div class="legend"><span><i style="background:#c62828"></i>5 分鐘內</span><span><i style="background:#fb7a00"></i>5–10 分鐘</span><span><i style="background:#ffd600"></i>10–15 分鐘</span><span style="color:#1d5fa7">┅ 直線距離圓</span><span>● 生活消費</span><span>★ 學校</span><span>▲ 公園休閒</span></div>
+          </div>
+          <div>
+            <div class="btns" id="mins"></div>
+            <div class="nums" id="nums" aria-live="polite"></div>
+            <div class="result" id="cityResult"></div>
+            <label class="ctl"><input type="checkbox" id="circle" checked> 疊上直線距離圓，和實際走得到的範圍比較</label>
+            <div class="btns" id="bases"></div>
+            <table id="summary"></table>
+            <p class="src">步行範圍由 ArcGIS 沿真實路網計算（步行時間模式）。學校（國中、國小、幼兒園）取自內政部國土測繪中心地標資料；生活消費與公園休閒取自 OpenStreetMap，可能有缺漏。</p>
+          </div>
+        </div>
+        <p class="concept"><b>延伸思考</b>（互動國際整理，非官方說明）：走得比較慢的長者或推嬰兒車的家長，同樣走 15 分鐘，到得了的地方可能只接近一般人的 10 分鐘。切到 10 分鐘看看少了什麼。</p>
+      </calcite-tab>
+    </calcite-tabs>
+
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid">
+        <div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題與圖 8</small>大考中心 114 學年度分科測驗地理考科試卷、答案與非選擇題評分原則</span></div>
+        <div style="--c:#1d5fa7"><calcite-icon icon="map"></calcite-icon><span><small>底圖</small>內政部國土測繪中心：正射影像、電子地圖</span></div>
+        <div style="--c:#d35400"><calcite-icon icon="walking"></calcite-icon><span><small>步行範圍</small>以 ArcGIS Online 產生行進區域（步行時間 5、10、15 分鐘）</span></div>
+        <div style="--c:#1b7f3b"><calcite-icon icon="pin"></calcite-icon><span><small>設施位置（2026 年 12 月取得）</small>學校：內政部國土測繪中心地標環域查詢。生活消費、公園休閒：© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 貢獻者</a>（ODbL）；員山公園依宜蘭縣政府公園清冊</span></div>
+        <div style="--c:#8a5a2b"><calcite-icon icon="code"></calcite-icon><span><small>服務區分析分頁的路網</small>互動國際自行製作的示意路網，非真實地點</span></div>
+      </div>
+      <div class="two">
+        <div class="box how">
+          <h3><calcite-icon icon="calculator"></calcite-icon>計算方式</h3>
+          <p>三個地點的步行範圍是 ArcGIS 的分析結果；頁面統計落在範圍內的設施點（面狀設施取中心點）。直線距離圓以時速 5 公里換算。</p>
+        </div>
+        <div class="box limit">
+          <h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3>
+          <p>每地只從一個起點出發，不代表整個行政區。設施資料可能缺漏；「三類各至少 1 處」是本頁示範標準，不是官方定義。服務區分析分頁僅為原理示意。</p>
+        </div>
+      </div>
+      <div class="box tool">
+        <h3><calcite-icon icon="code"></calcite-icon>製作工具</h3>
+        <p>步行範圍以 ArcGIS 服務區分析（ArcGIS Online「產生行進區域」）沿真實路網算出，地圖以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 呈現。</p>
+        <p>如有後續開發應用需求，歡迎與互動國際討論。</p>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題、試卷原圖、答案與評分原則引自財團法人大學入學考試中心基金會公布之 114 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。底圖與學校地標：內政部國土測繪中心。公園清冊：宜蘭縣政府。其他設施資料：© OpenStreetMap 貢獻者。解析與互動內容為互動國際自行製作，非大考中心官方解析。
+</footer>
+<dialog id="big"><img alt="放大圖"></dialog>
+
+<script type="module">
+const $ = s => document.querySelector(s);
+
+// ── 作答 ──
+const chosen = {};
+document.querySelectorAll(".opts[data-q]").forEach(box => box.onclick = e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  chosen[box.dataset.q] = btn.dataset.v;
+  box.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === btn));
+});
+$("#submit").onclick = () => {
+  if (Object.keys(chosen).length < 2) { alert("第 35、36 題都選好再看答案。"); return; }
+  document.querySelectorAll(".opts[data-q]").forEach(box => {
+    const a = box.dataset.answer, mine = chosen[box.dataset.q];
+    box.querySelectorAll(".opt").forEach(b => {
+      b.disabled = true; b.classList.remove("sel");
+      if (b.dataset.v === a) b.classList.add("right"); else if (b.dataset.v === mine) b.classList.add("wrong");
+    });
+  });
+  $("#m1").textContent = "你的答案：" + "甲乙丙"["ABC".indexOf(chosen[36])];
+  $("#m2").textContent = "你的答案：" + ($("#why").value.trim() || "（未作答）");
+  $("#why").disabled = true;
+  $("#score").textContent = `第 35 題${chosen[35] === "D" ? "答對了" : "答錯了"}。第 36 題請對照下方參考答案自評。`;
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+$(".zoom").onclick = e => { $("#big img").src = e.target.src; $("#big").showModal(); };
+$("#big").onclick = () => $("#big").close();
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
+  $(`calcite-tab-title[data-tab="${b.dataset.go}"]`).click();
+  $("calcite-tabs").scrollIntoView({ behavior: "smooth" });
+});
+
+// ── 路網 ──
+const rng = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// n×n 格狀路口；keep 可拿掉路段，diag 指定斜向街道
+function network(n, seed, { jitter = 30, keep = () => true, diag = [] } = {}) {
+  const r = rng(seed), step = 4000 / (n - 1), nodes = [], edges = [];
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++)
+    nodes.push({ x: i * step + (r() - .5) * 2 * jitter, y: j * step + (r() - .5) * 2 * jitter, i, j, adj: [] });
+  const link = (a, b) => {
+    const e = { a, b, len: Math.hypot(nodes[a].x - nodes[b].x, nodes[a].y - nodes[b].y) };
+    edges.push(e); nodes[a].adj.push([b, e]); nodes[b].adj.push([a, e]);
+  };
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const k = j * n + i;
+    if (i < n - 1 && keep(i, j, "h")) link(k, k + 1);
+    if (j < n - 1 && keep(i, j, "v")) link(k, k + n);
+    if (i < n - 1 && j < n - 1 && diag.some(([s, c]) => i * s + c === j)) link(k, k + n + 1);
+    if (i > 0 && j < n - 1 && diag.some(([s, c]) => i * s + c === j)) link(k, k + n - 1);
+  }
+  return { nodes, edges };
+}
+// 最短路徑（累加 cost(路段, 走到的路口)）
+function reach(net, start, cost) {
+  const d = new Array(net.nodes.length).fill(Infinity), done = new Set();
+  d[start] = 0;
+  for (;;) {
+    let u = -1;
+    for (let k = 0; k < d.length; k++) if (!done.has(k) && d[k] < Infinity && (u < 0 || d[k] < d[u])) u = k;
+    if (u < 0) return d;
+    done.add(u);
+    for (const [v, e] of net.nodes[u].adj) d[v] = Math.min(d[v], d[u] + cost(e, v));
+  }
+}
+const line = (p, q, color, w, extra = "") => `<line x1="${p.x.toFixed(0)}" y1="${p.y.toFixed(0)}" x2="${q.x.toFixed(0)}" y2="${q.y.toFixed(0)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
+function reachedLines(net, d, limit, cost) {
+  let s = "";
+  for (const e of net.edges) for (const [u, v] of [[e.a, e.b], [e.b, e.a]]) {
+    if (!(d[u] < limit)) continue;
+    const t = Math.min(1, (limit - d[u]) / cost(e, v)), p = net.nodes[u], q = net.nodes[v];
+    s += line(p, { x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t }, "#d35400", 34);
+  }
+  return s;
+}
+const home = p => `<circle cx="${p.x}" cy="${p.y}" r="75" fill="#c4123c" stroke="#fff" stroke-width="28"/>`;
+function clickNode(svg, net, ev) {
+  const pt = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  let best = 0, bd = Infinity;
+  net.nodes.forEach((n, k) => { const d = Math.hypot(n.x - pt.x, n.y - pt.y); if (d < bd && n.adj.length) { bd = d; best = k; } });
+  return best;
+}
+const mpm = kmh => kmh * 1000 / 60; // 公尺／分
+
+// ── 第 35 題：服務區分析 ──
+const BRIDGES = [3, 12];
+const town = network(17, 11, { keep: (i, j, dir) => !(dir === "v" && j === 10 && !BRIDGES.includes(i)) });
+town.edges.forEach((e, k) => {
+  const a = town.nodes[e.a], b = town.nodes[e.b];
+  e.main = (a.j === 7 && b.j === 7) || (a.i === 8 && b.i === 8);
+  e.width = e.main ? 30 : 8 + k % 3 * 2;
+  e.height = Math.round(12 + (4000 - (a.y + b.y) / 2) / 200);
+});
+const onMain = k => town.nodes[k].j === 7 || town.nodes[k].i === 8;
+const ATTR = { time: "通過時間", len: "道路長度", width: "道路寬度", height: "平均高度" };
+let attr = "time", start = 8 * 17 + 6;
+const timeCost = speed => (e, v) => e.len / speed + (onMain(v) ? 1 : 0);
+function drawArea() {
+  const kmh = +$("#speed1").value, speed = mpm(kmh), conv = $("#convert").checked;
+  $("#speed1v").textContent = `每小時 ${kmh.toFixed(1)} 公里`;
+  $("#convertRow").hidden = attr !== "len";
+  document.querySelectorAll("#attrs calcite-button").forEach(b => b.appearance = b.dataset.a === attr ? "solid" : "outline");
+  let cost, limit;
+  if (attr === "time") { cost = timeCost(speed); limit = 15; }
+  if (attr === "len") { cost = e => e.len; limit = conv ? 15 * speed : 15; }
+  let s = `<rect x="-60" y="${4000 / 16 * 10 + 70}" width="4120" height="110" fill="#9fd0ea"/>`;
+  s += town.edges.map(e => line(town.nodes[e.a], town.nodes[e.b], "#fff", e.main ? 52 : 22)).join("");
+  const p = town.nodes[start];
+  if (cost) s += reachedLines(town, reach(town, start, cost), limit, cost);
+  if ($("#ring").checked) s += `<circle cx="${p.x}" cy="${p.y}" r="${15 * speed}" fill="#1d5fa7" fill-opacity=".07" stroke="#1d5fa7" stroke-width="24" stroke-dasharray="90 60"/>`;
+  $("#areaMap").innerHTML = s + home(p);
+  const box = $("#areaResult");
+  box.className = "result " + (attr === "time" || (attr === "len" && conv) ? "ok" : "no");
+  box.innerHTML = attr === "time" ? `<b>可以直接用。</b>把「通過時間」累加到 15，單位就是分鐘，紅燈等待也算得進去。`
+    : attr !== "len" ? `<b>算不出來。</b>把每段路的「${ATTR[attr]}」加起來，既不是時間也不是距離，15 這個上限沒有意義。`
+    : conv ? `<b>要多一步才能用。</b>換算後的上限是 ${Math.round(15 * speed).toLocaleString()} 公尺。和「通過時間」相比範圍可能較大，因為長度不會反映等紅燈。`
+    : `<b>幾乎走不出門口。</b>屬性是長度，輸入 15 代表 15 <b>公尺</b>，不是 15 分鐘。`;
+  const e = town.nodes[start].adj[0][1];
+  $("#attrTable").innerHTML = `<tr><th>寬度</th><th>長度</th><th>平均高度</th><th>通過時間</th></tr>
+    <tr><td>${e.width} 公尺</td><td>${Math.round(e.len)} 公尺</td><td>${e.height} 公尺</td><td>${(e.len / speed).toFixed(1)} 分</td></tr>`;
+}
+for (const [a, name] of Object.entries(ATTR)) {
+  const b = document.createElement("calcite-button");
+  b.textContent = name; b.dataset.a = a; b.onclick = () => { attr = a; drawArea(); };
+  $("#attrs").append(b);
+}
+$("#areaMap").onclick = ev => { start = clickNode($("#areaMap"), town, ev); drawArea(); };
+["#speed1", "#convert", "#ring"].forEach(s => $(s).oninput = drawArea);
+drawArea();
+
+// ── 第 36 題：三個真實地點 ──
+const KIND = ["日常生活消費", "學校與托育", "公園休閒"], ICON = "●★▲";
+const PLACE = { taipei: "臺北永康街一帶", qingpu: "桃園青埔", yuanshan: "宜蘭員山鄉" };
+let place = "taipei", mins = 15, base = 0, draw = null;
+const inRing = ([x, y], r) => r.reduce((c, [x1, y1], i) => {
+  const [x2, y2] = r[(i + 1) % r.length];
+  return (y1 > y) !== (y2 > y) && x < (x2 - x1) * (y - y1) / (y2 - y1) + x1 ? !c : c;
+}, false);
+const polys = a => a.type === "Polygon" ? [a.c] : a.c;
+const within = (p, d, m) => Object.entries(d.areas).some(([t, a]) => +t <= m &&
+  polys(a).some(pg => inRing(p, pg[0]) && !pg.slice(1).some(h => inRing(p, h))));
+const count = (d, m) => [0, 1, 2].map(k => d.fac.filter(f => f[0] === k && within([f[1], f[2]], d, m)).length);
+const km2 = (d, m) => Object.entries(d.areas).reduce((s, [t, a]) => s + (+t <= m ? a.km2 : 0), 0);
+
+let started = false;
+async function initMap() {
+  if (started) return;
+  started = true;
+  const data = await (await fetch("data/areas.json")).json();
+  const [Map, MapView, Graphic, GraphicsLayer, WebTileLayer, Basemap, Circle] = await $arcgis.import([
+    "@arcgis/core/Map", "@arcgis/core/views/MapView", "@arcgis/core/Graphic", "@arcgis/core/layers/GraphicsLayer",
+    "@arcgis/core/layers/WebTileLayer", "@arcgis/core/Basemap", "@arcgis/core/geometry/Circle"]);
+  const tile = id => new WebTileLayer({ urlTemplate: `https://wmts.nlsc.gov.tw/wmts/${id}/default/GoogleMapsCompatible/{level}/{row}/{col}`, copyright: "內政部國土測繪中心" });
+  const BASES = [["灰階電子地圖", () => new Basemap({ baseLayers: [tile("EMAP01")] })],
+    ["正射影像", () => new Basemap({ baseLayers: [tile("PHOTO2")], referenceLayers: [tile("EMAP2")] })]];
+  const layer = new GraphicsLayer();
+  const map = new Map({ basemap: BASES[0][1](), layers: [layer] });
+  const view = new MapView({ container: "view", map, center: data[place].origin, zoom: 15, popupEnabled: false, constraints: { snapToZoom: false } });
+  const FILL = { 5: [198, 40, 40, .68], 10: [251, 122, 0, .62], 15: [255, 214, 0, .55] };
+  const SYM = [["circle", "#1c2330"], ["path://M12 1l3 7 8 1-6 5 2 9-7-5-7 5 2-9-6-5 8-1z", "#7a2fc0"], ["triangle", "#0f7a34"]];
+
+  draw = async (move) => {
+    const d = data[place], [lon, lat] = d.origin;
+    document.querySelectorAll("#places calcite-button").forEach(b => b.appearance = b.dataset.v === place ? "solid" : "outline");
+    document.querySelectorAll("#mins calcite-button").forEach(b => b.appearance = +b.dataset.v === mins ? "solid" : "outline");
+    document.querySelectorAll("#bases calcite-button").forEach(b => b.appearance = +b.dataset.v === base ? "solid" : "outline");
+    const radius = mins * 5000 / 60; // 時速 5 公里的直線距離（公尺）
+    const circle = new Circle({ center: [lon, lat], radius, radiusUnit: "meters", geodesic: true });
+    layer.removeAll();
+    for (const m of [15, 10, 5]) if (m <= mins) layer.add(new Graphic({ geometry: { type: "polygon", rings: polys(d.areas[m]).flat() },
+      symbol: { type: "simple-fill", color: FILL[m], outline: { color: "white", width: 2 } } }));
+    if ($("#circle").checked) layer.add(new Graphic({ geometry: circle, symbol: { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: "#1d5fa7", width: 3, style: "dash" } } }));
+    for (const [k, x, y] of d.fac) {
+      const hit = within([x, y], d, mins), [style, color] = SYM[k];
+      layer.add(new Graphic({ geometry: { type: "point", longitude: x, latitude: y },
+        symbol: { type: "simple-marker", ...(style.startsWith("path://") ? { style: "path", path: style.slice(7) } : { style }),
+          size: hit ? (d.fac.length > 150 ? 8 : 12) : 4, color: hit ? color : [130, 135, 145, .6], outline: { color: "white", width: hit ? 1 : 0 } } }));
+    }
+    layer.add(new Graphic({ geometry: { type: "point", longitude: lon, latitude: lat },
+      symbol: { type: "simple-marker", style: "circle", size: 17, color: "#0b3d91", outline: { color: "white", width: 3 } } }));
+
+    const num = count(d, mins), ok = num.every(x => x > 0), area = km2(d, mins);
+    $("#nums").innerHTML = num.map((n, k) => `<div><b>${n}</b><span>${ICON[k]} ${KIND[k]}</span></div>`).join("");
+    const box = $("#cityResult");
+    box.className = "result " + (ok ? "ok" : "no");
+    box.innerHTML = `<b>${mins} 分鐘${ok ? "三類都走得到" : "查不到：" + KIND.filter((_, k) => !num[k]).join("、")}</b><br>` +
+      `實際可及約 ${area.toFixed(1)} 平方公里，是直線距離圓（${(Math.PI * radius * radius / 1e6).toFixed(1)} 平方公里）的 ${Math.round(area / (Math.PI * radius * radius / 1e6) * 100)}%。`;
+    $("#summary").innerHTML = `<tr><th>${mins} 分鐘內</th><th>生活消費</th><th>學校托育</th><th>公園休閒</th></tr>` +
+      Object.keys(PLACE).map(k => [k, data[k]]).map(([k, v]) => `<tr${k === place ? ' class="on"' : ""}><td>${PLACE[k]}</td>${count(v, mins).map(n => `<td>${n}</td>`).join("")}</tr>`).join("");
+    if (move) { await view.when(); view.goTo(new Circle({ center: [lon, lat], radius: 1300, radiusUnit: "meters", geodesic: true }).extent).catch(() => {}); }
+  };
+  const buttons = (box, items, set) => items.forEach(([v, text]) => {
+    const b = document.createElement("calcite-button");
+    b.textContent = text; b.dataset.v = v; b.onclick = () => set(v);
+    $(box).append(b);
+  });
+  buttons("#places", Object.entries(PLACE), v => { place = v; draw(true); });
+  buttons("#mins", [[5, "5 分鐘"], [10, "10 分鐘"], [15, "15 分鐘"]], v => { mins = v; draw(); });
+  buttons("#bases", BASES.map((b, i) => [i, b[0]]), v => { base = v; map.basemap = BASES[v][1](); draw(); });
+  $("#circle").oninput = () => draw();
+  draw(true);
+}
+document.querySelector('calcite-tab-title[data-tab="city"]').addEventListener("calciteTabsActivate", initMap);
+document.querySelector('calcite-tab-title[data-tab="city"]').addEventListener("click", () => setTimeout(initMap, 100));
+</script>
+</body>
+</html>

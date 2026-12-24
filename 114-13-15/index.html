@@ -1,0 +1,347 @@
+<!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題、原圖與答案：大學入學考試中心；底圖與影像：內政部國土測繪中心；地形陰影與高程：Esri），權利屬原權利人，不在上述範圍。
+-->
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>114 分科地理第 13–15 題 紫斑蝶防護網｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa>.figs{position:sticky;top:8px}
+  figure{margin:0 0 6px}
+  .zoom{width:100%;height:auto;display:block;margin:0 auto;cursor:zoom-in;border-radius:6px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .opts.three{grid-template-columns:repeat(3,1fr)}
+  .opts.three button.opt{text-align:center}
+  button.opt{font:inherit;padding:8px 12px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left;line-height:1.5}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  label.fill{display:block;font-size:.95rem;margin-top:6px}
+  label.fill input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #b9c3d1;border-radius:8px}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .answer{border:1.5px solid #1b7f3b;background:#f1faf3;border-radius:8px;padding:8px 14px;margin:8px 0}
+  .answer p{margin:4px 0}
+  .mine{color:#5a6475;font-size:.92rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+  .lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+  .map{display:block;width:100%;max-width:min(100%,72vh);margin:0 auto;aspect-ratio:1;background:#e4e7ec;border-radius:8px;cursor:crosshair;touch-action:manipulation}
+  .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .ctl input[type=range]{flex:1;min-width:140px}
+  .result{border-radius:8px;padding:8px 12px;background:#f2f5fa;margin:8px 0}
+  .result.ok{background:#dff3e4}
+  .result.no{background:#fbe3e0}
+  .legend{font-size:.85rem;color:#3d4657;display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;justify-content:center}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1400px,220vw);max-width:none;cursor:zoom-out;background:#fff}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  #view{height:min(72vh,600px);min-height:420px;border-radius:8px;overflow:hidden;background:#dfe5ee}
+  .legend i{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .nums div{background:#f2f5fa;border-radius:8px;text-align:center;padding:4px}
+  .nums b{display:block;font-size:2rem;line-height:1.25;color:#123f70}
+  .nums span{font-size:.82rem}
+  tr.on td{background:#dcebfb;font-weight:bold}
+  #summary{font-size:.9rem;margin-top:8px}
+  #view{height:min(64vh,520px);min-height:380px}
+  #fig{max-height:78vh;width:auto;max-width:100%}
+  #chart,#lbs,#season{width:100%;height:auto;display:block}
+  #notice{min-height:5.2em}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two,.lab{grid-template-columns:minmax(0,1fr)}
+    .qa>.figs{position:static}
+    .card{padding:14px}
+    #view{height:56vh;min-height:320px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+  }
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>114 學年度　第 13–15 題</h2>
+    <p>紫斑蝶是全球唯二的越冬型蝴蝶，約在 3 月至 4 月回溫時，會隨著南風北上繁殖覓食，稱為「初春北返」；秋季時，會遷徙至南臺灣山谷避冬，稱為「南遷渡冬」。高公局為保護飛越國道的紫斑蝶安全，每年會在國道三號特定路段，架設長約 1,100 公尺、高 4 公尺的防護網，如圖 5 中甲點所示。</p>
+    <p>某生為提升大眾對紫斑蝶的認識，開發一款手機應用程式，使用者安裝後，只要接近紫斑蝶發現地，就會自動顯示該處紫斑蝶的相關資訊。請問：</p>
+    <div class="qa">
+      <div class="figs">
+        <figure><img id="fig" class="zoom" src="img/official-114-fig5.png" alt="圖 5：臺灣地圖，標示國道三號、紫斑蝶發現地與甲點"><figcaption class="src">圖 5（大考中心原圖），引自 114 學年度分科測驗地理考科試卷。點圖可放大。</figcaption></figure>
+      </div>
+      <div>
+        <p><b>13.</b> 在全球暖化情境下，紫斑蝶北返和南遷的日期，長期來看，最可能發生何種變化？</p>
+        <div class="opts" data-q="13" data-answer="C">
+          <button class="opt" data-v="A">(A) 兩者都提前</button>
+          <button class="opt" data-v="B">(B) 兩者都延後</button>
+          <button class="opt" data-v="C">(C) 北返提前，南遷延後</button>
+          <button class="opt" data-v="D">(D) 北返延後，南遷提前</button>
+        </div>
+        <p><b>14.</b> 圖 5 中的甲點最接近下列哪個地形區？</p>
+        <div class="opts" data-q="14" data-answer="C">
+          <button class="opt" data-v="A">(A) 林口台地</button>
+          <button class="opt" data-v="B">(B) 竹東丘陵</button>
+          <button class="opt" data-v="C">(C) 八卦台地</button>
+          <button class="opt" data-v="D">(D) 埔里盆地</button>
+        </div>
+        <p><b>15.</b> 根據題文，該手機應用程式的設計原理，最符合下列何種空間資訊科技的應用？</p>
+        <div class="opts" data-q="15" data-answer="C">
+          <button class="opt" data-v="A">(A) 對抗性地圖</button>
+          <button class="opt" data-v="B">(B) 空間隱私權</button>
+          <button class="opt" data-v="C">(C) 適地性服務</button>
+          <button class="opt" data-v="D">(D) 公眾參與式地理資訊系統</button>
+        </div>
+        <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group">
+        <calcite-tab-title selected data-tab="expl">解析</calcite-tab-title>
+        <calcite-tab-title data-tab="land">甲點在哪個地形區</calcite-tab-title>
+        <calcite-tab-title data-tab="lbs">適地性服務體驗</calcite-tab-title>
+      </calcite-tab-nav>
+
+      <calcite-tab selected>
+        <p class="concept"><b>第 13 題解題觀念：</b>紫斑蝶跟著氣溫移動。暖化後，春天回暖得早、秋天轉涼得晚。</p>
+        <p><b>第 13 題：(C)。</b>春季提早回溫，北返提前；秋季較晚降溫，南遷延後。</p>
+        <div class="ctl">假設增溫<input type="range" id="warm" min="0" max="3" step="0.5" value="0" aria-label="假設增溫幅度"><output id="warmv"></output></div>
+        <svg id="season" viewBox="0 0 720 110" role="img" aria-label="北返與南遷時間隨增溫移動的示意"></svg>
+        <p class="src">移動幅度只是示意，不是預測天數。</p>
+
+        <p class="concept"><b>第 14 題解題觀念：</b>先在圖上定位（中部、濁水溪附近），再比對各地形區位置。</p>
+        <p><b>第 14 題：(C)。</b>甲點在雲林林內一帶的國道三號路段，隔著濁水溪就是八卦台地南端。</p>
+        <ul>
+          <li><b>(A) 林口台地：</b>在臺灣北部（新北、桃園）。</li>
+          <li><b>(B) 竹東丘陵：</b>在新竹。</li>
+          <li><b>(D) 埔里盆地：</b>在南投中部山區，離國道三號較遠。</li>
+        </ul>
+        <p><calcite-button data-go="land" scale="l">飛到地形上看看 →</calcite-button></p>
+
+        <p class="concept"><b>第 15 題解題觀念：</b>依使用者「現在在哪裡」主動提供資訊，就是適地性服務（LBS）。</p>
+        <p><b>第 15 題：(C)。</b>接近發現地就自動顯示資訊，是典型的適地性服務。</p>
+        <ul>
+          <li><b>(A)：</b>對抗性地圖是弱勢或在地社群用地圖主張自己的觀點。</li>
+          <li><b>(B)：</b>空間隱私權是保護個人位置資訊的權利，不是這個程式的設計原理。</li>
+          <li><b>(D)：</b>公眾參與式 GIS 是民眾提供資料、參與決策，題文只有接收資訊。</li>
+        </ul>
+        <p><calcite-button data-go="lbs" scale="l">模擬走近賞蝶點 →</calcite-button></p>
+      </calcite-tab>
+
+      <calcite-tab>
+        <h2>甲點離哪個地形區最近？</h2>
+        <div class="btns" id="places"></div>
+        <div id="view"></div>
+        <p class="result" id="info" aria-live="polite"></p>
+        <svg id="chart" viewBox="0 0 720 230" role="img" aria-label="地形區東西向地形剖面"></svg>
+        <div class="btns" id="bases"></div>
+        <p class="src">地形區標示點為代表位置，不是地形區界線；距離為甲點到代表位置的直線距離。</p>
+      </calcite-tab>
+
+      <calcite-tab>
+        <h2>走近發現地，手機就跳出資訊</h2>
+        <svg id="lbs" viewBox="0 0 720 240" role="img" aria-label="使用者沿步道移動，接近發現地時顯示通知"></svg>
+        <div class="ctl">往前走<input type="range" id="walk" min="0" max="720" value="0" aria-label="使用者位置"></div>
+        <div class="ctl">通知範圍<input type="range" id="range" min="30" max="120" value="60" aria-label="通知範圍"></div>
+        <div class="result" id="notice" aria-live="polite"></div>
+        <p class="src">步道與賞蝶點為虛構示意。圓圈就是「地理圍欄」：手機定位進到圈內，才推送該處的資訊。</p>
+      </calcite-tab>
+    </calcite-tabs>
+
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid">
+        <div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題與圖 5</small>大考中心 114 學年度分科測驗地理考科試卷與答案</span></div>
+        <div style="--c:#1d5fa7"><calcite-icon icon="map"></calcite-icon><span><small>底圖</small>內政部國土測繪中心：正射影像、電子地圖</span></div>
+        <div style="--c:#8a5a2b"><calcite-icon icon="altitude"></calcite-icon><span><small>高程與地形陰影</small>Esri World Elevation、World Hillshade</span></div>
+      </div>
+      <div class="two">
+        <div class="box how">
+          <h3><calcite-icon icon="calculator"></calcite-icon>計算方式</h3>
+          <p>剖面沿代表位置取東西向約 16 公里直線，查詢高程服務；距離為大地線直線距離。</p>
+        </div>
+        <div class="box limit">
+          <h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3>
+          <p>甲點依題目圖面與國道三號林內段位置標示，非防護網實測座標。季節移動與賞蝶點為示意。</p>
+        </div>
+      </div>
+      <div class="box tool">
+        <h3><calcite-icon icon="code"></calcite-icon>製作工具</h3>
+        <p>3D 地形與剖面以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作。如有後續開發應用需求，歡迎與互動國際討論。</p>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題、試卷原圖與答案引自財團法人大學入學考試中心基金會公布之 114 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。底圖：內政部國土測繪中心。解析與互動內容為互動國際自行製作，非大考中心官方解析。
+</footer>
+<dialog id="big"><img alt="放大圖"></dialog>
+
+<script type="module">
+const $ = s => document.querySelector(s);
+const chosen = {};
+document.querySelectorAll(".opts[data-q]").forEach(box => box.onclick = e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  chosen[box.dataset.q] = btn.dataset.v;
+  box.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === btn));
+});
+$("#submit").onclick = () => {
+  if (Object.keys(chosen).length < 3) { alert("第 13、14、15 題都選好再看答案。"); return; }
+  let ok = 0;
+  document.querySelectorAll(".opts[data-q]").forEach(box => {
+    const a = box.dataset.answer, mine = chosen[box.dataset.q];
+    if (a === mine) ok++;
+    box.querySelectorAll(".opt").forEach(b => {
+      b.disabled = true; b.classList.remove("sel");
+      if (b.dataset.v === a) b.classList.add("right"); else if (b.dataset.v === mine) b.classList.add("wrong");
+    });
+  });
+  $("#score").textContent = `你答對 ${ok} 題（共 3 題）。`;
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+$(".zoom").onclick = e => { $("#big img").src = e.target.src; $("#big").showModal(); };
+$("#big").onclick = () => $("#big").close();
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
+  $(`calcite-tab-title[data-tab="${b.dataset.go}"]`).click();
+  $("calcite-tabs").scrollIntoView({ behavior: "smooth" });
+});
+
+// ── 第 13 題：季節示意 ──
+function season() {
+  const w = +$("#warm").value, s = w * 14, x = m => 20 + (m - 1) * 56.6;
+  $("#warmv").textContent = `${w} °C`;
+  $("#season").innerHTML = Array.from({ length: 12 }, (_, i) =>
+    `<rect x="${x(i + 1)}" y="50" width="55" height="24" fill="#e4e9f0"/><text x="${x(i + 1) + 27}" y="96" font-size="15" text-anchor="middle">${i + 1}月</text>`).join("") +
+    [[x(3), "北返", -s, "#1b7f3b"], [x(9.5), "南遷", s, "#b45309"]].map(([p, name, d, c]) =>
+      `<rect x="${p}" y="50" width="100" height="24" fill="none" stroke="#5a6475" stroke-dasharray="5 4" stroke-width="2"/><rect x="${p + d}" y="50" width="100" height="24" fill="${c}" opacity=".85"/><text x="${p + d + 50}" y="38" font-size="17" font-weight="bold" text-anchor="middle" fill="${c}">${name}${w ? (d < 0 ? " ← 提前" : " 延後 →") : ""}</text>`).join("");
+}
+$("#warm").oninput = season; season();
+
+// ── 第 15 題：適地性服務 ──
+const SPOTS = [[150, "賞蝶點 A", "山谷避冬地：冬天可見大量紫斑蝶聚集。"], [390, "賞蝶點 B", "北返路線：春天留意飛越道路的蝶群。"], [600, "賞蝶點 C", "蜜源植物區：請勿捕捉、勿離開步道。"]];
+function lbs() {
+  const u = +$("#walk").value, r = +$("#range").value, y = x => 130 + 40 * Math.sin(x / 90);
+  const hit = SPOTS.find(([x]) => Math.hypot(x - u, y(x) - y(u)) <= r);
+  $("#lbs").innerHTML = `<polyline points="${Array.from({ length: 73 }, (_, i) => `${i * 10},${y(i * 10).toFixed(1)}`).join(" ")}" fill="none" stroke="#c9b98f" stroke-width="12" stroke-linecap="round"/>` +
+    SPOTS.map(([x, n]) => `<circle cx="${x}" cy="${y(x)}" r="${r}" fill="${hit && hit[0] === x ? "#7a2fc0" : "#8b93a3"}" fill-opacity=".18" stroke="#7a2fc0" stroke-dasharray="6 4"/><circle cx="${x}" cy="${y(x)}" r="8" fill="#7a2fc0"/><text x="${x}" y="${y(x) - 18}" font-size="16" text-anchor="middle">${n}</text>`).join("") +
+    `<circle cx="${u}" cy="${y(u)}" r="12" fill="#0b3d91" stroke="#fff" stroke-width="4"/>`;
+  $("#notice").className = "result " + (hit ? "ok" : "");
+  $("#notice").innerHTML = hit ? `<b>📱 你接近${hit[1]}了</b><br>${hit[2]}` : "手機安靜中。往前走，靠近紫色圓圈看看。";
+}
+$("#walk").oninput = $("#range").oninput = lbs; lbs();
+
+// ── 第 14 題：3D 地形 ──
+const A = [120.625, 23.7757];
+const PLACE = { 甲: [...A, "甲點：雲林林內一帶的國道三號"], 八卦台地: [120.625, 23.87, "(C) 八卦台地：南北狹長，南端緊鄰濁水溪"],
+  林口台地: [121.35, 25.07, "(A) 林口台地：臺灣北部，頂面平坦"], 竹東丘陵: [121.08, 24.72, "(B) 竹東丘陵：新竹，低緩起伏"],
+  埔里盆地: [120.965, 23.968, "(D) 埔里盆地：南投中部，四周環山"] };
+let started = false;
+async function initMap() {
+  if (started) return;
+  started = true;
+  const [Map, SceneView, Graphic, GraphicsLayer, WebTileLayer, TileLayer, Basemap, Polyline, distance, Point] = await $arcgis.import([
+    "@arcgis/core/Map", "@arcgis/core/views/SceneView", "@arcgis/core/Graphic", "@arcgis/core/layers/GraphicsLayer",
+    "@arcgis/core/layers/WebTileLayer", "@arcgis/core/layers/TileLayer", "@arcgis/core/Basemap",
+    "@arcgis/core/geometry/Polyline", "@arcgis/core/geometry/operators/geodeticDistanceOperator", "@arcgis/core/geometry/Point"]);
+  await distance.load();
+  const tile = id => new WebTileLayer({ urlTemplate: `https://wmts.nlsc.gov.tw/wmts/${id}/default/GoogleMapsCompatible/{level}/{row}/{col}`, copyright: "內政部國土測繪中心" });
+  const BASES = [["正射影像", () => new Basemap({ baseLayers: [tile("PHOTO2")], referenceLayers: [tile("EMAP2")] })],
+    ["地形陰影", () => new Basemap({ baseLayers: [new TileLayer({ url: "https://services.arcgisonline.com/arcgis/rest/services/Elevation/World_Hillshade/MapServer" })], referenceLayers: [tile("EMAP2")] })]];
+  let base = 0, current = "甲";
+  const marks = new GraphicsLayer({ elevationInfo: { mode: "relative-to-ground" } });
+  const map = new Map({ basemap: BASES[0][1](), ground: "world-elevation", layers: [marks] });
+  const camera = ([lon, lat], km) => ({ position: { longitude: lon, latitude: lat - km * .0085, z: km * 750 }, tilt: 52, heading: 0 });
+  const view = new SceneView({ container: "view", map, popupEnabled: false, qualityProfile: "high", camera: camera(A, 22) });
+  for (const [name, [lon, lat]] of Object.entries(PLACE)) {
+    const color = name === "甲" ? "#c4123c" : "#0b3d91", geometry = { type: "point", longitude: lon, latitude: lat };
+    marks.add(new Graphic({ geometry, symbol: { type: "point-3d", verticalOffset: { screenLength: 42 }, callout: { type: "line", color, size: 1.5 },
+      symbolLayers: [{ type: "text", text: name === "甲" ? "甲" : name, size: name === "甲" ? 18 : 14, material: { color }, halo: { color: "white", size: 2 }, font: { weight: "bold", family: "sans-serif" } }] } }));
+  }
+  const pt = ([lon, lat]) => new Point({ longitude: lon, latitude: lat });
+  const km = p => distance.execute(pt(A), pt(p), { unit: "kilometers" });
+  const elevation = map.ground.layers;
+  async function profile(name) {
+    const [lon, lat] = PLACE[name];
+    const line = new Polyline({ spatialReference: { wkid: 4326 }, paths: [Array.from({ length: 81 }, (_, i) => [lon - .08 + i * .002, lat])] });
+    $("#chart").innerHTML = `<text x="360" y="115" text-anchor="middle" font-size="16">讀取高程中…</text>`;
+    await map.ground.load();
+    const res = await elevation.getItemAt(0).queryElevation(line, { demResolution: 30 });
+    if (current !== name) return;
+    const z = res.geometry.paths[0].map(p => Math.max(0, p[2])), top = 1400;
+    const X = i => 50 + i * 8, Y = v => 190 - Math.min(v, top) / top * 170;
+    $("#chart").innerHTML = [0, 500, 1000].map(v => `<line x1="50" x2="690" y1="${Y(v)}" y2="${Y(v)}" stroke="#d5dbe4"/><text x="44" y="${Y(v) + 5}" font-size="14" text-anchor="end">${v}</text>`).join("") +
+      `<polygon points="50,190 ${z.map((v, i) => `${X(i)},${Y(v).toFixed(1)}`).join(" ")} 690,190" fill="#d9c7a5" stroke="#8a5a2b" stroke-width="2"/>
+       <text x="370" y="218" font-size="14" text-anchor="middle" fill="#5a6475">${name === "甲" ? "甲點" : name}東西向剖面，約 16 公里（高度：公尺，各地同一比例）</text>`;
+  }
+  async function show(name) {
+    current = name;
+    const p = PLACE[name];
+    document.querySelectorAll("#places calcite-button").forEach(b => b.appearance = b.dataset.v === name ? "solid" : "outline");
+    $("#info").innerHTML = `<b>${p[2]}</b>` + (name === "甲" ? "" : `<br>距甲點約 ${Math.round(km(p))} 公里`);
+    view.when(() => view.goTo(camera(p, 22), { duration: 2500 }).catch(() => {}));
+    profile(name).catch(() => { $("#chart").innerHTML = `<text x="360" y="115" text-anchor="middle" font-size="16">高程讀取失敗，請再點一次按鈕</text>`; });
+  }
+  const button = (box, v, text, fn) => { const b = document.createElement("calcite-button"); b.textContent = text; b.dataset.v = v; b.onclick = fn; $(box).append(b); return b; };
+  Object.keys(PLACE).forEach(n => button("#places", n, n === "甲" ? "甲點" : n, () => show(n)));
+  const paint = () => document.querySelectorAll("#bases calcite-button").forEach(b => b.appearance = +b.dataset.v === base ? "solid" : "outline");
+  BASES.forEach((b, i) => button("#bases", i, b[0], () => { base = i; map.basemap = b[1](); paint(); }));
+  paint(); show("甲");
+}
+const tab = $('calcite-tab-title[data-tab="land"]');
+tab.addEventListener("calciteTabsActivate", initMap);
+tab.addEventListener("click", () => setTimeout(initMap, 100));
+</script>
+</body>
+</html>
