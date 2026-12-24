@@ -1,0 +1,290 @@
+<!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題、原圖與答案：大學入學考試中心；地形圖：美國地質調查所 USGS；衛星影像與地形高程：Esri 與其資料提供者），權利屬原權利人，不在上述範圍。
+-->
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>113 分科地理第 29–30 題 佛羅里達天坑｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script src="../114-09-10/config.js"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa>.figs{position:sticky;top:8px}
+  figure{margin:0 0 6px}
+  .zoom{width:100%;height:auto;display:block;margin:0 auto;cursor:zoom-in;border-radius:6px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .opts.one{grid-template-columns:1fr}
+  #chart,#dam{width:100%;height:auto;display:block}
+  .opts.three{grid-template-columns:repeat(3,1fr)}
+  .opts.three button.opt{text-align:center}
+  button.opt{font:inherit;padding:8px 12px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left;line-height:1.5}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  label.fill{display:block;font-size:.95rem;margin-top:6px}
+  label.fill input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #b9c3d1;border-radius:8px}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .answer{border:1.5px solid #1b7f3b;background:#f1faf3;border-radius:8px;padding:8px 14px;margin:8px 0}
+  .answer p{margin:4px 0}
+  .mine{color:#5a6475;font-size:.92rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+  .lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+  .map{display:block;width:100%;max-width:min(100%,72vh);margin:0 auto;aspect-ratio:1;background:#e4e7ec;border-radius:8px;cursor:crosshair;touch-action:manipulation}
+  .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .ctl input[type=range]{flex:1;min-width:140px}
+  .result{border-radius:8px;padding:8px 12px;background:#f2f5fa;margin:8px 0}
+  .result.ok{background:#dff3e4}
+  .result.no{background:#fbe3e0}
+  .legend{font-size:.85rem;color:#3d4657;display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;justify-content:center}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1400px,220vw);max-width:none;cursor:zoom-out;background:#fff}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  #view,#map{height:min(72vh,600px);min-height:420px;border-radius:8px;overflow:hidden;background:#dfe5ee}
+  .legend i{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .nums div{background:#f2f5fa;border-radius:8px;text-align:center;padding:4px}
+  .nums b{display:block;font-size:2rem;line-height:1.25;color:#123f70}
+  .nums span{font-size:.82rem}
+  tr.on td{background:#dcebfb;font-weight:bold}
+  #summary{font-size:.9rem;margin-top:8px}
+  #view,#map{height:min(64vh,520px);min-height:360px}
+  .stage{position:relative;width:min(100%,460px);aspect-ratio:1;margin:8px auto;overflow:hidden}
+  .turn{position:absolute;left:18%;top:0;width:64%;height:100%;transition:transform 1s}
+  .turn img{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .north{position:absolute;left:-12%;top:50%;transform:translateY(-50%);background:#c4123c;color:#fff;border-radius:6px;padding:2px 8px;font-weight:bold;white-space:nowrap}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two,.lab{grid-template-columns:minmax(0,1fr)}
+    .qa>.figs{position:static}
+    .card{padding:14px}
+    #view,#map{height:56vh;min-height:320px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+  }
+  .q{border-top:1px solid #e1e6ee;margin-top:12px;padding-top:4px}
+  #prof{width:100%;height:auto;display:block}
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>113 學年度　第 29–30 題（題組）</h2>
+    <p>某地區每年平均至少會有數十個「天坑」形成，成因是地下岩洞的洞頂坍塌，造成地表陷落。地下岩洞坍塌的原因，除地質條件外，也受到人為干擾的影響，如天坑容易形成在儲水池、地下管線破裂處附近。圖 7 為該地區的等高線地形圖。請問：</p>
+    <div class="qa">
+      <div class="figs"><figure><img class="zoom" src="img/official-113-fig7.png" alt="圖 7：標有 81.58°W、27.88°N 的等高線地形圖，甲處為圓形凹地，附 200 公尺比例尺"><figcaption class="src">圖 7（大考中心原圖），引自 113 學年度分科測驗地理考科試卷。點圖可放大。</figcaption></figure></div>
+      <div>
+        <div class="q"><p><b>29.</b> 圖 7 中甲處的天坑，其「頂部」直徑的長度大約為多少公尺？</p><div class="opts half" data-q="29" data-answer="D"><button class="opt" data-v="A">(A) 50</button><button class="opt" data-v="B">(B) 100</button><button class="opt" data-v="C">(C) 150</button><button class="opt" data-v="D">(D) 200</button></div></div>
+        <div class="q"><p><b>30.</b> 題文中所述的天坑災害，最主要是受下列哪項地形作用所造成？</p><div class="opts half" data-q="30" data-answer="B"><button class="opt" data-v="A">(A) 冰河作用</button><button class="opt" data-v="B">(B) 岩溶作用</button><button class="opt" data-v="C">(C) 火山作用</button><button class="opt" data-v="D">(D) 風成作用</button></div></div>
+        <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+    </div>
+  </div>
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group">
+        <calcite-tab-title selected data-tab="expl">解析</calcite-tab-title>
+        <calcite-tab-title data-tab="measure">自己量直徑</calcite-tab-title>
+        <calcite-tab-title data-tab="view3d">3D 與剖面</calcite-tab-title>
+      </calcite-tab-nav>
+      <calcite-tab selected>
+        <h2>第 29 題：(D) 200 公尺</h2>
+        <p>「頂部」是凹地最外圈開始往下陷的地方，不是中間的水面。把甲處最外圈等高線的寬度和圖上 200 公尺比例尺相比，兩者差不多長。</p>
+        <p class="concept">只量中間的湖面約只有 100 公尺，容易誤選 (B)。</p>
+        <h2>第 30 題：(B) 岩溶作用</h2>
+        <p>石灰岩等可溶性岩層被地下水溶蝕出岩洞，洞頂撐不住就塌陷成天坑（滲穴）。</p>
+        <p class="concept"><b>這是哪裡？</b>依圖上經緯度，是美國佛羅里達州中部；對照美國地質調查所地形圖，甲處應是 Lake Lorraine（互動國際判讀，題目未指明）。</p>
+        <p><calcite-button data-go="measure" scale="l">到地圖上量量看 →</calcite-button></p>
+      </calcite-tab>
+      <calcite-tab>
+        <h2>在甲處兩側各點一下</h2>
+        <div class="btns" id="bases"></div>
+        <p class="result" id="dist" aria-live="polite">請點凹地最外圈的一側，再點正對面的另一側。</p>
+        <div id="map"></div>
+        <p class="src">地形圖為美國地質調查所（USGS）版本，等高線單位是英尺。</p>
+      </calcite-tab>
+      <calcite-tab>
+        <h2>從側面看，凹下去多少？</h2>
+        <div class="ctrl">地形誇大<input type="range" id="ex" min="1" max="6" step="1" value="3"><output id="exv">3 倍</output></div>
+        <div id="view"></div>
+        <svg id="prof" viewBox="0 0 700 230" role="img" aria-label="由西向東穿過天坑的地形剖面"></svg>
+        <p class="result" id="profnote" aria-live="polite">剖面讀取中…</p>
+      </calcite-tab>
+    </calcite-tabs>
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid"><div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題與圖 7</small>大考中心 113 學年度分科測驗地理考科試卷與答案</span></div><div style="--c:#8a5a2b"><calcite-icon icon="map"></calcite-icon><span><small>地形圖</small>U.S. Geological Survey（USGS The National Map）</span></div><div style="--c:#1d5fa7"><calcite-icon icon="satellite-3"></calcite-icon><span><small>衛星影像</small>Esri World Imagery</span></div><div style="--c:#1b7f3b"><calcite-icon icon="altitude"></calcite-icon><span><small>地形高程</small>Esri World Elevation</span></div></div>
+      <div class="box limit" style="margin-top:10px"><h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3><p>量測結果依你點的位置而定；剖面高程由全球地形資料取樣，和實地測量可能有差異。</p></div>
+      <div class="box tool"><h3><calcite-icon icon="code"></calcite-icon>製作工具</h3><p>本頁互動地圖以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作。如有後續開發應用需求，歡迎與互動國際討論。</p></div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題、試卷原圖與答案引自財團法人大學入學考試中心基金會公布之 113 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。地形圖：USGS；衛星影像與地形高程：Esri。解析與互動內容為互動國際自行製作，非大考中心官方解析。
+</footer>
+<dialog id="big"><img alt="放大圖"></dialog>
+<script type="module">
+const $ = s => document.querySelector(s);
+const boxes = [...document.querySelectorAll(".opts[data-q]")];
+boxes.forEach(box => box.onclick = e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  box.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === btn));
+});
+$("#submit").onclick = () => {
+  const picked = boxes.map(b => b.querySelector(".sel")?.dataset.v);
+  if (picked.some(v => !v)) { alert("兩題都選好再看解析。"); return; }
+  boxes.forEach((box, i) => box.querySelectorAll(".opt").forEach(b => {
+    b.disabled = true; b.classList.remove("sel");
+    if (b.dataset.v === box.dataset.answer) b.classList.add("right"); else if (b.dataset.v === picked[i]) b.classList.add("wrong");
+  }));
+  $("#score").textContent = boxes.map((b, i) => `${b.dataset.q} 題${picked[i] === b.dataset.answer ? "答對" : "答錯（正解 " + b.dataset.answer + "）"}`).join("；") + "。";
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+$(".zoom").onclick = e => { $("#big img").src = e.target.src; $("#big").showModal(); };
+$("#big").onclick = () => $("#big").close();
+const onTab = (name, fn) => {
+  const tab = $(`calcite-tab-title[data-tab="${name}"]`);
+  tab.addEventListener("calciteTabsActivate", fn);
+  tab.addEventListener("click", () => setTimeout(fn, 100));
+};
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
+  $(`calcite-tab-title[data-tab="${b.dataset.go}"]`).click();
+  $("calcite-tabs").scrollIntoView({ behavior: "smooth" });
+});
+
+const key = ["localhost", "127.0.0.1"].includes(location.hostname) ? "" : window.ARCGIS_API_KEY; // 金鑰只認正式網址
+const imagery = () => key ? "arcgis/imagery/standard" : "satellite";
+const LAKE = [-81.5785, 27.8863]; // 甲處（Lake Lorraine）中心
+const load = async () => {
+  const m = await $arcgis.import(["@arcgis/core/config", "@arcgis/core/Map", "@arcgis/core/views/MapView", "@arcgis/core/views/SceneView",
+    "@arcgis/core/Graphic", "@arcgis/core/layers/GraphicsLayer", "@arcgis/core/layers/WebTileLayer", "@arcgis/core/Ground", "@arcgis/core/layers/support/TileInfo"]);
+  if (key) m[0].apiKey = key;
+  return m;
+};
+const usgs = (WebTileLayer, TileInfo) => new WebTileLayer({ tileInfo: TileInfo.create({ numLODs: 17 }), // USGS 圖磚最多到第 16 級
+  urlTemplate: "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{level}/{row}/{col}", copyright: "U.S. Geological Survey" });
+const meters = (a, b) => {
+  const r = Math.PI / 180, x = (b[0] - a[0]) * r * Math.cos((a[1] + b[1]) * r / 2), y = (b[1] - a[1]) * r;
+  return Math.hypot(x, y) * 6371000;
+};
+
+let startedMap = false;
+onTab("measure", async () => {
+  if (startedMap) return;
+  startedMap = true;
+  const [, Map, MapView, , Graphic, GraphicsLayer, WebTileLayer, , TileInfo] = await load();
+  const topo = usgs(WebTileLayer, TileInfo), layer = new GraphicsLayer();
+  const map = new Map({ basemap: imagery(), layers: [topo, layer] });
+  const view = new MapView({ container: "map", map, center: LAKE, zoom: 16, popupEnabled: false, constraints: { snapToZoom: false } });
+  let pts = [];
+  view.on("click", e => {
+    if (pts.length === 2) { pts = []; layer.removeAll(); }
+    const p = [e.mapPoint.longitude, e.mapPoint.latitude];
+    pts.push(p);
+    layer.add(new Graphic({ geometry: { type: "point", longitude: p[0], latitude: p[1] }, symbol: { type: "simple-marker", color: "#c4123c", size: 10, outline: { color: "#fff", width: 1.5 } } }));
+    if (pts.length === 1) { $("#dist").textContent = "再點正對面的另一側。"; return; }
+    layer.add(new Graphic({ geometry: { type: "polyline", paths: [pts] }, symbol: { type: "simple-line", color: "#c4123c", width: 3 } }));
+    const d = meters(...pts);
+    $("#dist").innerHTML = `量到約 <b>${Math.round(d / 10) * 10} 公尺</b>。` + (d < 125 ? "這比較像中間湖面的寬度，「頂部」要量最外圈。" : d < 175 ? "還沒量到最外圈，再往外一點。" : d < 260 ? "最接近 (D) 200 公尺。" : "範圍比凹地大，再量一次最外圈。");
+  });
+  const show = name => {
+    topo.visible = name === "地形圖";
+    document.querySelectorAll("#bases calcite-button").forEach(b => b.appearance = b.dataset.v === name ? "solid" : "outline");
+  };
+  for (const name of ["地形圖", "衛星影像"]) {
+    const b = document.createElement("calcite-button"); b.dataset.v = name; b.textContent = name; b.onclick = () => show(name); $("#bases").append(b);
+  }
+  show("地形圖");
+});
+
+let started3d = false;
+onTab("view3d", async () => {
+  if (started3d) return;
+  started3d = true;
+  const [, Map, , SceneView, Graphic, GraphicsLayer, WebTileLayer, Ground, TileInfo] = await load();
+  const A = [-81.5803, LAKE[1]], B = [-81.5767, LAKE[1]];
+  const layer = new GraphicsLayer({ elevationInfo: { mode: "on-the-ground" } });
+  layer.add(new Graphic({ geometry: { type: "polyline", paths: [[A, B]] }, symbol: { type: "simple-line", color: "#c4123c", width: 3 } }));
+  const map = new Map({ basemap: imagery(), ground: "world-elevation", layers: [usgs(WebTileLayer, TileInfo), layer] });
+  const view = new SceneView({ container: "view", map, popupEnabled: false, qualityProfile: "high",
+    camera: { position: { longitude: LAKE[0], latitude: LAKE[1] - .0062, z: 420 }, heading: 0, tilt: 63 } });
+  const [ElevationLayer, BaseElevationLayer] = await $arcgis.import(["@arcgis/core/layers/ElevationLayer", "@arcgis/core/layers/BaseElevationLayer"]);
+  const url = "https://elevation3d.arcgis.com/arcgis/rest/services/WorldElevation3D/Terrain3D/ImageServer";
+  const Exaggerated = BaseElevationLayer.createSubclass({
+    properties: { factor: 3 },
+    load() { this.source = new ElevationLayer({ url }); this.addResolvingPromise(this.source.load()); },
+    async fetchTile(level, row, col, options) {
+      const data = await this.source.fetchTile(level, row, col, options);
+      // 以湖面附近 36 公尺為基準放大高低差
+      data.values = data.values.map(v => 36 + (v - 36) * this.factor);
+      return data;
+    }
+  });
+  const apply = () => { const n = +$("#ex").value; $("#exv").textContent = `${n} 倍`; view.map.ground = new Ground({ layers: [new Exaggerated({ factor: n })] }); };
+  $("#ex").onchange = apply;
+  apply();
+
+  // 剖面：沿西到東取 121 點
+  const src = new ElevationLayer({ url });
+  const path = Array.from({ length: 121 }, (_, i) => [A[0] + (B[0] - A[0]) * i / 120, A[1]]);
+  const res = await src.queryElevation({ type: "multipoint", points: path, spatialReference: { wkid: 4326 } }, { demResolution: "finest-contiguous" });
+  const z = res.geometry.points.map(p => p[2]), lo = Math.min(...z), hi = Math.max(...z), len = meters(A, B);
+  const X = i => 50 + i * 5.2, Y = v => 190 - (v - lo) / (hi - lo || 1) * 150;
+  $("#prof").innerHTML = `<path d="M50 190 ${z.map((v, i) => `L${X(i)} ${Y(v).toFixed(1)}`).join(" ")} L674 190Z" fill="#e6d3b3" stroke="#8a5a2b" stroke-width="2"/>
+    <text x="46" y="${Y(hi) + 4}" font-size="13" text-anchor="end">${Math.round(hi)}</text><text x="46" y="194" font-size="13" text-anchor="end">${Math.round(lo)}</text>
+    <text x="50" y="20" font-size="13">高度（公尺）</text><text x="50" y="214" font-size="13">西</text><text x="674" y="214" font-size="13" text-anchor="end">東</text>
+    <text x="362" y="214" font-size="13" text-anchor="middle">剖面全長約 ${Math.round(len / 10) * 10} 公尺（紅線）</text>`;
+  $("#profnote").textContent = `紅線上最高和最低相差約 ${Math.round(hi - lo)} 公尺；剖面的垂直方向有放大。`;
+});
+</script>
+</body>
+</html>

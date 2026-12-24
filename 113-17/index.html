@@ -151,20 +151,20 @@
         <div class="btns" id="cams"></div>
         <p class="result" id="camnote" aria-live="polite"></p>
         <div id="view"></div>
-        <p class="src">衛星影像不是冬季拍攝，看不到浮冰；建物為 Overture Maps 開放資料，外形經簡化。</p>
+        <p class="src">河面波浪是視覺效果；衛星影像不是冬季拍攝，看不到浮冰；建物為 Overture Maps 開放資料，外形經簡化。</p>
       </calcite-tab>
     </calcite-tabs>
     <div class="card notes">
       <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
       <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
-      <div class="srcgrid"><div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題與圖 6</small>大考中心 113 學年度分科測驗地理考科試卷與答案</span></div><div style="--c:#1d5fa7"><calcite-icon icon="satellite-3"></calcite-icon><span><small>衛星影像與地形</small>Esri World Imagery、World Elevation</span></div><div style="--c:#8a5a2b"><calcite-icon icon="organization"></calcite-icon><span><small>3D 建物</small>Esri Open 3D Buildings（Overture Maps Foundation、OpenStreetMap 貢獻者等）</span></div></div>
+      <div class="srcgrid"><div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題與圖 6</small>大考中心 113 學年度分科測驗地理考科試卷與答案</span></div><div style="--c:#1d5fa7"><calcite-icon icon="satellite-3"></calcite-icon><span><small>衛星影像與地形</small>Esri World Imagery、World Elevation<br>河面範圍：U.S. Census Bureau TIGERweb</span></div><div style="--c:#8a5a2b"><calcite-icon icon="organization"></calcite-icon><span><small>3D 建物</small>Esri Open 3D Buildings（Overture Maps Foundation、OpenStreetMap 貢獻者等）</span></div></div>
       <div class="box limit" style="margin-top:10px"><h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3><p>3D 視角是依照片推估，高度與鏡頭角度和原照片不完全相同。</p></div>
       <div class="box tool"><h3><calcite-icon icon="code"></calcite-icon>製作工具</h3><p>本頁 3D 地圖以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作。如有後續開發應用需求，歡迎與互動國際討論。</p></div>
     </div>
   </div>
 </main>
 <footer class="src">
-  資料來源與聲明：本專區試題、試卷照片與答案引自財團法人大學入學考試中心基金會公布之 113 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。底圖與地形：Esri；3D 建物：Esri Open 3D Buildings（Overture Maps Foundation、© OpenStreetMap 貢獻者等）。解析與互動內容為互動國際自行製作，非大考中心官方解析。
+  資料來源與聲明：本專區試題、試卷照片與答案引自財團法人大學入學考試中心基金會公布之 113 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。底圖與地形：Esri；河面範圍：U.S. Census Bureau TIGERweb；3D 建物：Esri Open 3D Buildings（Overture Maps Foundation、© OpenStreetMap 貢獻者等）。解析與互動內容為互動國際自行製作，非大考中心官方解析。
 </footer>
 <dialog id="big"><img alt="放大圖"></dialog>
 <script type="module">
@@ -235,6 +235,10 @@ onTab("view3d", async () => {
     const a = (heading + 180) * Math.PI / 180, km = 1.25;
     return { position: { longitude: POINT[0] + km * Math.sin(a) / 84.8, latitude: POINT[1] + km * Math.cos(a) / 111, z: 620 }, heading, tilt: 72 };
   };
+  // 河面：美國普查局 TIGERweb 水域多邊形，用 ArcGIS 水面符號呈現波浪
+  const water = new GraphicsLayer({ elevationInfo: { mode: "on-the-ground" }, opacity: .65 }); // 半透明，影像上的橋梁才看得見
+  fetch("data/rivers.json").then(r => r.json()).then(list => list.forEach(rings => water.add(new Graphic({ geometry: { type: "polygon", rings },
+    symbol: { type: "polygon-3d", symbolLayers: [{ type: "water", color: [60, 125, 165], waveStrength: "moderate", waveDirection: 260, waterbodySize: "medium" }] } }))));
   const CAMS = {
     e: ["往東看（從西邊拍）", 90, "和照片一樣：前景是尖尖的岬角公園，高樓在正後方，北側河流在左、南側河流在右。"],
     n: ["往北看", 0, "從南岸看：匯流口的尖端朝向左邊，和照片不同。"],
@@ -242,7 +246,7 @@ onTab("view3d", async () => {
     s: ["往南看", 180, "從北岸看：匯流口的尖端朝向右邊，和照片不同。"]
   };
   const view = new SceneView({ container: "view", popupEnabled: false, qualityProfile: "high", camera: cam(90),
-    map: new Map({ basemap: basemap(), ground: "world-elevation", layers: [buildings, marks] }) });
+    map: new Map({ basemap: basemap(), ground: "world-elevation", layers: [water, buildings, marks] }) });
   for (const [t, p] of [["阿利根尼河（北）", [-80.0085, 40.4462]], ["莫農加希拉河（南）", [-80.0065, 40.4370]], ["俄亥俄河", [-80.0185, 40.4437]]])
     marks.add(new Graphic({ geometry: pt(p), symbol: { type: "point-3d", verticalOffset: { screenLength: 30 },
       callout: { type: "line", color: "#c4123c", size: 1.5 }, symbolLayers: [{ type: "text", text: t, size: 12, material: { color: "#111" }, halo: { color: "white", size: 2 }, font: { weight: "bold", family: "sans-serif" } }] } }));

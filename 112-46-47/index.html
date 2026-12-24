@@ -1,0 +1,334 @@
+<!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題、原圖與答案：大學入學考試中心），權利屬原權利人，不在上述範圍。
+-->
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>112 分科地理第 46–47 題 蚵架與潮間帶｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa>.figs{position:sticky;top:8px}
+  figure{margin:0 0 6px}
+  .zoom{width:100%;height:auto;display:block;margin:0 auto;cursor:zoom-in;border-radius:6px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .opts.one{grid-template-columns:1fr}
+  #chart,#dam{width:100%;height:auto;display:block}
+  .opts.three{grid-template-columns:repeat(3,1fr)}
+  .opts.three button.opt{text-align:center}
+  button.opt{font:inherit;padding:8px 12px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left;line-height:1.5}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  label.fill{display:block;font-size:.95rem;margin-top:6px}
+  label.fill input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #b9c3d1;border-radius:8px}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .answer{border:1.5px solid #1b7f3b;background:#f1faf3;border-radius:8px;padding:8px 14px;margin:8px 0}
+  .answer p{margin:4px 0}
+  .mine{color:#5a6475;font-size:.92rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+  .lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+  .map{display:block;width:100%;max-width:min(100%,72vh);margin:0 auto;aspect-ratio:1;background:#e4e7ec;border-radius:8px;cursor:crosshair;touch-action:manipulation}
+  .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .ctl input[type=range]{flex:1;min-width:140px}
+  .result{border-radius:8px;padding:8px 12px;background:#f2f5fa;margin:8px 0}
+  .result.ok{background:#dff3e4}
+  .result.no{background:#fbe3e0}
+  .legend{font-size:.85rem;color:#3d4657;display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;justify-content:center}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1400px,220vw);max-width:none;cursor:zoom-out;background:#fff}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  #view,#map{height:min(72vh,600px);min-height:420px;border-radius:8px;overflow:hidden;background:#dfe5ee}
+  .legend i{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .nums div{background:#f2f5fa;border-radius:8px;text-align:center;padding:4px}
+  .nums b{display:block;font-size:2rem;line-height:1.25;color:#123f70}
+  .nums span{font-size:.82rem}
+  tr.on td{background:#dcebfb;font-weight:bold}
+  #summary{font-size:.9rem;margin-top:8px}
+  #view,#map{height:min(64vh,520px);min-height:360px}
+  .stage{position:relative;width:min(100%,460px);aspect-ratio:1;margin:8px auto;overflow:hidden}
+  .turn{position:absolute;left:18%;top:0;width:64%;height:100%;transition:transform 1s}
+  .turn img{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .north{position:absolute;left:-12%;top:50%;transform:translateY(-50%);background:#c4123c;color:#fff;border-radius:6px;padding:2px 8px;font-weight:bold;white-space:nowrap}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two,.lab{grid-template-columns:minmax(0,1fr)}
+    .qa>.figs{position:static}
+    .card{padding:14px}
+    #view,#map{height:56vh;min-height:320px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+  }
+  .q{border-top:1px solid #e1e6ee;margin-top:12px;padding-top:4px}
+  #prof{width:100%;height:auto;display:block}
+  .years{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+  .years canvas{width:100%;height:auto;display:block;border:2px solid #333;background:#f6ecd6}
+  @media (max-width:760px){.years{grid-template-columns:1fr}}
+  label.fill select{font:inherit;padding:6px 8px;border:1.5px solid #b9c3d1;border-radius:8px}
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>112 學年度　第 46–47 題（題組）</h2>
+    <p>「靠山吃山、靠海吃海」是臺灣常見的人地互動關係連結。臺灣西部海岸受到河流帶來的沉積物堆積，擁有廣大的潮間帶，浮游生物豐富，長期以養殖產業維生。某地的蚵仔養殖在潮間帶的範圍內，將一根根的竹竿插入潮埔裡，再將蚵條綁在樁上。當漲潮時，蚵仔就會濾食海水中的浮游生物而生長。圖 11 為 2015 年與 2021 年該地海岸地區的等高線地形圖，表 2 為該地的潮位資料。請問：</p>
+    <div class="qa">
+      <div class="figs">
+        <figure><img class="zoom" src="img/official-112-fig11.png" alt="圖 11：2015 與 2021 年海岸等高線圖與蚵架分布"><figcaption class="src">圖 11（大考中心原圖），引自 112 學年度分科測驗地理考科試卷。點圖可放大。</figcaption></figure>
+        <table><caption>表 2</caption><tr><th>平均高潮位</th><th>平均潮位</th><th>平均低潮位</th></tr><tr><td>+1.5m</td><td>+0.5m</td><td>−0.5m</td></tr></table>
+      </div>
+      <div>
+        <div class="q"><p><b>46.</b> 描繪 2021 年「潮間帶」的範圍。（3 分）<span class="src">本頁改成選出上下界的等高線。</span></p>
+          <label class="fill">從 <select id="lo"><option value="">請選</option><option>-1.5</option><option>-1.0</option><option>-0.5</option><option>0</option><option>+0.5</option><option>+1.0</option><option>+1.5</option><option>+2.0</option><option>+2.5</option></select> m 等高線，到 <select id="hi"><option value="">請選</option><option>-1.5</option><option>-1.0</option><option>-0.5</option><option>0</option><option>+0.5</option><option>+1.0</option><option>+1.5</option><option>+2.0</option><option>+2.5</option></select> m 等高線</label></div>
+        <div class="q"><p><b>47.</b> 根據 2015 年與 2021 年的蚵架分布與等高線的型態，可判斷潮間帶範圍發生變化，勾選變化趨勢，並限用 30 字以內說明原因。（3 分）</p>
+          <div class="opts" data-q="47" data-answer="減少"><button class="opt" data-v="增加">增加</button><button class="opt" data-v="減少">減少</button><button class="opt" data-v="位移">位移</button></div>
+          <label class="fill">原因<input type="text" id="why" maxlength="30" autocomplete="off"></label></div>
+        <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+    </div>
+  </div>
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group">
+        <calcite-tab-title selected data-tab="expl">解析</calcite-tab-title>
+        <calcite-tab-title data-tab="tide">漲潮退潮</calcite-tab-title>
+        <calcite-tab-title data-tab="view3d">3D 潮埔</calcite-tab-title>
+      </calcite-tab-nav>
+      <calcite-tab selected>
+        <h2>第 46 題：−0.5 m 到 +1.5 m 之間</h2>
+        <p>潮間帶是高潮時淹沒、低潮時露出的地帶。表 2 的平均低潮位是 −0.5 m、平均高潮位是 +1.5 m，兩條等高線之間就是潮間帶。</p>
+        <h2>第 47 題：減少</h2>
+        <p class="answer">參考答案：因河流沉積物減少，海岸侵蝕造成潮間帶範圍減少。</p>
+        <p class="mine" id="mine"></p>
+        <p>2021 年的 −0.5 m 等高線比 2015 年更靠向陸地（右下方），+1.5 m 等高線幾乎沒動，所以兩線之間變窄，蚵架也從 16 座減為 10 座。</p>
+        <p class="concept">評分原則（摘要）：勾選「減少」且原因正確得滿分；只答對其中一項得部分分數。</p>
+        <p><calcite-button data-go="tide" scale="l">拉潮位看看 →</calcite-button></p>
+      </calcite-tab>
+      <calcite-tab>
+        <h2>拉動潮位，看哪裡被淹沒</h2>
+        <div class="ctrl">潮位<input type="range" id="tide" min="-1.5" max="2" step="0.1" value="-0.5"><output id="tidev"></output></div>
+        <div class="btns"><calcite-button data-t="-0.5">低潮 −0.5</calcite-button><calcite-button data-t="0.5">平均 +0.5</calcite-button><calcite-button data-t="1.5">高潮 +1.5</calcite-button><calcite-button id="zone" appearance="outline">標出潮間帶</calcite-button></div>
+        <div class="years"><div><b>2015 年</b><canvas id="c2015" width="507" height="507" role="img" aria-label="2015 年淹水範圍"></canvas><p id="n2015"></p></div>
+        <div><b>2021 年</b><canvas id="c2021" width="507" height="507" role="img" aria-label="2021 年淹水範圍"></canvas><p id="n2021"></p></div></div>
+        <p class="src">地形依考卷圖 11 的等高線描繪後內插，為教學示意；面積是約略值。</p>
+      </calcite-tab>
+      <calcite-tab>
+        <h2>潮水漲到哪裡</h2>
+        <div class="btns"><calcite-button data-y="2015">2015 年</calcite-button><calcite-button data-y="2021">2021 年</calcite-button></div>
+        <div class="ctrl">潮位<input type="range" id="tide3" min="-1.5" max="2" step="0.1" value="0.5"><output id="tide3v"></output></div>
+        <div id="view"></div>
+        <p class="src">藍色波浪是目前潮位的海面（從西北方拍向陸地）。以 ArcGIS 3D 場景呈現，高度放大 12 倍。地形為依考卷圖描繪的示意地形，不是實測資料，也不代表特定地點。</p>
+      </calcite-tab>
+    </calcite-tabs>
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid"><div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題、圖 11 與表 2</small>大考中心 112 學年度分科測驗地理考科試卷與評分原則</span></div><div style="--c:#8a5a2b"><calcite-icon icon="altitude"></calcite-icon><span><small>示意地形</small>互動國際依圖 11 描繪內插</span></div></div>
+      <div class="box limit" style="margin-top:10px"><h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3><p>題目未指明地點。淹水範圍只比較高程與潮位，沒有考慮海流、波浪。</p></div>
+      <div class="box tool"><h3><calcite-icon icon="code"></calcite-icon>製作工具</h3><p>本頁 3D 場景以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作。如有後續開發應用需求，歡迎與互動國際討論。</p></div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題、試卷原圖與答案引自財團法人大學入學考試中心基金會公布之 112 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。解析、示意地形與互動內容為互動國際自行製作，非大考中心官方解析。
+</footer>
+<dialog id="big"><img alt="放大圖"></dialog>
+<script type="module">
+const DATA = {"lines":{"2015":{"-2.5":[[55,115],[50,200],[40,285],[15,315]],"-2.0":[[140,115],[133,220],[122,330],[100,420],[60,465],[15,500]],"-1.5":[[232,115],[222,250],[213,370],[185,460],[150,520],[110,600],[15,675]],"-1.0":[[465,15],[380,75],[330,140],[295,250],[290,360],[297,470],[270,570],[230,660],[190,720],[100,790],[40,820],[15,822]],"-0.5":[[535,15],[500,70],[440,140],[385,240],[370,300],[362,420],[340,520],[310,620],[270,700],[220,780],[150,880],[80,955],[15,988]],"0":[[1012,175],[960,150],[850,120],[720,98],[620,100],[540,130],[480,200],[440,260],[425,330],[410,440],[385,530],[350,620],[325,720],[320,800],[310,860],[280,940],[260,985],[258,1012]],"+0.5":[[1012,257],[930,255],[840,258],[770,290],[715,360],[695,450],[675,530],[640,590],[570,645],[480,680],[420,730],[370,800],[340,880],[320,960],[305,1012]],"+1.0":[[1012,292],[950,310],[910,360],[880,430],[850,510],[820,585],[760,650],[690,700],[620,740],[530,780],[470,830],[430,880],[410,950],[405,1012]],"+1.5":[[1012,568],[940,590],[890,625],[865,680],[840,725],[780,765],[690,800],[620,840],[560,890],[525,940],[510,1012]],"+2.0":[[1012,657],[970,660],[920,690],[880,740],[850,800],[800,850],[720,905],[660,930],[620,970],[605,1012]],"+2.5":[[1012,742],[960,755],[920,790],[895,840],[880,890],[830,940],[780,1012]]},"2021":{"-2.5":[[55,115],[50,200],[40,285],[15,315]],"-2.0":[[140,115],[133,220],[122,330],[100,420],[60,465],[15,500]],"-1.5":[[232,115],[222,250],[213,370],[185,460],[150,520],[110,600],[15,675]],"-1.0a":[[810,15],[860,35],[960,55],[1012,58]],"-1.0":[[470,15],[390,75],[335,150],[305,240],[295,330],[300,440],[295,500],[270,590],[230,680],[170,740],[90,800],[40,822],[20,822]],"-0.5":[[1012,155],[960,130],[890,128],[820,150],[720,175],[560,190],[470,230],[400,280],[370,340],[357,420],[352,520],[310,620],[260,700],[210,800],[150,910],[85,975]],"0":[[1012,213],[920,205],[780,215],[660,240],[600,275],[560,340],[520,420],[480,490],[420,550],[360,620],[330,700],[325,800],[320,880],[310,1012]],"+0.5":[[1012,245],[920,255],[830,290],[760,350],[710,430],[690,520],[660,610],[620,660],[530,720],[430,770],[370,830],[345,900],[335,1012]],"+1.0":[[1012,295],[940,330],[900,400],[870,490],[830,575],[770,640],[690,710],[600,750],[500,790],[430,860],[405,940],[400,1012]],"+1.5":[[1012,570],[930,595],[890,640],[860,710],[830,745],[750,775],[660,815],[580,880],[530,950],[515,1012]],"+2.0":[[1012,657],[960,665],[910,700],[870,760],[830,830],[760,880],[690,915],[640,965],[615,1012]],"+2.5":[[1012,742],[950,758],[910,800],[890,860],[870,900],[820,945],[780,1012]]}},"racks":{"2015":[[580,180],[725,180],[870,180],[515,250],[648,250],[765,250],[497,338],[625,338],[768,338],[480,430],[610,430],[750,430],[470,515],[593,515],[720,535],[420,595]],"2021":[[655,252],[772,252],[632,338],[773,338],[615,430],[758,430],[478,518],[600,518],[728,533],[428,598]]}};
+const $ = s => document.querySelector(s);
+const box = $(".opts");
+let chosen;
+box.onclick = e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  chosen = btn.dataset.v;
+  box.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === btn));
+};
+$("#submit").onclick = () => {
+  const lo = $("#lo").value, hi = $("#hi").value;
+  if (!lo || !hi || !chosen) { alert("第 46 題選上下界、第 47 題勾選趨勢後再看解析。"); return; }
+  box.querySelectorAll(".opt").forEach(b => {
+    b.disabled = true; b.classList.remove("sel");
+    if (b.dataset.v === "減少") b.classList.add("right"); else if (b.dataset.v === chosen) b.classList.add("wrong");
+  });
+  $("#lo").disabled = $("#hi").disabled = $("#why").disabled = true;
+  const ok = lo === "-0.5" && hi === "+1.5";
+  $("#score").textContent = `46 題${ok ? "答對" : "答錯（正解 −0.5 到 +1.5）"}；47 題趨勢${chosen === "減少" ? "答對" : "答錯（正解：減少）"}，原因請對照參考答案。`;
+  $("#mine").textContent = "你寫的原因：" + ($("#why").value || "（沒有填）");
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+$(".zoom").onclick = e => { $("#big img").src = e.target.src; $("#big").showModal(); };
+$("#big").onclick = () => $("#big").close();
+const onTab = (name, fn) => {
+  const tab = $(`calcite-tab-title[data-tab="${name}"]`);
+  tab.addEventListener("calciteTabsActivate", fn);
+  tab.addEventListener("click", () => setTimeout(fn, 100));
+};
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
+  $(`calcite-tab-title[data-tab="${b.dataset.go}"]`).click();
+  $("calcite-tabs").scrollIntoView({ behavior: "smooth" });
+});
+
+// ── 由等高線內插出高程格網（原圖 1014 單位見方，約 199 公尺）──
+const N = 169, SIZE = 199, grids = {};
+function segDist(px, py, pts) {
+  let best = 1e18;
+  for (let i = 1; i < pts.length; i++) {
+    const [ax, ay] = pts[i - 1], dx = pts[i][0] - ax, dy = pts[i][1] - ay;
+    const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy || 1)));
+    best = Math.min(best, (px - ax - t * dx) ** 2 + (py - ay - t * dy) ** 2);
+  }
+  return Math.sqrt(best);
+}
+function grid(year) {
+  if (grids[year]) return grids[year];
+  const lines = Object.entries(DATA.lines[year]).map(([k, p]) => [parseFloat(k), p]);
+  const g = new Float32Array(N * N);
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const x = (c + .5) * 1014 / N, y = (r + .5) * 1014 / N;
+    const d = lines.map(([z, p]) => [segDist(x, y, p), z]).sort((a, b) => a[0] - b[0]);
+    const [d1, z1] = d[0], other = d.find(e => e[1] !== z1);
+    g[r * N + c] = (z1 / (d1 + .5) + other[1] / (other[0] + .5)) / (1 / (d1 + .5) + 1 / (other[0] + .5));
+  }
+  return grids[year] = g;
+}
+const inZone = z => z >= -.5 && z <= 1.5;
+let showZone = false;
+function paint(canvas, year, tide, forDrape) {
+  const g = grid(year), ctx = canvas.getContext("2d"), W = canvas.width, k = W / 1014, cell = W / N;
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const z = g[r * N + c];
+    ctx.fillStyle = tide !== null && z < tide ? "#5aa9e6" : z < -.5 ? "#c9b48a" : z > 1.5 ? "#a9c28a" : "#e8d3a4";
+    ctx.fillRect(c * cell, r * cell, cell + 1, cell + 1);
+    if (showZone && !forDrape && inZone(z) && (r + c) % 8 < 2) { ctx.fillStyle = "#c4123c"; ctx.fillRect(c * cell, r * cell, cell + 1, cell + 1); }
+  }
+  ctx.lineWidth = 1.5; ctx.strokeStyle = "#6b5a3a"; ctx.font = `bold ${W / 36}px sans-serif`; ctx.fillStyle = "#222";
+  for (const [name, p] of Object.entries(DATA.lines[year])) {
+    ctx.beginPath(); p.forEach(([x, y], i) => i ? ctx.lineTo(x * k, y * k) : ctx.moveTo(x * k, y * k)); ctx.stroke();
+    const mid = p[Math.floor(p.length / 2)];
+    ctx.fillStyle = "#222"; ctx.fillText(name.replace("a", ""), mid[0] * k - 8, mid[1] * k);
+  }
+  ctx.fillStyle = "#111"; ctx.font = `bold ${W / 20}px sans-serif`;
+  for (const [x, y] of DATA.racks[year]) ctx.fillText("#", x * k - 6, y * k + 8);
+}
+const zAt = (year, [x, y]) => grid(year)[Math.floor(y * N / 1014) * N + Math.floor(x * N / 1014)];
+const sign = v => (v > 0 ? "+" : "") + (+v).toFixed(1);
+function draw() {
+  const tide = +$("#tide").value;
+  $("#tidev").textContent = sign(tide) + " m";
+  for (const y of ["2015", "2021"]) {
+    paint($("#c" + y), y, tide);
+    const wet = DATA.racks[y].filter(p => zAt(y, p) < tide).length;
+    const area = grid(y).reduce((n, z) => n + inZone(z), 0) * (SIZE / N) ** 2;
+    $("#n" + y).textContent = `蚵架泡在水中 ${wet}／${DATA.racks[y].length}；潮間帶約 ${(Math.round(area / 100) * 100).toLocaleString()} 平方公尺`;
+  }
+}
+$("#tide").oninput = draw;
+document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { $("#tide").value = b.dataset.t; draw(); });
+$("#zone").onclick = () => { showZone = !showZone; $("#zone").appearance = showZone ? "solid" : "outline"; draw(); };
+onTab("tide", draw);
+
+// ── 3D：以示意地形做高程圖層，貼上等高線，水面隨潮位升降 ──
+const EX = 12;
+let started3d = false;
+onTab("view3d", async () => {
+  if (started3d) return;
+  started3d = true;
+  const [Map, SceneView, Graphic, GraphicsLayer, BaseElevationLayer, MediaLayer, ImageElement, ExtentAndRotationGeoreference, Extent, Ground] = await $arcgis.import([
+    "@arcgis/core/Map", "@arcgis/core/views/SceneView", "@arcgis/core/Graphic", "@arcgis/core/layers/GraphicsLayer", "@arcgis/core/layers/BaseElevationLayer",
+    "@arcgis/core/layers/MediaLayer", "@arcgis/core/layers/support/ImageElement", "@arcgis/core/layers/support/ExtentAndRotationGeoreference",
+    "@arcgis/core/geometry/Extent", "@arcgis/core/Ground"]);
+  const sr = { wkid: 102100 };
+  const Terrain = BaseElevationLayer.createSubclass({
+    properties: { year: "2021" },
+    fetchTile(level, row, col) {
+      const [xmin, ymin, xmax, ymax] = this.getTileBounds(level, row, col), n = 65, g = grid(this.year), values = [];
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+        const x = xmin + (xmax - xmin) * i / (n - 1), y = ymax - (ymax - ymin) * j / (n - 1);
+        const c = Math.max(0, Math.min(N - 1, Math.floor(x / SIZE * N))), r = Math.max(0, Math.min(N - 1, Math.floor((SIZE - y) / SIZE * N)));
+        values.push(g[r * N + c] * EX);
+      }
+      return Promise.resolve({ values, width: n, height: n, noDataValue: -9999 });
+    }
+  });
+  const extent = new Extent({ xmin: 0, ymin: 0, xmax: SIZE, ymax: SIZE, spatialReference: sr });
+  const water = new GraphicsLayer({ elevationInfo: { mode: "absolute-height" }, opacity: .8 }); // 半透明，才看得到水下的地形與蚵架
+  const drape = year => {
+    const c = document.createElement("canvas"); c.width = c.height = 1014;
+    const keep = showZone; showZone = false; paint(c, year, null, true); showZone = keep;
+    return new MediaLayer({ source: [new ImageElement({ image: c, georeference: new ExtentAndRotationGeoreference({ extent }) })], spatialReference: sr });
+  };
+  const map = new Map({ ground: new Ground({ layers: [] }) });
+  const view = new SceneView({ container: "view", map, viewingMode: "local", clippingArea: extent, spatialReference: sr, popupEnabled: false,
+    environment: { atmosphereEnabled: false, starsEnabled: false, background: { type: "color", color: [222, 233, 244] } },
+    camera: { position: { x: -60, y: -60, z: 150, spatialReference: sr }, heading: 45, tilt: 64 } });
+  let year = "2021";
+  const level = () => {
+    const t = +$("#tide3").value;
+    $("#tide3v").textContent = sign(t) + " m";
+    water.removeAll();
+    water.add(new Graphic({ geometry: { type: "polygon", hasZ: true, rings: [[[0, 0, t * EX], [0, SIZE, t * EX], [SIZE, SIZE, t * EX], [SIZE, 0, t * EX], [0, 0, t * EX]]], spatialReference: sr },
+      symbol: { type: "polygon-3d", symbolLayers: [{ type: "water", color: [35, 120, 205], waveStrength: "moderate", waveDirection: 135, waterbodySize: "large" }] } }));
+  };
+  const show = y => {
+    year = y;
+    document.querySelectorAll("[data-y]").forEach(b => b.appearance = b.dataset.y === y ? "solid" : "outline");
+    map.ground = new Ground({ layers: [new Terrain({ year: y })] });
+    map.removeAll(); map.addMany([drape(y), water]);
+  };
+  document.querySelectorAll("[data-y]").forEach(b => b.onclick = () => show(b.dataset.y));
+  $("#tide3").oninput = level;
+  show(year); level();
+});
+</script>
+</body>
+</html>
