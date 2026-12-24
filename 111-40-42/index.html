@@ -1,0 +1,261 @@
+<!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題、原圖與答案：大學入學考試中心；地圖與影像：各圖資提供者），權利屬原權利人，不在上述範圍。
+-->
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>111 分科地理第 40–42 題 超商的商品圈｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<script src="../114-09-10/config.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa>.figs{position:sticky;top:8px}
+  figure{margin:0 0 6px}
+  .zoom{width:100%;height:auto;display:block;margin:0 auto;cursor:zoom-in;border-radius:6px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .opts.one{grid-template-columns:1fr}
+  #chart,#dam{width:100%;height:auto;display:block}
+  .opts.three{grid-template-columns:repeat(3,1fr)}
+  .opts.three button.opt{text-align:center}
+  button.opt{font:inherit;padding:8px 12px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left;line-height:1.5}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  label.fill{display:block;font-size:.95rem;margin-top:6px}
+  label.fill input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #b9c3d1;border-radius:8px}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .answer{border:1.5px solid #1b7f3b;background:#f1faf3;border-radius:8px;padding:8px 14px;margin:8px 0}
+  .answer p{margin:4px 0}
+  .mine{color:#5a6475;font-size:.92rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+  .lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+  .map{display:block;width:100%;max-width:min(100%,72vh);margin:0 auto;aspect-ratio:1;background:#e4e7ec;border-radius:8px;cursor:crosshair;touch-action:manipulation}
+  .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .ctl input[type=range]{flex:1;min-width:140px}
+  .result{border-radius:8px;padding:8px 12px;background:#f2f5fa;margin:8px 0}
+  .result.ok{background:#dff3e4}
+  .result.no{background:#fbe3e0}
+  .legend{font-size:.85rem;color:#3d4657;display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;justify-content:center}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1400px,220vw);max-width:none;cursor:zoom-out;background:#fff}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  #view,#map{height:min(72vh,600px);min-height:420px;border-radius:8px;overflow:hidden;background:#dfe5ee}
+  .legend i{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .nums div{background:#f2f5fa;border-radius:8px;text-align:center;padding:4px}
+  .nums b{display:block;font-size:2rem;line-height:1.25;color:#123f70}
+  .nums span{font-size:.82rem}
+  tr.on td{background:#dcebfb;font-weight:bold}
+  #summary{font-size:.9rem;margin-top:8px}
+  #view,#map{height:min(64vh,520px);min-height:360px}
+  .stage{position:relative;width:min(100%,460px);aspect-ratio:1;margin:8px auto;overflow:hidden}
+  .turn{position:absolute;left:18%;top:0;width:64%;height:100%;transition:transform 1s}
+  .turn img{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .north{position:absolute;left:-12%;top:50%;transform:translateY(-50%);background:#c4123c;color:#fff;border-radius:6px;padding:2px 8px;font-weight:bold;white-space:nowrap}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two,.lab{grid-template-columns:minmax(0,1fr)}
+    .qa>.figs{position:static}
+    .card{padding:14px}
+    #view,#map{height:56vh;min-height:320px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+  }
+  .q{border-top:1px solid #e1e6ee;margin-top:12px;padding-top:4px}
+  #prof{width:100%;height:auto;display:block}
+  .years{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+  .years canvas{width:100%;height:auto;display:block;border:2px solid #333;background:#f6ecd6}
+  @media (max-width:760px){.years{grid-template-columns:1fr}}
+  label.fill select{font:inherit;padding:6px 8px;border:1.5px solid #b9c3d1;border-radius:8px}
+  .mapbox{height:460px;width:100%}
+  .table-wrap{overflow-x:auto}
+  .over{position:relative}.over img{display:block;width:100%}.over svg{position:absolute;inset:0;width:100%;height:100%}
+  select,input[type=number]{font:inherit;padding:6px 8px;border:1.5px solid #b9c3d1;border-radius:8px}
+  .note{background:#eef3fb;border-radius:8px;padding:10px 12px}
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>111 學年度　第 40–42 題</h2>
+    <p>某生下載某地區超商登記資料，包含全聯及其他超商。他想從商品圈大小探討將全聯與其他超商歸於同一類別的合理性。該生抽樣調查顧客來店花費的路程時間，換算成實際距離後以 GIS 分析，得到圖 8 及圖 9 的商品圈分布圖。</p><figure><img class="zoom" src="img/fig8-9.png" alt="圖 8、圖 9"><figcaption class="src">圖 8、圖 9（大考中心原圖）。點圖可放大。</figcaption></figure>
+    <div><div>
+        <div class="q"><p><b>40.</b> 該生的研究發問，最可能是地理學中的哪項理論所探討的議題？</p><div class="opts" data-q="40" data-answer="A"><button class="opt" data-v="A">(A) 中地理論</button><button class="opt" data-v="B">(B) 人口移動理論</button><button class="opt" data-v="C">(C) 核心邊陲理論</button><button class="opt" data-v="D">(D) 工業區位理論</button></div></div><div class="q"><p><b>41.</b> 圖 8 及圖 9 的分析結果，最可能是運用 GIS 哪種分析功能？</p><div class="opts" data-q="41" data-answer="C"><button class="opt" data-v="A">(A) 環域分析</button><button class="opt" data-v="B">(B) 疊圖分析</button><button class="opt" data-v="C">(C) 路網分析</button><button class="opt" data-v="D">(D) 視域分析</button></div></div><div class="q"><p><b>42.</b> 第二點結論「圖 9 超商數量不變，但均增加商品種類，將擴大在該地的商品圈範圍」老師認為不合理。根據圖 9 現況，以 30 字內敘述理由。（3 分）</p><label class="fill">根據圖 9<input type="text" id="why" maxlength="30" autocomplete="off"></label></div>
+        <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+    </div>
+  </div>
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group"><calcite-tab-title selected data-tab="expl">解析</calcite-tab-title><calcite-tab-title data-tab="gis">路網分析</calcite-tab-title></calcite-tab-nav>
+      <calcite-tab selected><h2>第 40 題：(A) 中地理論</h2><p>中地理論討論商品圈大小與商品等級：賣的東西種類越多、越高級，顧客願意走越遠。</p>
+  <h2>第 41 題：(C) 路網分析</h2><p>圖上的範圍是不規則多邊形，邊角沿著道路伸出去。環域分析畫出來會是正圓。</p>
+  <h2>第 42 題</h2><p class="answer">根據圖 9，各超商商品圈範圍均已重疊，故商品圈範圍無法再擴大。</p><p class="mine" data-for="why"></p>
+  <p class="concept">評分原則（摘要）：需指出「商品圈已重疊」以及「無法再擴大」。</p>
+  <p><calcite-button data-go="gis" scale="l">自己跑路網分析 →</calcite-button></p></calcite-tab><calcite-tab><h2>沿著路走，能走到哪裡</h2>
+  <div class="btns"><calcite-button data-k="a">3 家全聯</calcite-button><calcite-button data-k="b" appearance="outline">16 家超商</calcite-button><calcite-button id="circle" appearance="outline">對照：環域圓</calcite-button></div>
+  <div class="ctrl">顧客願意走<input type="range" id="d" min="100" max="900" step="50" value="600"><output id="dv"></output></div>
+  <div id="m" class="mapbox"></div><p class="note" id="n"></p>
+  <p class="src">道路與店家位置是虛構的方格街道示意，不是考題圖面的實際地點。彩色線段是從各店沿路走得到的範圍。16 家超商在 300 公尺時已互相重疊；把距離拉大，多出來的大多是和別家重疊的部分，只有最外圍還能增加，各店很難再擴大自己的地盤。</p></calcite-tab>
+    </calcite-tabs>
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid"><div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題、原圖與答案</small>大考中心 111 學年度分科測驗地理考科試卷、答案與評分原則</span></div><div style="--c:#8a5a2b"><calcite-icon icon="road-sign"></calcite-icon><span><small>示意路網</small>互動國際虛構的方格街道與店家位置</span></div></div>
+      <div class="box limit" style="margin-top:10px"><h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3><p>路網與店家為虛構；路程以街廓長度計算。</p></div>
+      <div class="box tool"><h3><calcite-icon icon="code"></calcite-icon>製作工具</h3><p>本頁路網分析以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作。如有後續開發應用需求，歡迎與互動國際討論。</p></div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題、試卷原圖與答案引自財團法人大學入學考試中心基金會公布之 111 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。解析、示意資料與互動內容為互動國際自行製作，非大考中心官方解析。
+</footer>
+<dialog id="big"><img alt="放大圖"></dialog>
+<script type="module">
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+$$(".opts").forEach(box => box.onclick = e => {
+  const b = e.target.closest(".opt");
+  if (!b || b.disabled) return;
+  box.dataset.chosen = b.dataset.v;
+  box.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === b));
+});
+$("#submit").onclick = () => {
+  const boxes = $$(".opts[data-answer]"), sels = $$("[data-answer]:is(select,input)");
+  if (boxes.some(b => !b.dataset.chosen) || sels.some(s => !s.value)) { alert("每一格都作答後再看解析。"); return; }
+  const res = {};
+  const mark = (q, ok) => res[q] = (res[q] ?? true) && ok;
+  boxes.forEach(box => {
+    mark(box.dataset.q, box.dataset.chosen === box.dataset.answer);
+    box.querySelectorAll(".opt").forEach(b => {
+      b.disabled = true; b.classList.remove("sel");
+      if (b.dataset.v === box.dataset.answer) b.classList.add("right"); else if (b.dataset.v === box.dataset.chosen) b.classList.add("wrong");
+    });
+  });
+  sels.forEach(s => {
+    const ok = s.type === "number" ? +s.value >= +s.min && +s.value <= +s.max : s.value === s.dataset.answer;
+    mark(s.dataset.q, ok); s.disabled = true;
+    s.style.borderColor = ok ? "#2b8a3e" : "#c4123c";
+  });
+  $("#score").textContent = Object.entries(res).sort((a, b) => a[0] - b[0]).map(([q, ok]) => `第 ${q} 題${ok ? "答對" : "答錯"}`).join("；") + "。";
+  $$(".mine").forEach(m => { const i = $("#" + m.dataset.for); i.disabled = true; m.textContent = "你寫的：" + (i.value || "（沒有填）"); });
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  document.dispatchEvent(new Event("graded"));
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+$$(".zoom").forEach(z => z.onclick = () => { $("#big img").src = z.src; $("#big").showModal(); });
+$("#big").onclick = () => $("#big").close();
+const onTab = (name, fn) => {
+  let done = false;
+  const run = () => { if (!done) { done = true; fn(); } };
+  const tab = $(`calcite-tab-title[data-tab="${name}"]`);
+  tab.addEventListener("calciteTabsActivate", run);
+  tab.addEventListener("click", () => setTimeout(run, 100));
+};
+$$("[data-go]").forEach(b => b.onclick = () => { $(`calcite-tab-title[data-tab="${b.dataset.go}"]`).click(); $("calcite-tabs").scrollIntoView({ behavior: "smooth" }); });
+const key = ["localhost", "127.0.0.1"].includes(location.hostname) ? "" : window.ARCGIS_API_KEY; // 金鑰只認正式網址
+const imagery = () => key ? "arcgis/imagery/standard" : "satellite"; // 不含註記的影像，地名自行標繁體
+const load = async (...names) => {
+  const [config, ...rest] = await $arcgis.import(["@arcgis/core/config", ...names.map(n => "@arcgis/core/" + n)]);
+  if (key) config.apiKey = key;
+  return rest;
+};
+const pt = ([longitude, latitude]) => ({ type: "point", longitude, latitude });
+const dot = color => ({ type: "simple-marker", color, size: 12, outline: { color: "#fff", width: 1.5 } });
+const label = (text, yoffset = 10, color = "#fff", halo = "#000") => ({ type: "text", text, color, haloColor: halo, haloSize: 1.5, yoffset, font: { family: "sans-serif", size: 12, weight: "bold" } });
+const nlsc = (WebTileLayer, id) => new WebTileLayer({ urlTemplate: `https://wmts.nlsc.gov.tw/wmts/${id}/default/GoogleMapsCompatible/{level}/{row}/{col}`, copyright: "內政部國土測繪中心" });
+const km = (a, b) => { const r = Math.PI / 180, x = Math.sin((b[1] - a[1]) * r / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin((b[0] - a[0]) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
+onTab("gis", async () => {
+  const [Map, MapView, Graphic, GraphicsLayer, Circle] = await load("Map", "views/MapView", "Graphic", "layers/GraphicsLayer", "geometry/Circle");
+  const sr = { wkid: 102100 }, N = 21, STEP = 100; // 21×21 路口，街廓 100 公尺
+  let seed = 5; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const id = (i, j) => j * N + i, xy = k => [(k % N) * STEP, Math.floor(k / N) * STEP];
+  const adj = Array.from({ length: N * N }, () => []), edges = [];
+  const link = (a, b) => { adj[a].push(b); adj[b].push(a); edges.push([a, b]); };
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    if (i < N - 1 && (j % 5 === 0 || rnd() > .18)) link(id(i, j), id(i + 1, j));
+    if (j < N - 1 && (i % 5 === 0 || rnd() > .18)) link(id(i, j), id(i, j + 1));
+  }
+  const S = { a: [[6, 15], [15, 9], [6, 5]].map(p => id(...p)),
+    b: [[3,16],[7,17],[11,16],[15,17],[17,14],[13,13],[9,13],[5,12],[3,9],[7,9],[11,10],[15,10],[13,6],[9,6],[5,5],[11,3]].map(p => id(...p)) };
+  const walk = (s, max) => { const d = new window.Map([[s, 0]]), queue = [s]; for (let h = 0; h < queue.length; h++) for (const v of adj[queue[h]]) if (!d.has(v) && d.get(queue[h]) + STEP <= max) { d.set(v, d.get(queue[h]) + STEP); queue.push(v); } return d; };
+  const COLORS = [[217,72,15],[25,113,194],[47,158,68],[156,54,181],[201,42,42],[12,133,153],[230,119,0],[95,61,196]];
+  const layer = new GraphicsLayer();
+  const view = new MapView({ container: "m", popupEnabled: false, spatialReference: sr, background: { color: "#fff" }, map: new Map({ layers: [layer] }),
+    extent: { xmin: -100, ymin: -100, xmax: 2100, ymax: 2100, spatialReference: sr }, constraints: { snapToZoom: false } });
+  let mode = "a", circle = false;
+  const line = (paths, color, width) => layer.add(new Graphic({ geometry: { type: "polyline", paths, spatialReference: sr }, symbol: { type: "simple-line", color, width } }));
+  const draw = () => {
+    const max = +$("#d").value;
+    $("#dv").textContent = max + " 公尺";
+    $$("[data-k]").forEach(x => x.appearance = x.dataset.k === mode ? "solid" : "outline");
+    $("#circle").appearance = circle ? "solid" : "outline";
+    layer.removeAll();
+    line(edges.map(([a, b]) => [xy(a), xy(b)]), [200, 200, 200], 1);
+    const count = new Array(N * N).fill(0);
+    S[mode].forEach((s, k) => {
+      const d = walk(s, max), c = COLORS[k % COLORS.length];
+      d.forEach((_, v) => count[v]++);
+      const paths = edges.filter(([a, b]) => d.has(a) && d.has(b)).map(([a, b]) => [xy(a), xy(b)]);
+      if (paths.length) line(paths, [...c, .65], 3.5);
+      const [x, y] = xy(s);
+      if (circle) layer.add(new Graphic({ geometry: new Circle({ center: { type: "point", x, y, spatialReference: sr }, radius: max, radiusUnit: "meters" }), symbol: { type: "simple-fill", color: [0, 0, 0, 0], outline: { color: [...c, .9], width: 1.5, style: "dash" } } }));
+      layer.add(new Graphic({ geometry: { type: "point", x, y, spatialReference: sr }, symbol: { ...dot(c), style: mode === "a" ? "cross" : "circle", size: mode === "a" ? 16 : 10 } }));
+    });
+    const covered = count.filter(n => n).length, over = count.filter(n => n > 1).length;
+    $("#n").textContent = `服務到 ${Math.round(covered / (N * N) * 100)}% 的路口；其中 ${covered ? Math.round(over / covered * 100) : 0}% 同時被兩家以上涵蓋。`;
+  };
+  $$("[data-k]").forEach(b => b.onclick = () => { mode = b.dataset.k; $("#d").value = mode === "a" ? 600 : 300; draw(); });
+  $("#circle").onclick = () => { circle = !circle; draw(); };
+  $("#d").oninput = draw;
+  view.when(draw);
+});
+</script>
+</body>
+</html>
