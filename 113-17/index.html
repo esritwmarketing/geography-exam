@@ -1,0 +1,262 @@
+<!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題、照片與答案：大學入學考試中心；底圖、地形與 3D 建物：Esri 與其資料提供者、Overture Maps Foundation、OpenStreetMap 貢獻者），權利屬原權利人，不在上述範圍。
+-->
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>113 分科地理第 17 題 照片拍攝方位｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script src="../114-09-10/config.js"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa>.figs{position:sticky;top:8px}
+  figure{margin:0 0 6px}
+  .zoom{width:100%;height:auto;display:block;margin:0 auto;cursor:zoom-in;border-radius:6px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .opts.one{grid-template-columns:1fr}
+  #chart,#dam{width:100%;height:auto;display:block}
+  .opts.three{grid-template-columns:repeat(3,1fr)}
+  .opts.three button.opt{text-align:center}
+  button.opt{font:inherit;padding:8px 12px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left;line-height:1.5}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  label.fill{display:block;font-size:.95rem;margin-top:6px}
+  label.fill input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #b9c3d1;border-radius:8px}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .answer{border:1.5px solid #1b7f3b;background:#f1faf3;border-radius:8px;padding:8px 14px;margin:8px 0}
+  .answer p{margin:4px 0}
+  .mine{color:#5a6475;font-size:.92rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+  .lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+  .map{display:block;width:100%;max-width:min(100%,72vh);margin:0 auto;aspect-ratio:1;background:#e4e7ec;border-radius:8px;cursor:crosshair;touch-action:manipulation}
+  .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .ctl input[type=range]{flex:1;min-width:140px}
+  .result{border-radius:8px;padding:8px 12px;background:#f2f5fa;margin:8px 0}
+  .result.ok{background:#dff3e4}
+  .result.no{background:#fbe3e0}
+  .legend{font-size:.85rem;color:#3d4657;display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;justify-content:center}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1400px,220vw);max-width:none;cursor:zoom-out;background:#fff}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  #river,#view{height:min(72vh,600px);min-height:420px;border-radius:8px;overflow:hidden;background:#dfe5ee}
+  .legend i{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .nums div{background:#f2f5fa;border-radius:8px;text-align:center;padding:4px}
+  .nums b{display:block;font-size:2rem;line-height:1.25;color:#123f70}
+  .nums span{font-size:.82rem}
+  tr.on td{background:#dcebfb;font-weight:bold}
+  #summary{font-size:.9rem;margin-top:8px}
+  #river,#view{height:min(64vh,520px);min-height:360px}
+  .stage{position:relative;width:min(100%,460px);aspect-ratio:1;margin:8px auto;overflow:hidden}
+  .turn{position:absolute;left:18%;top:0;width:64%;height:100%;transition:transform 1s}
+  .turn img{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .north{position:absolute;left:-12%;top:50%;transform:translateY(-50%);background:#c4123c;color:#fff;border-radius:6px;padding:2px 8px;font-weight:bold;white-space:nowrap}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two,.lab{grid-template-columns:minmax(0,1fr)}
+    .qa>.figs{position:static}
+    .card{padding:14px}
+    #river,#view{height:56vh;min-height:320px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+  }
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>113 學年度　第 17 題</h2>
+    <div class="qa">
+      <div class="figs"><figure><img class="zoom" src="img/official-113-fig6.png" alt="圖 6：冬季兩河匯流處的都市空拍照，前景為三角形的岬角公園，左側河面有浮冰"><figcaption class="src">圖 6（大考中心原圖），引自 113 學年度分科測驗地理考科試卷。點圖可放大。</figcaption></figure></div>
+      <div>
+        <p><b>17.</b> 圖 6 為冬季時北美洲某個位於兩條河流匯集處（40.4°N, 80.0°W）的都市景觀。照片左側河流發源於（41.9°N, 77.9°W），河面上有著浮冰分布，右側河流的源頭則位於（38.5°N, 80.8°W）。該照片拍攝角度，最可能是下列何者？</p>
+        <div class="opts one" data-q="17" data-answer="D"><button class="opt" data-v="A">(A) 從方位角0°往90°拍攝</button><button class="opt" data-v="B">(B) 從方位角0°往180°拍攝</button><button class="opt" data-v="C">(C) 從方位角90°往180°拍攝</button><button class="opt" data-v="D">(D) 從方位角270°往90°拍攝</button></div>
+        <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+      </div>
+    </div>
+  </div>
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group">
+        <calcite-tab-title selected data-tab="expl">解析</calcite-tab-title>
+        <calcite-tab-title data-tab="source">兩條河從哪來</calcite-tab-title>
+        <calcite-tab-title data-tab="view3d">3D 轉視角</calcite-tab-title>
+      </calcite-tab-nav>
+      <calcite-tab selected>
+        <p class="concept"><b>解題觀念：</b>用經緯度判斷兩個源頭在匯流點的哪一邊，再對照照片的左右。方位角從正北 0° 順時針算：東 90°、南 180°、西 270°。</p>
+        <p><b>答案：(D) 從方位角270°往90°拍攝</b>，也就是站在西邊往東拍。</p>
+        <ul>
+          <li>左側河流的源頭（41.9°N）緯度比匯流點（40.4°N）高，在<b>北邊</b>。</li>
+          <li>右側河流的源頭（38.5°N）緯度較低，在<b>南邊</b>。</li>
+          <li>左手邊是北、右手邊是南，面向的就是<b>東</b>。</li>
+        </ul>
+        <p class="concept"><b>這是哪裡？</b>座標是美國賓州匹茲堡：北側的阿利根尼河與南側的莫農加希拉河在此匯流成俄亥俄河。</p>
+        <p><calcite-button data-go="view3d" scale="l">用 3D 對照照片 →</calcite-button></p>
+      </calcite-tab>
+      <calcite-tab>
+        <h2>源頭在北邊還是南邊？</h2>
+        <div id="river"></div>
+        <p class="src">虛線只是把源頭連到匯流點，方便看方位，不是實際河道。</p>
+      </calcite-tab>
+      <calcite-tab>
+        <h2>四個方向看匯流口，哪個像照片？</h2>
+        <div class="btns" id="cams"></div>
+        <p class="result" id="camnote" aria-live="polite"></p>
+        <div id="view"></div>
+        <p class="src">衛星影像不是冬季拍攝，看不到浮冰；建物為 Overture Maps 開放資料，外形經簡化。</p>
+      </calcite-tab>
+    </calcite-tabs>
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid"><div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題與圖 6</small>大考中心 113 學年度分科測驗地理考科試卷與答案</span></div><div style="--c:#1d5fa7"><calcite-icon icon="satellite-3"></calcite-icon><span><small>衛星影像與地形</small>Esri World Imagery、World Elevation</span></div><div style="--c:#8a5a2b"><calcite-icon icon="organization"></calcite-icon><span><small>3D 建物</small>Esri Open 3D Buildings（Overture Maps Foundation、OpenStreetMap 貢獻者等）</span></div></div>
+      <div class="box limit" style="margin-top:10px"><h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3><p>3D 視角是依照片推估，高度與鏡頭角度和原照片不完全相同。</p></div>
+      <div class="box tool"><h3><calcite-icon icon="code"></calcite-icon>製作工具</h3><p>本頁 3D 地圖以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作。如有後續開發應用需求，歡迎與互動國際討論。</p></div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題、試卷照片與答案引自財團法人大學入學考試中心基金會公布之 113 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。底圖與地形：Esri；3D 建物：Esri Open 3D Buildings（Overture Maps Foundation、© OpenStreetMap 貢獻者等）。解析與互動內容為互動國際自行製作，非大考中心官方解析。
+</footer>
+<dialog id="big"><img alt="放大圖"></dialog>
+<script type="module">
+const $ = s => document.querySelector(s);
+let chosen;
+const box = $(".opts[data-q]");
+box.onclick = e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  chosen = btn.dataset.v;
+  box.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === btn));
+};
+$("#submit").onclick = () => {
+  if (!chosen) { alert("先選一個答案再看解析。"); return; }
+  box.querySelectorAll(".opt").forEach(b => {
+    b.disabled = true; b.classList.remove("sel");
+    if (b.dataset.v === "D") b.classList.add("right"); else if (b.dataset.v === chosen) b.classList.add("wrong");
+  });
+  $("#score").textContent = chosen === "D" ? "答對了！" : "正確答案是 (D)。";
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+$(".zoom").onclick = e => { $("#big img").src = e.target.src; $("#big").showModal(); };
+$("#big").onclick = () => $("#big").close();
+const onTab = (name, fn) => {
+  const tab = $(`calcite-tab-title[data-tab="${name}"]`);
+  tab.addEventListener("calciteTabsActivate", fn);
+  tab.addEventListener("click", () => setTimeout(fn, 100));
+};
+const go = name => { $(`calcite-tab-title[data-tab="${name}"]`).click(); $("calcite-tabs").scrollIntoView({ behavior: "smooth" }); };
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+const key = ["localhost", "127.0.0.1"].includes(location.hostname) ? "" : window.ARCGIS_API_KEY; // 金鑰只認正式網址
+const basemap = () => key ? "arcgis/imagery/standard" : "satellite"; // 不含註記的影像，地名自行標繁體
+const load = async () => {
+  const m = await $arcgis.import(["@arcgis/core/config", "@arcgis/core/Map", "@arcgis/core/views/SceneView", "@arcgis/core/views/MapView",
+    "@arcgis/core/Graphic", "@arcgis/core/layers/GraphicsLayer", "@arcgis/core/layers/SceneLayer"]);
+  if (key) m[0].apiKey = key;
+  return m;
+};
+const POINT = [-80.0125, 40.4418]; // 匯流口岬角
+const pt = ([longitude, latitude]) => ({ type: "point", longitude, latitude });
+let startedMap = false;
+onTab("source", async () => {
+  if (startedMap) return;
+  startedMap = true;
+  const [, Map, , MapView, Graphic, GraphicsLayer] = await load();
+  const layer = new GraphicsLayer();
+  new MapView({ container: "river", popupEnabled: false, center: [-79.6, 40.2], zoom: 6, map: new Map({ basemap: basemap(), layers: [layer] }) });
+  const add = (geometry, symbol) => layer.add(new Graphic({ geometry, symbol }));
+  const text = (p, t, yoffset, xoffset = 0) => add(pt(p), { type: "text", text: t, color: "#fff", haloColor: "#000", haloSize: 1.5, yoffset, xoffset, font: { family: "sans-serif", size: 12, weight: "bold" } });
+  for (const [p, color, name] of [[[-77.9, 41.9], "#74c0fc", "左側河流源頭（北）"], [[-80.8, 38.5], "#ffa94d", "右側河流源頭（南）"]]) {
+    add({ type: "polyline", paths: [[p, [-80.0, 40.4]]] }, { type: "simple-line", color, width: 3, style: "dash" });
+    add(pt(p), { type: "simple-marker", color, size: 13, outline: { color: "#fff", width: 1.5 } });
+    text(p, name, 10);
+  }
+  add(pt([-80.0, 40.4]), { type: "simple-marker", style: "diamond", color: "#ff3b30", size: 15, outline: { color: "#fff", width: 1.5 } });
+  text([-80.0, 40.4], "匯流點（匹茲堡）", 4, -70);
+});
+let started3d = false;
+onTab("view3d", async () => {
+  if (started3d) return;
+  started3d = true;
+  const [, Map, SceneView, , Graphic, GraphicsLayer, SceneLayer] = await load();
+  const marks = new GraphicsLayer({ elevationInfo: { mode: "relative-to-ground" } });
+  const buildings = new SceneLayer({ url: "https://basemaps3d.arcgis.com/arcgis/rest/services/Open3D_Buildings_v1/SceneServer/layers/0", popupEnabled: false });
+  // 鏡頭在匯流口的反方向：往哪個方向看（heading），就站在另一側
+  const cam = heading => {
+    const a = (heading + 180) * Math.PI / 180, km = 1.25;
+    return { position: { longitude: POINT[0] + km * Math.sin(a) / 84.8, latitude: POINT[1] + km * Math.cos(a) / 111, z: 620 }, heading, tilt: 72 };
+  };
+  const CAMS = {
+    e: ["往東看（從西邊拍）", 90, "和照片一樣：前景是尖尖的岬角公園，高樓在正後方，北側河流在左、南側河流在右。"],
+    n: ["往北看", 0, "從南岸看：匯流口的尖端朝向左邊，和照片不同。"],
+    w: ["往西看", 270, "從市中心看：鏡頭前是高樓，尖端朝向遠方的俄亥俄河，和照片不同。"],
+    s: ["往南看", 180, "從北岸看：匯流口的尖端朝向右邊，和照片不同。"]
+  };
+  const view = new SceneView({ container: "view", popupEnabled: false, qualityProfile: "high", camera: cam(90),
+    map: new Map({ basemap: basemap(), ground: "world-elevation", layers: [buildings, marks] }) });
+  for (const [t, p] of [["阿利根尼河（北）", [-80.0085, 40.4462]], ["莫農加希拉河（南）", [-80.0065, 40.4370]], ["俄亥俄河", [-80.0185, 40.4437]]])
+    marks.add(new Graphic({ geometry: pt(p), symbol: { type: "point-3d", verticalOffset: { screenLength: 30 },
+      callout: { type: "line", color: "#c4123c", size: 1.5 }, symbolLayers: [{ type: "text", text: t, size: 12, material: { color: "#111" }, halo: { color: "white", size: 2 }, font: { weight: "bold", family: "sans-serif" } }] } }));
+  const show = id => {
+    document.querySelectorAll("#cams calcite-button").forEach(b => b.appearance = b.dataset.v === id ? "solid" : "outline");
+    $("#camnote").textContent = CAMS[id][2];
+    $("#camnote").className = "result " + (id === "e" ? "ok" : "");
+    view.when(() => view.goTo(cam(CAMS[id][1]), { duration: 2000 }).catch(() => {}));
+  };
+  for (const [id, [name]] of Object.entries(CAMS)) {
+    const b = document.createElement("calcite-button"); b.dataset.v = id; b.textContent = name; b.onclick = () => show(id); $("#cams").append(b);
+  }
+  show("e");
+});
+</script>
+</body>
+</html>

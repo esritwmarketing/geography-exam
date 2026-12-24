@@ -1,0 +1,292 @@
+<!doctype html>
+<!--
+  © 2026 互動國際（idt）。本頁解析文字、互動地圖、圖解與程式碼由互動國際製作，未經同意請勿複製、改作或轉載。
+  若您對本成果有興趣，或想製作類似的 GIS 互動應用，歡迎與互動國際聯繫。
+  本頁引用的第三方資料（試題、原圖與答案：大學入學考試中心；底圖與影像：內政部國土測繪中心），權利屬原權利人，不在上述範圍。
+-->
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>112 分科地理第 43–45 題 坐標與中地理論｜高中地理分科考題互動解析</title>
+<link rel="stylesheet" href="https://js.arcgis.com/4.33/esri/themes/light/main.css">
+<script src="https://js.arcgis.com/4.33/"></script>
+<script type="module" src="https://js.arcgis.com/calcite-components/3.2.1/calcite.esm.js"></script>
+<style>
+  :root{--calcite-color-brand:#1d5fa7;--calcite-color-brand-hover:#17508f;--calcite-color-brand-press:#123f70}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:#eef1f5;color:#1c2330;line-height:1.7}
+  .bar{background:#123f70;color:#fff}
+  .bar div{max-width:1100px;margin:0 auto;padding:12px 16px}
+  h1{font-size:1.35rem;margin:0}
+  .bar small{opacity:.8}
+  main,footer{max-width:1100px;margin:0 auto;padding:4px 16px}
+  h2{font-size:1.2rem;margin:.2em 0 .6em}
+  .src{font-size:.85rem;color:#5a6475}
+  .card{background:#fff;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .qa{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+  .qa>.figs{position:sticky;top:8px}
+  figure{margin:0 0 6px}
+  .zoom{width:100%;height:auto;display:block;margin:0 auto;cursor:zoom-in;border-radius:6px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .opts.one{grid-template-columns:1fr}
+  #chart,#dam{width:100%;height:auto;display:block}
+  .opts.three{grid-template-columns:repeat(3,1fr)}
+  .opts.three button.opt{text-align:center}
+  button.opt{font:inherit;padding:8px 12px;border:1.5px solid #b9c3d1;border-radius:8px;background:#fff;cursor:pointer;text-align:left;line-height:1.5}
+  button.opt:hover:not(:disabled){border-color:#1d5fa7}
+  button.opt.sel{border-color:#1d5fa7;background:#dcebfb}
+  button.opt.right{border-color:#1b7f3b;background:#dff3e4}
+  button.opt.wrong{border-color:#c0392b;background:#fbe3e0}
+  button:disabled{cursor:default}
+  label.fill{display:block;font-size:.95rem;margin-top:6px}
+  label.fill input{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #b9c3d1;border-radius:8px}
+  #submit{margin-top:18px;width:100%}
+  #score{margin-top:16px;font-weight:bold;font-size:1.1rem}
+  calcite-tabs{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:6px 16px 16px}
+  calcite-tab-title{font-size:1.05rem}
+  calcite-tab{font-size:1rem;line-height:1.7;color:#1c2330}
+  table{border-collapse:collapse;width:100%}
+  td,th{border:1px solid #d5dbe4;padding:4px 8px;text-align:center}
+  th{background:#f2f5fa}
+  .concept{background:#eef4ff;border-radius:6px;padding:8px 12px;font-size:.95rem}
+  .answer{border:1.5px solid #1b7f3b;background:#f1faf3;border-radius:8px;padding:8px 14px;margin:8px 0}
+  .answer p{margin:4px 0}
+  .mine{color:#5a6475;font-size:.92rem}
+  .btns{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+  .lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+  .map{display:block;width:100%;max-width:min(100%,72vh);margin:0 auto;aspect-ratio:1;background:#e4e7ec;border-radius:8px;cursor:crosshair;touch-action:manipulation}
+  .ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+  .ctl input[type=range]{flex:1;min-width:140px}
+  .result{border-radius:8px;padding:8px 12px;background:#f2f5fa;margin:8px 0}
+  .result.ok{background:#dff3e4}
+  .result.no{background:#fbe3e0}
+  .legend{font-size:.85rem;color:#3d4657;display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;justify-content:center}
+  .notes{background:#fff;font-size:.9rem;line-height:1.6;color:#3d4657;padding:16px 18px}
+  .notes h2{font-size:1.1rem;margin:0;color:#123f70}
+  .notes h3{font-size:.98rem;margin:12px 0 4px;color:#1c2330}
+  .notes p{margin:2px 0 6px}
+  .notes h2 calcite-icon,.notes h3 calcite-icon{vertical-align:-3px;margin-right:6px;color:#1d5fa7}
+  .srcgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .srcgrid>div{display:flex;gap:10px;align-items:center;border:1px solid #e1e6ee;border-left:4px solid var(--c);border-radius:8px;padding:7px 12px}
+  .srcgrid calcite-icon{color:var(--c);flex:none}
+  .srcgrid small{display:block;color:var(--c);font-weight:bold}
+  .two{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:10px}
+  .box{border-radius:8px;padding:2px 14px 6px}
+  .box h3{margin-top:8px}
+  .how{background:#eef4ff}
+  .limit{background:#fff6e0}
+  .limit h3 calcite-icon{color:#b7791f!important}
+  .tool{background:#f0f7f2;margin-top:8px}
+  dialog{border:0;border-radius:10px;padding:0;max-width:96vw;max-height:92vh;overflow:auto}
+  dialog img{display:block;width:min(1400px,220vw);max-width:none;cursor:zoom-out;background:#fff}
+  dialog::backdrop{background:rgba(0,0,0,.75)}
+  #view{height:min(72vh,600px);min-height:420px;border-radius:8px;overflow:hidden;background:#dfe5ee}
+  .legend i{display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .nums div{background:#f2f5fa;border-radius:8px;text-align:center;padding:4px}
+  .nums b{display:block;font-size:2rem;line-height:1.25;color:#123f70}
+  .nums span{font-size:.82rem}
+  tr.on td{background:#dcebfb;font-weight:bold}
+  #summary{font-size:.9rem;margin-top:8px}
+  #view{height:min(64vh,520px);min-height:360px}
+  .stage{position:relative;width:min(100%,460px);aspect-ratio:1;margin:8px auto;overflow:hidden}
+  .turn{position:absolute;left:18%;top:0;width:64%;height:100%;transition:transform 1s}
+  .turn img{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .north{position:absolute;left:-12%;top:50%;transform:translateY(-50%);background:#c4123c;color:#fff;border-radius:6px;padding:2px 8px;font-weight:bold;white-space:nowrap}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    .qa,.srcgrid,.two,.lab{grid-template-columns:minmax(0,1fr)}
+    .qa>.figs{position:static}
+    .card{padding:14px}
+    #view{height:56vh;min-height:320px}
+    calcite-tabs{padding:4px 10px 12px}
+    calcite-tab-title{font-size:.95rem}
+  }
+  .pick{position:relative;cursor:crosshair}
+  .pick img{display:block;width:100%;border-radius:6px}
+  .mark{position:absolute;transform:translate(-50%,-50%);font-size:26px;line-height:1;color:#111;text-shadow:0 0 3px #fff,0 0 3px #fff;pointer-events:none}
+  .mark.ans{color:#1b7f3b}
+  .q{border-top:1px solid #e1e6ee;margin-top:16px;padding-top:6px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+  .pair svg{width:100%;max-width:240px;height:auto}
+  .ctrl input[type=number]{flex:none;width:120px;font:inherit;padding:6px 8px;border:1.5px solid #b9c3d1;border-radius:8px}
+</style>
+</head>
+<body>
+<header class="bar"><div>
+  <h1>高中地理分科考題互動解析</h1>
+  <small>試題與答案來源：大學入學考試中心公布資料。解析非大考中心官方解析。</small>
+</div></header>
+<main>
+  <div class="card">
+    <h2>112 學年度　第 43–45 題（題組）</h2>
+    <p>勝利星村創意生活園區位於屏東市，區內共有 70 棟歷史建築，是臺灣群聚式日式宿舍保留最為完整的地方，該地也擁有全臺密度最高的獨立書店群，是閱讀愛好者必訪的區域。除了 5 間既有的獨立書店之外，目前還有 2 家準備進駐，表 1 為這些獨立書店的位置坐標（TM2）。小旻想要探討獨立書店在該區已接近飽和的情況下，為何仍有店家願意進駐？他訪談甲、乙兩店家的負責人，得到下列的訪談結果。</p>
+    <table><caption>表 1</caption><thead><tr><th>獨立書店</th><th>X 坐標</th><th>Y 坐標</th></tr></thead><tbody><tr><td>小陽。日栽書屋</td><td>197167</td><td>2508730</td></tr><tr><td>七木人文空間書房</td><td>197121</td><td>2508813</td></tr><tr><td>繫。本屋</td><td>196958</td><td>2508787</td></tr><tr><td>永勝5號</td><td>196896</td><td>2508833</td></tr><tr><td>愛讀繪本屋</td><td>196927</td><td>2508836</td></tr><tr><td>甲</td><td>197121</td><td>2508730</td></tr><tr><td>乙</td><td>196896</td><td>2508787</td></tr></tbody></table>
+    <p><b>甲：</b>「我原本在臺東鄉下經營獨立書店，但因顧客來源有限無法支撐營運成本，因此想來這裡發展看看。雖然這個地方有很多競爭者，但因為每家店都開在附近，在消費者心中已經形成獨立書店群的意象，市場規模較大所以比舊的店面更具競爭力。」<br>
+    <b>乙：</b>「現在人都在網路上買書，會願意來實體店面買書的人越來越少。我把店面搬來這裡後，開店的成本差不多，但會有很多非本地的閱讀愛好者慕名前來消費，有機會增加營收。」</p>
+
+    <div class="q">
+      <p><b>43.</b> 根據甲書店老闆的訪談內容，小旻最可能依據哪個地理概念來歸納他所欲探究問題的答案？</p>
+      <div class="opts half" data-q="43" data-answer="A"><button class="opt" data-v="A">(A) 聚集經濟</button><button class="opt" data-v="B">(B) 產業連鎖</button><button class="opt" data-v="C">(C) 區位移轉</button><button class="opt" data-v="D">(D) 專業分工</button></div>
+    </div>
+    <div class="q">
+      <p><b>44.</b> 為了解此區獨立書店的空間分布情形，小旻欲將各書店的位置繪製成圖 10，但圖上尚缺乙書店的位置。請以相同的書店符號標示出乙書店的位置。（2 分）<span class="src">在圖上點一下放符號，可重點。</span></p>
+      <figure><div class="pick" id="pick"><img src="img/official-112-fig10.png" alt="圖 10：勝利星村衛星影像，標示六家書店位置，缺乙書店"></div><figcaption class="src">圖 10（大考中心原圖），引自 112 學年度分科測驗地理考科試卷。</figcaption></figure>
+    </div>
+    <div class="q">
+      <p><b>45.</b> 小旻根據乙書店老闆的訪談內容：「開店的成本差不多，但會有很多非本地的閱讀愛好者慕名前來消費」，請以中地理論的角度繪製示意圖，代表乙書店遷入至此地後的商閾及商品圈之變化情形。（4 分）<span class="src">拉滑桿畫出「遷入後」的兩個圓。</span></p>
+      <div class="pair"><div><b>乙書店遷入前</b><svg id="before" viewBox="0 0 120 120" role="img" aria-label="遷入前：商閾半徑 1 格、商品圈半徑 2 格"></svg></div>
+      <div><b>乙書店遷入後</b><svg id="mine" viewBox="0 0 120 120" role="img" aria-label="遷入後：你畫的圖"></svg></div></div>
+      <div class="ctrl">商閾（實線）<input type="range" id="th" min="0.5" max="2.5" step="0.5" value="2"><output id="thv"></output></div>
+      <div class="ctrl">商品圈（虛線）<input type="range" id="rg" min="0.5" max="3" step="0.5" value="1"><output id="rgv"></output></div>
+    </div>
+    <calcite-button id="submit" scale="l" width="full">看答案與解析</calcite-button>
+  </div>
+
+  <div id="ans" hidden>
+    <p id="score"></p>
+    <calcite-tabs>
+      <calcite-tab-nav slot="title-group">
+        <calcite-tab-title selected data-tab="expl">解析</calcite-tab-title>
+        <calcite-tab-title data-tab="map">用坐標找書店</calcite-tab-title>
+      </calcite-tab-nav>
+      <calcite-tab selected>
+        <h2>第 43 題：(A) 聚集經濟</h2>
+        <p>同類店家開在一起，形成「書店群」的意象，吸引更多顧客，每家店都受益。</p>
+        <h2>第 44 題：永勝5號的 X ＋ 繫。本屋的 Y</h2>
+        <p>乙的坐標是（196896, 2508787）。X 和永勝5號相同，位在它的<b>正南方</b>；Y 和繫。本屋相同，位在它的<b>正西方</b>。兩條線的交會處就是乙。上面圖 10 的綠色符號是正確位置。</p>
+        <p class="concept">評分原則（摘要）：位置正確且使用相同符號得 2 分；位置正確但符號不同得 1 分；位置錯誤不給分。</p>
+        <h2>第 45 題：商閾不變，商品圈擴大</h2>
+        <div class="pair"><div><b>遷入前</b><svg id="ans0" viewBox="0 0 120 120"></svg></div><div><b>遷入後</b><svg id="ans1" viewBox="0 0 120 120"></svg></div></div>
+        <ul>
+          <li><b>商閾（實線）不變：</b>開店成本差不多，維持營運需要的最小範圍也就相同。</li>
+          <li><b>商品圈（虛線）擴大：</b>外地讀者慕名前來，顧客來自更遠的地方。</li>
+        </ul>
+        <p class="concept">評分原則（摘要）：實線圓需和遷入前商閾相同；虛線圓需以中地為圓心且超過遷入前商品圈。</p>
+        <p><calcite-button data-go="map" scale="l">到真實地圖上找乙書店 →</calcite-button></p>
+      </calcite-tab>
+      <calcite-tab>
+        <h2>把 TM2 坐標放到地圖上</h2>
+        <div class="ctrl">X <input type="number" id="x" value="196896"> Y <input type="number" id="y" value="2508787"> <calcite-button id="drop">標在地圖上</calcite-button></div>
+        <p class="result" id="note" aria-live="polite">藍色線：永勝5號的 X；橘色線：繫。本屋的 Y。交會處就是乙。改坐標試試看：X 變大往東，Y 變大往北。</p>
+        <div id="view"></div>
+        <p class="src">坐標以 TWD97 二度分帶（中央經線 121°）換算；考卷只寫 TM2。影像為目前版本，和考卷圖 10 拍攝時間不同。</p>
+      </calcite-tab>
+    </calcite-tabs>
+    <div class="card notes">
+      <h2><calcite-icon icon="information"></calcite-icon>註解說明</h2>
+      <h3><calcite-icon icon="layers"></calcite-icon>資料使用來源</h3>
+      <div class="srcgrid"><div style="--c:#6b4fa0"><calcite-icon icon="file-text"></calcite-icon><span><small>考題、表 1 與圖 10</small>大考中心 112 學年度分科測驗地理考科試卷、答案與評分原則</span></div><div style="--c:#1d5fa7"><calcite-icon icon="map"></calcite-icon><span><small>底圖</small>內政部國土測繪中心：正射影像、臺灣通用電子地圖</span></div></div>
+      <div class="box limit" style="margin-top:10px"><h3><calcite-icon icon="exclamation-mark-triangle"></calcite-icon>限制</h3><p>書店位置依考卷坐標標示，不代表目前實際店址與營業狀況。同心圓是中地理論的示意圖。</p></div>
+      <div class="box tool"><h3><calcite-icon icon="code"></calcite-icon>製作工具</h3><p>本頁互動地圖以 <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">ArcGIS Maps SDK for JavaScript</a> 製作。如有後續開發應用需求，歡迎與互動國際討論。</p></div>
+    </div>
+  </div>
+</main>
+<footer class="src">
+  資料來源與聲明：本專區試題、試卷原圖與答案引自財團法人大學入學考試中心基金會公布之 112 學年度分科測驗地理考科資料（https://www.ceec.edu.tw）。底圖：內政部國土測繪中心。解析與互動內容為互動國際自行製作，非大考中心官方解析。
+</footer>
+<script type="module">
+const $ = s => document.querySelector(s);
+const box = $(".opts");
+let chosen, spot;
+box.onclick = e => {
+  const btn = e.target.closest(".opt");
+  if (!btn || btn.disabled) return;
+  chosen = btn.dataset.v;
+  box.querySelectorAll(".opt").forEach(b => b.classList.toggle("sel", b === btn));
+};
+// ── 第 44 題：在圖上點位置（以圖寬高的比例記錄）──
+const ANS = [0.066, 0.473];
+const mark = ([x, y], cls) => {
+  const m = document.createElement("span");
+  m.className = "mark " + cls; m.textContent = "✚"; m.style.left = x * 100 + "%"; m.style.top = y * 100 + "%";
+  $("#pick").append(m);
+  return m;
+};
+let done = false;
+$("#pick").onclick = e => {
+  if (done) return;
+  const r = e.currentTarget.getBoundingClientRect();
+  spot = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
+  $("#pick .mark")?.remove();
+  mark(spot, "");
+};
+// ── 第 45 題：中地示意圖（1 格 = 18 單位）──
+const circles = (th, rg) => Array.from({ length: 7 }, (_, i) => `<path d="M${6 + i * 18} 6V114M6 ${6 + i * 18}H114" stroke="#c5ccd8" stroke-width=".6"/>`).join("")
+  + `<circle cx="60" cy="60" r="${th * 18}" fill="none" stroke="#111" stroke-width="1.6"/><circle cx="60" cy="60" r="${rg * 18}" fill="none" stroke="#c4123c" stroke-width="2" stroke-dasharray="6 4"/><circle cx="60" cy="60" r="3"/>`;
+const draw = () => {
+  $("#mine").innerHTML = circles(+$("#th").value, +$("#rg").value);
+  $("#thv").textContent = `${$("#th").value} 格`; $("#rgv").textContent = `${$("#rg").value} 格`;
+};
+$("#th").oninput = $("#rg").oninput = draw;
+$("#before").innerHTML = $("#ans0").innerHTML = circles(1, 2);
+$("#ans1").innerHTML = circles(1, 2.8);
+draw();
+
+$("#submit").onclick = () => {
+  if (!chosen || !spot) { alert("第 43 題要選答案，第 44 題要在圖上點位置。"); return; }
+  done = true;
+  box.querySelectorAll(".opt").forEach(b => {
+    b.disabled = true; b.classList.remove("sel");
+    if (b.dataset.v === "A") b.classList.add("right"); else if (b.dataset.v === chosen) b.classList.add("wrong");
+  });
+  const ok44 = Math.abs(spot[0] - ANS[0]) < .045 && Math.abs(spot[1] - ANS[1]) < .06;
+  const ok45 = +$("#th").value === 1 && +$("#rg").value > 2;
+  mark(ANS, "ans");
+  $("#th").disabled = $("#rg").disabled = true;
+  $("#score").textContent = `43 題${chosen === "A" ? "答對" : "答錯"}；44 題位置${ok44 ? "正確" : "不對，看圖上綠色符號"}；45 題${ok45 ? "畫對了" : "和參考答案不同"}。`;
+  $("#submit").hidden = true; $("#ans").hidden = false;
+  $("#score").scrollIntoView({ behavior: "smooth" });
+};
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
+  $(`calcite-tab-title[data-tab="${b.dataset.go}"]`).click();
+  $("calcite-tabs").scrollIntoView({ behavior: "smooth" });
+});
+
+// ── TM2（TWD97，中央經線 121°）轉經緯度 ──
+function tm2(x, y) {
+  const a = 6378137, f = 1 / 298.257222101, k0 = 0.9999, e2 = f * (2 - f), ep2 = e2 / (1 - e2), D2R = Math.PI / 180;
+  const mu = y / k0 / (a * (1 - e2 / 4 - 3 * e2 ** 2 / 64 - 5 * e2 ** 3 / 256));
+  const e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
+  const p = mu + (3 * e1 / 2 - 27 * e1 ** 3 / 32) * Math.sin(2 * mu) + (21 * e1 ** 2 / 16 - 55 * e1 ** 4 / 32) * Math.sin(4 * mu) + (151 * e1 ** 3 / 96) * Math.sin(6 * mu);
+  const s = Math.sin(p), c = Math.cos(p), t = Math.tan(p) ** 2, C = ep2 * c * c;
+  const N = a / Math.sqrt(1 - e2 * s * s), R = a * (1 - e2) / (1 - e2 * s * s) ** 1.5, d = (x - 250000) / (N * k0);
+  const lat = p - (N * Math.tan(p) / R) * (d ** 2 / 2 - (5 + 3 * t + 10 * C - 4 * C * C - 9 * ep2) * d ** 4 / 24 + (61 + 90 * t + 298 * C + 45 * t * t - 252 * ep2 - 3 * C * C) * d ** 6 / 720);
+  const lon = 121 + (d - (1 + 2 * t + C) * d ** 3 / 6 + (5 - 2 * C + 28 * t - 3 * C * C + 8 * ep2 + 24 * t * t) * d ** 5 / 120) / c / D2R;
+  return [lon, lat / D2R];
+}
+const SHOPS = [["小陽。日栽書屋", 197167, 2508730], ["七木人文空間書房", 197121, 2508813], ["繫。本屋", 196958, 2508787], ["永勝5號", 196896, 2508833], ["愛讀繪本屋", 196927, 2508836], ["甲", 197121, 2508730]];
+let started = false;
+async function initMap() {
+  if (started) return;
+  started = true;
+  const [Map, MapView, Graphic, GraphicsLayer, WebTileLayer, Basemap] = await $arcgis.import(["@arcgis/core/Map", "@arcgis/core/views/MapView",
+    "@arcgis/core/Graphic", "@arcgis/core/layers/GraphicsLayer", "@arcgis/core/layers/WebTileLayer", "@arcgis/core/Basemap"]);
+  const tile = id => new WebTileLayer({ urlTemplate: `https://wmts.nlsc.gov.tw/wmts/${id}/default/GoogleMapsCompatible/{level}/{row}/{col}`, copyright: "內政部國土測繪中心" });
+  const layer = new GraphicsLayer(), mine = new GraphicsLayer();
+  const view = new MapView({ container: "view", popupEnabled: false, center: tm2(197030, 2508783), scale: 2200 * Math.max(1, 750 / ($("#view").clientWidth || 360)), constraints: { snapToZoom: false },
+    map: new Map({ basemap: new Basemap({ baseLayers: [tile("PHOTO2")], referenceLayers: [Object.assign(tile("EMAP2"), { opacity: .4 })] }), layers: [layer, mine] }) });
+  const pt = (x, y) => { const [longitude, latitude] = tm2(x, y); return { type: "point", longitude, latitude }; };
+  const put = (target, x, y, name, color) => {
+    target.add(new Graphic({ geometry: pt(x, y), symbol: { type: "simple-marker", style: "cross", size: 16, outline: { color, width: 4 } } }));
+    target.add(new Graphic({ geometry: pt(x, y), symbol: { type: "text", text: name, color, haloColor: "#fff", haloSize: 2, xoffset: { "永勝5號": -20, "愛讀繪本屋": 24 }[name] || 0, yoffset: { "小陽。日栽書屋": -18, "愛讀繪本屋": 18 }[name] || 10, font: { family: "sans-serif", size: 11, weight: "bold" } } }));
+  };
+  for (const [a, b, color] of [[[196896, 2508660], [196896, 2508900], "#1d5fa7"], [[196830, 2508787], [197230, 2508787], "#e8710a"]])
+    layer.add(new Graphic({ geometry: { type: "polyline", paths: [[a, b].map(p => tm2(...p))] }, symbol: { type: "simple-line", color, width: 2.5, style: "dash" } }));
+  for (const [name, x, y] of SHOPS) put(layer, x, y, name, "#111");
+  put(mine, 196896, 2508787, "乙", "#c4123c");
+  $("#drop").onclick = () => {
+    const x = +$("#x").value, y = +$("#y").value;
+    if (!(x > 150000 && x < 350000 && y > 2400000 && y < 2800000)) { $("#note").textContent = "坐標超出臺灣範圍，X 約 15–35 萬、Y 約 240–280 萬。"; return; }
+    mine.removeAll();
+    put(mine, x, y, x === 196896 && y === 2508787 ? "乙" : "我的點", "#c4123c");
+    $("#note").textContent = `和乙相比：往${x >= 196896 ? "東" : "西"} ${Math.abs(x - 196896)} 公尺、往${y >= 2508787 ? "北" : "南"} ${Math.abs(y - 2508787)} 公尺。`;
+    view.goTo(pt(x, y));
+  };
+}
+const tab = $('calcite-tab-title[data-tab="map"]');
+tab.addEventListener("calciteTabsActivate", initMap);
+tab.addEventListener("click", () => setTimeout(initMap, 100));
+</script>
+</body>
+</html>
